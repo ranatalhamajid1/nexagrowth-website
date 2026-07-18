@@ -6,7 +6,9 @@ export default function CursorGlow() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 0);
     const glow = glowRef.current;
     if (!glow) return;
 
@@ -36,6 +38,7 @@ export default function CursorGlow() {
     updatePosition();
 
     return () => {
+      clearTimeout(timer);
       window.removeEventListener("mousemove", handleMouseMove);
       cancelAnimationFrame(animId);
     };

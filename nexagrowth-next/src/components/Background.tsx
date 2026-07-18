@@ -1,13 +1,18 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "./ThemeProvider";
 
 export default function Background() {
   const { theme } = useTheme();
   const blob3Ref = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
 
   // Parallax mouse movements for golden ambient Blob 3
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 0);
+
     const handleMouseMove = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 24;
       const y = (e.clientY / window.innerHeight - 0.5) * 24;
@@ -17,7 +22,10 @@ export default function Background() {
       }
     };
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
   }, []);
 
   const videoUrl = theme === "dark"
@@ -42,22 +50,25 @@ export default function Background() {
       />
 
       {/* ░░ Video Background with fallbacks and theme-based styling ░░ */}
-      <video 
-        key={theme}
-        className="video-bg" 
-        autoPlay 
-        loop 
-        muted 
-        playsInline
-        style={{
-          opacity: theme === "dark" ? 0.22 : 0.28,
-          filter: theme === "dark" ? "saturate(1.4) hue-rotate(-10deg)" : "saturate(1.2) brightness(0.95) contrast(1.05)",
-          mixBlendMode: theme === "dark" ? "normal" : "multiply",
-          pointerEvents: "none"
-        }}
-      >
-        <source src={videoUrl} type="video/mp4" />
-      </video>
+      {mounted && (
+        <video 
+          key={theme}
+          className="video-bg" 
+          autoPlay 
+          loop 
+          muted 
+          preload="none"
+          playsInline
+          style={{
+            opacity: theme === "dark" ? 0.22 : 0.28,
+            filter: theme === "dark" ? "saturate(1.4) hue-rotate(-10deg)" : "saturate(1.2) brightness(0.95) contrast(1.05)",
+            mixBlendMode: theme === "dark" ? "normal" : "multiply",
+            pointerEvents: "none"
+          }}
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
+      )}
 
       {/* ░░ Ambient Blobs ░░ */}
       <div 

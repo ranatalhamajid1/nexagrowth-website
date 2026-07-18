@@ -64,7 +64,7 @@ export default function Trust() {
             A premium growth system built on <em className="italic text-foreground/60">real metrics and strict transparency</em>.
           </h2>
           <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don't buy fake reviews or show fake stats. NexaGrowth stands for premium, verified engineering and honest partnerships.
+            We don&apos;t buy fake reviews or show fake stats. NexaGrowth stands for premium, verified engineering and honest partnerships.
           </p>
         </div>
 

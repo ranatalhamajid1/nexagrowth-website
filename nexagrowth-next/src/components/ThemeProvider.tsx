@@ -22,13 +22,16 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("ng-theme") as Theme | null;
-    if (stored === "dark" || stored === "light") {
-      setTheme(stored);
-    } else {
-      setTheme("dark");
-    }
-    setMounted(true);
+    const timer = setTimeout(() => {
+      const stored = localStorage.getItem("ng-theme") as Theme | null;
+      if (stored === "dark" || stored === "light") {
+        setTheme(stored);
+      } else {
+        setTheme("dark");
+      }
+      setMounted(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -40,11 +43,6 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
-
-  // Prevent flash by hiding content until mounted
-  if (!mounted) {
-    return <div style={{ visibility: "hidden" }}>{children}</div>;
-  }
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

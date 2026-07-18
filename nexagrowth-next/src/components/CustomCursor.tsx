@@ -13,7 +13,9 @@ export default function CustomCursor() {
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouchDevice) return;
 
-    setIsVisible(true);
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 0);
 
     const mouse = { x: 0, y: 0 };
     const ring = { x: 0, y: 0 };
@@ -63,6 +65,7 @@ export default function CustomCursor() {
     const animationFrameId = requestAnimationFrame(updateRing);
 
     return () => {
+      clearTimeout(timer);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseover", onMouseOver);
       cancelAnimationFrame(animationFrameId);

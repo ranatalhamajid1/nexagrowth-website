@@ -1,15 +1,8 @@
-"use client";
 import React from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
 
 
   return (
@@ -26,7 +19,7 @@ export default function Footer() {
               NexaGrowth<span className="text-[12px] align-super opacity-80 ml-0.5">®</span>
             </Link>
             <p className="text-[13px] text-text-muted leading-relaxed max-w-sm mb-8">
-              Pakistan's Premium Digital Growth Partner. We combine technical engineering competence with data-backed conversion and SEO strategy to scale local and international brands.
+              Pakistan&apos;s Premium Digital Growth Partner. We combine technical engineering competence with data-backed conversion and SEO strategy to scale local and international brands.
             </p>
             
             <span className="block text-[11px] text-text-subtle">
@@ -115,13 +108,13 @@ export default function Footer() {
 
           {/* Back to top & Info */}
           <div className="lg:col-span-2 flex flex-col justify-between items-start md:items-end">
-            <button
-              onClick={handleScrollToTop}
+            <a
+              href="#"
               className="h-10 w-10 rounded-full border border-glass-border hover:border-foreground/20 bg-glass-bg hover:bg-glass-hover text-foreground flex items-center justify-center transition-all duration-300 self-start md:self-auto hover:translate-y-[-2px]"
               aria-label="Back to top"
             >
               <ArrowUp size={16} />
-            </button>
+            </a>
 
             <div className="mt-8 md:mt-0 text-left md:text-right">
               <span className="block text-[10px] font-bold text-accent-teal uppercase tracking-widest mb-1.5">Free Diagnostic Audit</span>

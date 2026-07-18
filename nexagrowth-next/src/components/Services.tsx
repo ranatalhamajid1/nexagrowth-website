@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import { Code, Cpu, Bot, Search, ArrowRight } from "lucide-react";
 
@@ -59,7 +58,7 @@ export default function Services() {
             Core capabilities designed to scale <em className="italic text-foreground/60">modern growth companies</em>.
           </h2>
           <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don't sell cheap, generic marketing templates. We build modern digital infrastructure and organic growth search systems that convert users into high-paying clients.
+            We don&apos;t sell cheap, generic marketing templates. We build modern digital infrastructure and organic growth search systems that convert users into high-paying clients.
           </p>
         </div>
 
