@@ -17,11 +17,29 @@ export default function CookieConsent() {
 
   const handleAccept = () => {
     localStorage.setItem("ng-cookie-consent", "accepted");
+    // Update Consent Mode V2 state
+    if (typeof window !== "undefined" && typeof (window as unknown as { gtag: (...args: unknown[]) => void }).gtag === "function") {
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("consent", "update", {
+        ad_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
+        analytics_storage: "granted",
+      });
+    }
     setVisible(false);
   };
 
   const handleReject = () => {
     localStorage.setItem("ng-cookie-consent", "rejected");
+    // Explicitly confirm denied state
+    if (typeof window !== "undefined" && typeof (window as unknown as { gtag: (...args: unknown[]) => void }).gtag === "function") {
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+    }
     setVisible(false);
   };
 

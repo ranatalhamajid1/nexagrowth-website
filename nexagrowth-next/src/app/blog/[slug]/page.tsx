@@ -7,6 +7,16 @@ import { Clock, Calendar, Tag, ArrowLeft, ArrowRight, MessageSquare, ChevronRigh
 import { Metadata } from "next";
 import Footer from "../../../components/Footer";
 import blogData from "../../../data/blogData.json";
+import AuthorBioCard from "../../../components/AuthorBioCard";
+import ReviewMeta from "../../../components/ReviewMeta";
+import {
+  buildPageMetadata,
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  getPrimaryAuthor,
+  JsonLd,
+  SITE,
+} from "../../../lib/seo";
 
 export const runtime = 'edge';
 
@@ -26,6 +36,7 @@ function getBlogContent(slug: string) {
     readTime: post.readTime,
     headline: post.headline,
     bodyHtml: post.bodyHtml,
+    slug,
   };
 }
 
@@ -37,10 +48,12 @@ export async function generateMetadata({
   const post = getBlogContent(slug);
   if (!post) return {};
 
-  return {
-    title: `${post.title} — NexaGrowth Journal`,
+  return buildPageMetadata({
+    title: post.title,
     description: post.description,
-  };
+    path: `/blog/${slug}`,
+    ogType: "article",
+  });
 }
 
 // 3. Dynamic Blog Article Render component
@@ -52,10 +65,19 @@ export default async function BlogPost({ params }: BlogPostProps) {
     notFound();
   }
 
+  const author = getPrimaryAuthor();
+  const articleSchema = buildArticleSchema(post, author);
+  const breadcrumbs = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: post.headline, path: `/blog/${slug}` },
+  ]);
+
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
       <Background />
       <Navigation activeRoute="other" />
+      <JsonLd data={[articleSchema, breadcrumbs]} />
 
       <main className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 pb-24 relative z-20">
         {/* Back Link */}
@@ -86,15 +108,21 @@ export default async function BlogPost({ params }: BlogPostProps) {
               </div>
             </div>
 
-            <h1 className="font-serif text-[36px] sm:text-[48px] md:text-[56px] font-normal leading-[1.1] tracking-[-1.5px] text-foreground mb-8 border-b border-glass-border pb-6">
+            <h1 className="font-serif text-[36px] sm:text-[48px] md:text-[56px] font-normal leading-[1.1] tracking-[-1.5px] text-foreground mb-3 border-b border-glass-border pb-6">
               {post.headline}
             </h1>
 
+            {/* E-E-A-T Trust Signals */}
+            <ReviewMeta author={author} lastUpdated={post.date} />
+
             {/* Static HTML content injected safely */}
             <div 
-              className="blog-html-content text-[15px] leading-relaxed text-foreground/80 space-y-6"
+              className="blog-html-content text-[15px] leading-relaxed text-foreground/80 space-y-6 mt-8"
               dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
             />
+
+            {/* Author Attribution */}
+            <AuthorBioCard author={author} />
           </article>
 
           {/* Sticky Sidebar with high-converting CTA */}

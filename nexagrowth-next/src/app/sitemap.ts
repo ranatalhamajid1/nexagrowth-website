@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import toolsData from "../data/toolsData.json";
 import blogData from "../data/blogData.json";
 import portfolioData from "../data/portfolioData.json";
+import { SITE, AUTHORS } from "../lib/seo";
 
-const BASE = "https://nexagrowth.xyz";
+const BASE = SITE.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date().toISOString();
@@ -53,5 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...toolPages, ...blogPages, ...portfolioPages];
+  // E-E-A-T pages — contact + author profiles (derived from registry)
+  const eatPages: MetadataRoute.Sitemap = [
+    { url: `${BASE}/contact`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+    ...Object.values(AUTHORS).map((a) => ({
+      url: `${BASE}/authors/${a.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...staticPages, ...eatPages, ...toolPages, ...blogPages, ...portfolioPages];
 }

@@ -10,6 +10,7 @@ import FloatingContactWidget from "../components/FloatingContactWidget";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE } from "../lib/seo";
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
@@ -25,35 +26,35 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NexaGrowth — Pakistan's Premium Digital Growth Partner",
-  description: "Scale your business with Awwwards-level web development, e-commerce systems, high-converting SEO, digital marketing, and premium branding. Real results, no fluff.",
-  metadataBase: new URL("https://nexagrowth.xyz"),
+  title: `${SITE.name} — Pakistan's Premium Digital Growth Partner`,
+  description: SITE.description,
+  metadataBase: new URL(SITE.url),
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: SITE.logo,
+    shortcut: SITE.logo,
+    apple: SITE.logo,
   },
   openGraph: {
-    title: "NexaGrowth — Pakistan's Premium Digital Growth Partner",
+    title: `${SITE.name} — Pakistan's Premium Digital Growth Partner`,
     description: "Scale your business with premium web development, high-converting SEO, and digital marketing strategies designed for serious results.",
-    url: "https://nexagrowth.xyz",
-    siteName: "NexaGrowth",
+    url: SITE.url,
+    siteName: SITE.name,
     images: [
       {
-        url: "/logo.png",
+        url: SITE.logo,
         width: 800,
         height: 800,
-        alt: "NexaGrowth Logo",
+        alt: `${SITE.name} Logo`,
       },
     ],
-    locale: "en_US",
+    locale: SITE.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexaGrowth — Pakistan's Premium Digital Growth Partner",
+    title: `${SITE.name} — Pakistan's Premium Digital Growth Partner`,
     description: "Scale your business with premium web development, high-converting SEO, and digital marketing strategies designed for serious results.",
-    images: ["/logo.png"],
+    images: [SITE.logo],
   },
 };
 
@@ -62,47 +63,35 @@ const schemaMarkup = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://nexagrowth.xyz/#organization",
-      "name": "NexaGrowth",
-      "url": "https://nexagrowth.xyz",
+      "@id": `${SITE.url}/#organization`,
+      "name": SITE.name,
+      "url": SITE.url,
       "logo": {
         "@type": "ImageObject",
-        "url": "https://nexagrowth.xyz/logo.png",
-        "caption": "NexaGrowth Logo"
+        "url": `${SITE.url}${SITE.logo}`,
+        "caption": `${SITE.name} Logo`
       },
-      "sameAs": [
-        "https://www.linkedin.com/company/nexagrowth",
-        "https://twitter.com/nexagrowth"
-      ]
+      "sameAs": SITE.socials
     },
     {
       "@type": "LocalBusiness",
-      "@id": "https://nexagrowth.xyz/#localbusiness",
-      "name": "NexaGrowth",
-      "image": "https://nexagrowth.xyz/logo.png",
-      "url": "https://nexagrowth.xyz",
-      "telephone": "+923390061165",
+      "@id": `${SITE.url}/#localbusiness`,
+      "name": SITE.name,
+      "image": `${SITE.url}${SITE.logo}`,
+      "url": SITE.url,
+      "telephone": SITE.phone,
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Lahore",
-        "addressRegion": "Punjab",
-        "addressCountry": "PK"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 31.5204,
-        "longitude": 74.3587
+        "streetAddress": SITE.address.street,
+        "addressLocality": SITE.address.city,
+        "addressRegion": SITE.address.region,
+        "postalCode": SITE.address.postalCode,
+        "addressCountry": SITE.address.country
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         "opens": "09:00",
         "closes": "18:00"
       }
@@ -121,6 +110,32 @@ export default function RootLayout({
       className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
+        {/* Google Consent Mode V2 — must execute before any gtag/ads scripts */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              (function(){
+                var cs = {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                  analytics_storage: 'denied'
+                };
+                try {
+                  if (localStorage.getItem('ng-cookie-consent') === 'accepted') {
+                    cs.ad_storage = 'granted';
+                    cs.ad_user_data = 'granted';
+                    cs.ad_personalization = 'granted';
+                    cs.analytics_storage = 'granted';
+                  }
+                } catch(e) {}
+                gtag('consent', 'default', cs);
+              })();
+            `
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
