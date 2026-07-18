@@ -160,6 +160,9 @@ export default function RootLayout({
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993"
           crossOrigin="anonymous"
+          dangerouslySetInnerHTML={{
+            __html: "/* AdSense Verification */"
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent-teal/30 selection:text-white overflow-x-hidden">
