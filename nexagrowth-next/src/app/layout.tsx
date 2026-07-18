@@ -155,6 +155,12 @@ export default function RootLayout({
             __html: JSON.stringify(schemaMarkup)
           }}
         />
+        {/* Google AdSense — Must be statically in <head> for AdSense Crawler Verification */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent-teal/30 selection:text-white overflow-x-hidden">
         {/* Google Analytics (gtag.js) */}
@@ -170,13 +176,6 @@ export default function RootLayout({
             gtag('config', 'G-FVCXYCKEVN');
           `}
         </Script>
-
-        {/* Google AdSense */}
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
 
         <ThemeProvider>
           <PageLoader />
