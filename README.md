@@ -10,6 +10,7 @@ NexaGrowth is a digital growth and marketing website focused on helping business
   - `src/data/` — structured blog, portfolio, and tools data.
   - `src/lib/` — shared utilities and SEO helpers.
   - `public/` — static assets, blog articles, tools, media, sitemap, and robots.txt.
+  - `scripts/` — build-time content script (`compile-assets.js`).
 - `30-day-ranking-strategy.md` — SEO execution plan and measurement targets.
 - `blog-topics-roadmap.md` — planned content topics and publishing sequence.
 - `internal-linking-map.md` — documented internal-linking structure.
@@ -28,7 +29,7 @@ The project also uses Framer Motion, GSAP, Lenis, Lucide React, Vercel Analytics
 
 ## Prerequisites
 
-- Node.js compatible with the installed Next.js version
+- Node.js 20+ (compatible with Next.js 16)
 - npm
 
 ## Run locally
@@ -43,7 +44,7 @@ npm run dev
 
 The development server is available at [http://localhost:3000](http://localhost:3000).
 
-The `dev` script compiles the static assets before starting Next.js.
+Both `dev` and `build` run `scripts/compile-assets.js` first to generate `src/data/blogData.json` and `src/data/toolsData.json` from `public/blog/` and `public/tools/`.
 
 ## Available scripts
 
@@ -51,8 +52,8 @@ Run these commands from `nexagrowth-next/`:
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Compile assets and start the development server |
-| `npm run build` | Compile assets and create a production build |
+| `npm run dev` | Generate blog/tools data and start the development server |
+| `npm run build` | Generate blog/tools data and create a production build |
 | `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
 
@@ -96,6 +97,10 @@ The repository is associated with a Vercel project. For deployment configuration
 - Never commit API keys, tokens, passwords, private keys, or environment files containing secrets.
 - Review dependency and configuration changes before merging.
 - Report suspected security issues privately to the repository owner rather than publishing sensitive details in an issue.
+
+## License
+
+No open-source license is currently specified; all rights are reserved by the repository owner unless stated otherwise.
 
 ---
 
