@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "../../lib/siteConfig";
+
+const url = `${SITE_CONFIG.brand.domain}/pricing`;
+
+export const metadata: Metadata = {
+  title: "Transparent Pricing — Web Development, SEO & Growth Packages",
+  description:
+    "Review NexaGrowth's transparent project and monthly retainer structures for custom Next.js websites, Shopify stores, AI automation, and SEO growth.",
+  alternates: { canonical: url },
+  openGraph: {
+    title: "Transparent Pricing — Web Development, SEO & Growth Packages | NexaGrowth",
+    description:
+      "Clear project scopes and monthly retainers for websites, e-commerce, AI automation, and SEO.",
+    url,
+    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+  },
+};
+
+export default function PricingLayout({ children }: { children: React.ReactNode }) {
+  return children;
+}

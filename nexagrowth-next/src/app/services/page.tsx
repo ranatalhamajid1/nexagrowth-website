@@ -116,7 +116,7 @@ export default function ServicesPage() {
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
-            <Sparkles size={12} className="text-accent animate-pulse" />
+            <Sparkles size={12} className="text-accent" />
             What We Do
           </div>
           <h1 className="font-serif text-[48px] sm:text-[68px] md:text-[80px] font-normal leading-[1.0] tracking-[-2px] text-foreground mb-6 fade-rise-headline">
@@ -130,6 +130,27 @@ export default function ServicesPage() {
 
       {/* ── Main content grid ── */}
       <main className="flex-1 w-full max-w-[940px] mx-auto px-6 py-12 pb-24 relative z-20">
+        {/* Dedicated Engineering & Growth Capability Pages */}
+        <nav aria-label="Specialized service pages" className="flex flex-wrap justify-center gap-2.5 mb-12">
+          {[
+            { label: "AI Automation", href: "/services/ai-automation" },
+            { label: "AI Agents", href: "/services/ai-agents" },
+            { label: "Web Development", href: "/services/web-development" },
+            { label: "Software Development", href: "/services/software-development" },
+            { label: "E-Commerce", href: "/services/ecommerce" },
+            { label: "SEO & Digital Marketing", href: "/services/seo-digital-marketing" },
+            { label: "Creative Content", href: "/services/creative-content" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-[12.5px] font-medium text-foreground/80 hover:text-accent glass border border-glass-border hover:border-accent/40 px-4 py-2 rounded-full transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="flex flex-col gap-12">
           {services.map((svc, idx) => (
             <section
@@ -164,7 +185,7 @@ export default function ServicesPage() {
                   </p>
 
                   <h3 className="text-[14px] font-medium text-foreground/95 mb-4 tracking-wider uppercase">
-                    What's Included
+                    What&apos;s Included
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                     {svc.includes.map((inc, i) => (

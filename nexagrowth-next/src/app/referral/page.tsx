@@ -1,10 +1,9 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
-import { Sparkles, ArrowRight, Gift, Users, Wallet, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Gift, Users, Wallet, CheckCircle2 } from "lucide-react";
 
 const steps = [
   {
@@ -77,7 +76,7 @@ export default function ReferralPage() {
         {/* CTA */}
         <div className="text-center flex flex-col items-center gap-4">
           <a
-            href="mailto:referrals@nexagrowth.xyz?subject=Referral Submission"
+            href="mailto:rtmajid.business@gmail.com?subject=Referral Submission"
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#001f3d] bg-white px-8 py-4 rounded-full hover:scale-[1.03] transition-all duration-300"
           >
             Submit a Referral <ArrowRight size={14} />

@@ -1,22 +1,22 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
 
 interface AddressBarProps {
   slug: string;
 }
 
-export default function AddressBar({ slug }: { slug: string }) {
-  const [url, setUrl] = useState(`https://nexagrowth.com/tools/${slug}`);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const origin = window.location.origin;
-      setUrl(`${origin}/tools/${slug}`);
-    }
-  }, [slug]);
+export default function AddressBar({ slug }: AddressBarProps) {
+  const origin = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => "https://www.nexagrowth.xyz"
+  );
+  const url = `${origin}/tools/${slug}`;
 
   return (
-    <div className="text-[11px] text-foreground/35 font-mono select-all bg-black/20 border border-glass-border px-4 py-0.5 rounded-md max-w-[200px] sm:max-w-none truncate">
+    <div className="text-[11px] text-foreground/45 font-mono select-all bg-black/20 border border-glass-border px-4 py-0.5 rounded-md max-w-[200px] sm:max-w-none truncate">
       {url}
     </div>
   );

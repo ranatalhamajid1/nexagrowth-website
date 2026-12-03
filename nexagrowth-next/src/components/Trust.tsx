@@ -1,6 +1,14 @@
 "use client";
 import React, { useState } from "react";
-import { CheckCircle2, Shield, Search, ArrowRight, Award, Lock, Truck, ThumbsUp } from "lucide-react";
+import { CheckCircle2, Shield, ArrowRight, Award, Lock, Truck } from "lucide-react";
+import {
+  VercelIcon,
+  ShopifyIcon,
+  GoogleCloudIcon,
+  StripeIcon,
+  NextjsIcon,
+  OpenAiIcon,
+} from "./BrandIcons";
 
 const METRICS = [
   { label: "Proven Experience", val: "Serving since 2024", desc: "Helping local and international clients grow consistently." },
@@ -37,12 +45,12 @@ const METHODOLOGY = [
 ];
 
 const TECH_PARTNERS = [
-  { name: "VERCEL", logo: "▲" },
-  { name: "SHOPIFY PARTNER", logo: "🛒" },
-  { name: "GOOGLE CLOUD", logo: "☁️" },
-  { name: "STRIPE", logo: "💳" },
-  { name: "NEXT.JS", logo: "N" },
-  { name: "OPENAI PARTNER", logo: "🤖" }
+  { name: "VERCEL", icon: <VercelIcon className="w-4 h-4" /> },
+  { name: "SHOPIFY", icon: <ShopifyIcon className="w-5 h-5" /> },
+  { name: "GOOGLE CLOUD", icon: <GoogleCloudIcon className="w-5 h-5" /> },
+  { name: "STRIPE", icon: <StripeIcon className="w-5 h-5" /> },
+  { name: "NEXT.JS", icon: <NextjsIcon className="w-5 h-5" /> },
+  { name: "OPENAI", icon: <OpenAiIcon className="w-5 h-5" /> }
 ];
 
 export default function Trust() {
@@ -64,7 +72,7 @@ export default function Trust() {
             A premium growth system built on <em className="italic text-foreground/60">real metrics and strict transparency</em>.
           </h2>
           <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don't buy fake reviews or show fake stats. NexaGrowth stands for premium, verified engineering and honest partnerships.
+            We don&apos;t buy fake reviews or show fake stats. NexaGrowth stands for premium, verified engineering and honest partnerships.
           </p>
         </div>
 
@@ -83,9 +91,9 @@ export default function Trust() {
               {[...TECH_PARTNERS, ...TECH_PARTNERS, ...TECH_PARTNERS].map((partner, index) => (
                 <div 
                   key={`${partner.name}-${index}`}
-                  className="flex items-center gap-2 text-foreground/45 hover:text-foreground/80 transition-colors duration-300 select-none cursor-default min-w-[150px] justify-center flex-shrink-0"
+                  className="flex items-center gap-2.5 text-foreground/70 hover:text-foreground transition-colors duration-300 select-none cursor-default min-w-[155px] justify-center flex-shrink-0"
                 >
-                  <span className="text-xl font-serif">{partner.logo}</span>
+                  <span className="inline-flex items-center justify-center">{partner.icon}</span>
                   <span className="text-[12px] font-bold tracking-widest font-sans">{partner.name}</span>
                 </div>
               ))}
@@ -130,7 +138,7 @@ export default function Trust() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-24">
           {/* Metrics Column */}
           <div className="lg:col-span-7 flex flex-col gap-8 justify-center">
-            {METRICS.map((m, idx) => (
+            {METRICS.map((m) => (
               <div 
                 key={m.label} 
                 className="group p-6 rounded-2xl bg-glass-bg hover:bg-glass-hover border border-glass-border transition-all duration-300"

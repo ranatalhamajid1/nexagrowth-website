@@ -2,8 +2,7 @@
 import React from "react";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
-import Link from "next/link";
-import { Sparkles, PhoneCall, Heart, Award, Shield, Users, Mail, ArrowRight } from "lucide-react";
+import { Sparkles, PhoneCall, Heart, Award, Shield } from "lucide-react";
 import AboutOrbit from "../../components/AboutOrbit";
 import Footer from "../../components/Footer";
 
@@ -97,7 +96,7 @@ export default function AboutPage() {
                 Rana Talha Majid
               </h2>
               <p className="text-[15px] text-foreground/85 leading-relaxed mb-6 italic">
-                "I started this agency because I saw too many businesses wasting money on outdated marketing. Boosting posts is not a strategy. We build technical SEO assets, high-converting web storefronts, and precision-targeted paid funnels that bring actual, measurable ROAS."
+                &ldquo;I started this agency because I saw too many businesses wasting money on outdated marketing. Boosting posts is not a strategy. We build technical SEO assets, high-converting web storefronts, and precision-targeted paid funnels that bring actual, measurable ROAS.&rdquo;
               </p>
 
               <div className="flex flex-wrap justify-center md:justify-start gap-3">
@@ -151,7 +150,7 @@ export default function AboutPage() {
             Our Mission & Vision
           </h2>
           <p className="text-[15px] text-foreground/80 leading-relaxed mb-4">
-            To provide startups and established brands with a clean, elite, metrics-focused alternative to generic marketing agencies. Too many local agencies rely on "vanity metrics" — likes, impressions, and video views that don't bring a single customer in. 
+            To provide startups and established brands with a clean, elite, metrics-focused alternative to generic marketing agencies. Too many local agencies rely on &ldquo;vanity metrics&rdquo; — likes, impressions, and video views that don&apos;t bring a single customer in.
           </p>
           <p className="text-[15px] text-foreground/80 leading-relaxed">
             Our mission is **Real Results, No Fluff.** We focus on metrics that impact your bank balance: Cost Per Acquisition (CPA), Return on Ad Spend (ROAS), Google first-page keyword rankings, and checkout conversion rates.
@@ -184,7 +183,7 @@ export default function AboutPage() {
               </div>
               <strong className="text-[15px] text-foreground font-normal font-serif">Partnership Over Paycheck</strong>
               <p className="text-[13px] text-foreground/60 leading-relaxed">
-                We act as an extension of your company. If your business doesn't make a profit, we have failed our mission.
+                We act as an extension of your company. If your business doesn&apos;t make a profit, we have failed our mission.
               </p>
             </div>
 

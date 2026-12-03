@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { BookOpen, Wrench, Search, ShieldAlert, Cpu, QrCode, ArrowUpRight, Clock } from "lucide-react";
-import { motion } from "framer-motion";
 
 const RECENT_POSTS = [
   {
@@ -65,23 +65,23 @@ export default function BlogToolsPreview() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-accent mb-6">
                 <Wrench size={12} />
-                <span>14+ Free Online Utilities</span>
+                <span>50+ Free Online Utilities</span>
               </div>
               <h2 className="font-serif text-[36px] sm:text-[48px] font-normal leading-tight text-foreground mb-4">
                 SaaS-quality web widgets <em className="italic text-foreground/60">built for immediate utility</em>.
               </h2>
               <p className="text-[14px] text-text-muted leading-relaxed">
-                We've engineered 14+ completely free, lightning-fast utilities to audit your SEO, generate assets, or analyze code with zero signups required.
+                We&apos;ve engineered 50+ completely free, lightning-fast utilities to audit your SEO, generate assets, or analyze code with zero signups required.
               </p>
             </div>
             
-            <a 
-              href="/tools/" 
+            <Link
+              href="/tools"
               className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground bg-glass-bg border border-glass-border rounded-full px-6 py-3 hover:bg-glass-hover hover:translate-y-[-1px] transition-all duration-300 w-fit shrink-0"
             >
-              <span>Explore all 14+ free tools</span>
+              <span>Explore all 50+ free tools</span>
               <ArrowUpRight size={14} className="opacity-60" />
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -130,20 +130,20 @@ export default function BlogToolsPreview() {
               </p>
             </div>
             
-            <a 
-              href="/blog/" 
+            <Link
+              href="/blog"
               className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground bg-glass-bg border border-glass-border rounded-full px-6 py-3 hover:bg-glass-hover hover:translate-y-[-1px] transition-all duration-300 w-fit shrink-0"
             >
               <span>Visit blog hub (25+ posts)</span>
               <ArrowUpRight size={14} className="opacity-60" />
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {RECENT_POSTS.map((post) => (
-              <a
+              <Link
                 key={post.title}
-                href="/blog/"
+                href="/blog"
                 className="group p-8 rounded-3xl bg-glass-bg border border-glass-border hover:border-gold/30 hover:bg-glass-hover transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
@@ -170,7 +170,7 @@ export default function BlogToolsPreview() {
                   <span>Read full analysis</span>
                   <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-80" />
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

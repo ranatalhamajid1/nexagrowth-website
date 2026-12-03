@@ -1,25 +1,388 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script>
+    (function () {
+      try {
+        var t = null;
+        try {
+          if (window.parent && window.parent !== window && window.parent.location.origin === window.location.origin) {
+            var parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+            if (parentTheme === 'light' || parentTheme === 'dark') t = parentTheme;
+          }
+        } catch (e) {}
+        if (!t) {
+          var q = new URLSearchParams(window.location.search).get('theme');
+          if (q === 'light' || q === 'dark') t = q;
+        }
+        if (!t) {
+          var s = window.localStorage.getItem('ng-theme');
+          if (s === 'light' || s === 'dark') t = s;
+        }
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (err) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    })();
+  </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Free QR Code Generator — Create & Download QR Codes | NexaGrowth</title>
+  <title>Free QR Code Generator — Create &amp; Download QR Codes | NexaGrowth</title>
   <meta name="description" content="Generate QR codes for URLs, text, Wi-Fi, or any data. Download as PNG instantly. Free, no signup, works on mobile."/>
   <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://nexagrowth.xyz/tools/qr-code-generator.html"/>
-  <meta property="og:type" content="website"/><meta property="og:url" content="https://nexagrowth.xyz/tools/qr-code-generator.html"/>
+  <link rel="canonical" href="https://www.nexagrowth.xyz/tools/qr-code-generator"/>
+  <meta property="og:type" content="website"/><meta property="og:url" content="https://www.nexagrowth.xyz/tools/qr-code-generator"/>
   <meta property="og:title" content="Free QR Code Generator | NexaGrowth Tools"/>
   <meta property="og:description" content="Generate QR codes for any URL or text. Download as PNG instantly."/>
-  <meta property="og:image" content="https://nexagrowth.xyz/og-image.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://nexagrowth.xyz/tools/qr-code-generator.html","applicationCategory":"UtilityApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NexaGrowth"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a QR code?","acceptedAnswer":{"@type":"Answer","text":"A QR (Quick Response) code is a two-dimensional barcode that can store data like URLs, text, or contact info and be scanned by smartphone cameras."}},{"@type":"Question","name":"Can I use these QR codes commercially?","acceptedAnswer":{"@type":"Answer","text":"Yes, all generated QR codes are free for personal and commercial use."}},{"@type":"Question","name":"What data can I encode?","acceptedAnswer":{"@type":"Answer","text":"You can encode URLs, plain text, email addresses, phone numbers, Wi-Fi credentials, and more."}}]}</script>
   <link rel="icon" type="image/png" href="../logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="tools.css"/>
+  <style>
+    /* Scoped Liquid Glass 2.0 Dark & Light Theme System for QR Code Generator */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --qr-surface: #0b1221;
+      --qr-panel: rgba(15, 24, 42, 0.86);
+      --qr-input-bg: #0f192e;
+      --qr-input-hover: #14213b;
+      --qr-border: rgba(206, 222, 245, 0.18);
+      --qr-border-strong: rgba(206, 222, 245, 0.28);
+      --qr-text: #f2f5fa;
+      --qr-text-secondary: #c5d0e0;
+      --qr-muted: #8e9db5;
+      --qr-placeholder: #7a8ca8;
+      --qr-accent: #4d8ff7;
+      --qr-accent-hover: #3b82f6;
+      --qr-focus-ring: rgba(77, 143, 247, 0.28);
+      --qr-btn-sec-bg: rgba(255, 255, 255, 0.08);
+      --qr-btn-sec-hover: rgba(255, 255, 255, 0.14);
+      --qr-stage-bg: rgba(15, 24, 42, 0.92);
+      --qr-error-bg: rgba(239, 68, 68, 0.14);
+      --qr-error-border: rgba(248, 113, 113, 0.45);
+      --qr-error-text: #fca5a5;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --qr-surface: #f5f8fd;
+      --qr-panel: rgba(255, 255, 255, 0.94);
+      --qr-input-bg: #ffffff;
+      --qr-input-hover: #f8fbff;
+      --qr-border: rgba(15, 35, 70, 0.16);
+      --qr-border-strong: rgba(15, 35, 70, 0.26);
+      --qr-text: #0a1324;
+      --qr-text-secondary: #2f405b;
+      --qr-muted: #526480;
+      --qr-placeholder: #6b7d99;
+      --qr-accent: #1b5ee3;
+      --qr-accent-hover: #154ec2;
+      --qr-focus-ring: rgba(27, 94, 227, 0.2);
+      --qr-btn-sec-bg: #ffffff;
+      --qr-btn-sec-hover: #eef4fc;
+      --qr-stage-bg: #eef4fc;
+      --qr-error-bg: rgba(220, 38, 38, 0.08);
+      --qr-error-border: rgba(220, 38, 38, 0.35);
+      --qr-error-text: #b91c1c;
+    }
+
+    html, body {
+      background: var(--qr-surface) !important;
+      color: var(--qr-text) !important;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    html.is-embedded,
+    html.is-embedded body {
+      background: var(--qr-surface) !important;
+      color: var(--qr-text) !important;
+    }
+
+    html.is-embedded .tool-main {
+      padding: 24px 0 28px !important;
+    }
+
+    html.is-embedded .tool-card {
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+
+    html.is-embedded .container {
+      padding: 0 24px !important;
+    }
+
+    .qr-tool-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .qr-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--qr-text-secondary) !important;
+      margin-bottom: 10px;
+    }
+
+    .qr-input,
+    .qr-select {
+      width: 100%;
+      background: var(--qr-input-bg) !important;
+      color: var(--qr-text) !important;
+      border: 1.5px solid var(--qr-border) !important;
+      border-radius: 12px !important;
+      padding: 13px 15px !important;
+      font-size: 0.95rem !important;
+      line-height: 1.55;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .qr-input::placeholder {
+      color: var(--qr-placeholder) !important;
+      opacity: 1;
+    }
+
+    .qr-input:hover,
+    .qr-select:hover {
+      background: var(--qr-input-hover) !important;
+      border-color: var(--qr-border-strong) !important;
+    }
+
+    .qr-input:focus-visible,
+    .qr-select:focus-visible,
+    .qr-color-input:focus-visible,
+    .qr-btn:focus-visible {
+      outline: none !important;
+      border-color: var(--qr-accent) !important;
+      box-shadow: 0 0 0 3px var(--qr-focus-ring) !important;
+    }
+
+    .qr-input[aria-invalid="true"] {
+      border-color: var(--qr-error-border) !important;
+    }
+
+    .qr-select option {
+      background: var(--qr-surface) !important;
+      color: var(--qr-text) !important;
+    }
+
+    .qr-options-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .qr-option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qr-option-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--qr-text-secondary) !important;
+    }
+
+    .qr-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--qr-input-bg);
+      border: 1.5px solid var(--qr-border);
+    }
+
+    .qr-color-input {
+      width: 34px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--qr-border-strong);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .qr-color-hex {
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--qr-text-secondary);
+      text-transform: uppercase;
+    }
+
+    .qr-error-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--qr-error-bg);
+      border: 1px solid var(--qr-error-border);
+      color: var(--qr-error-text);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .qr-error-msg.visible {
+      display: block;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .qr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease, filter 180ms ease;
+    }
+
+    .qr-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .qr-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .qr-btn-primary {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d5ee0 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: 0 8px 22px -8px rgba(29, 94, 224, 0.55);
+    }
+
+    .qr-btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .qr-btn-secondary {
+      background: var(--qr-btn-sec-bg) !important;
+      color: var(--qr-text) !important;
+      border: 1.5px solid var(--qr-border-strong) !important;
+    }
+
+    .qr-btn-secondary:hover:not(:disabled) {
+      background: var(--qr-btn-sec-hover) !important;
+      border-color: var(--qr-accent) !important;
+      transform: translateY(-1px);
+    }
+
+    .qr-output-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-stage {
+      width: 100%;
+      background: var(--qr-stage-bg);
+      border: 1.5px solid var(--qr-border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    /* Always preserve a clean quiet-zone frame around the QR canvas so scanning never breaks */
+    .qr-canvas-frame {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 30px -14px rgba(10, 19, 36, 0.35);
+      border: 1px solid rgba(15, 35, 70, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    #qr-canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      border-radius: 6px;
+    }
+
+    .qr-hint {
+      color: var(--qr-muted) !important;
+      font-size: 0.82rem;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .qr-status {
+      font-size: 0.8rem;
+      color: var(--qr-text-secondary);
+      text-align: center;
+    }
+
+    .toast {
+      background: var(--qr-panel) !important;
+      border: 1px solid var(--qr-accent) !important;
+      color: var(--qr-text) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 820px) {
+      .qr-tool-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .qr-options-row {
+        grid-template-columns: 1fr;
+      }
+      html.is-embedded .container {
+        padding: 0 16px !important;
+      }
+      .qr-stage {
+        min-height: 260px;
+        padding: 18px;
+      }
+      .qr-actions {
+        flex-direction: column;
+      }
+      .qr-btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
 <div class="tool-page">
@@ -36,45 +399,74 @@
     <div class="tool-hero">
       <div class="tool-icon">📱</div>
       <h1>Free <em>QR Code Generator</em></h1>
-      <p>Create QR codes for any URL, text, or data. Download as PNG instantly. Customize size and colors. 100% free, no signup required.</p>
+      <p>Create scannable QR codes for any URL, text, or data. Download as PNG instantly. Customize size and colors.</p>
     </div>
 
     <div class="tool-card">
-      <div class="tool-grid">
+      <div class="qr-tool-layout">
         <div>
-          <div class="tool-label"><span>Enter Text or URL</span></div>
-          <textarea class="tool-textarea" id="qr-input" placeholder="Enter a URL (e.g. https://nexagrowth.xyz) or any text..." rows="4">https://nexagrowth.xyz</textarea>
+          <label for="qr-input" class="qr-field-label">
+            <span>Enter Text or URL</span>
+            <span id="qr-char-count" style="font-weight:500;text-transform:none;letter-spacing:0">27 chars</span>
+          </label>
+          <textarea
+            class="qr-input"
+            id="qr-input"
+            placeholder="Enter a URL (e.g. https://www.nexagrowth.xyz) or any text..."
+            rows="4"
+            aria-describedby="qr-error"
+          >https://www.nexagrowth.xyz</textarea>
+          <div id="qr-error" class="qr-error-msg" role="alert"></div>
 
-          <div class="tool-options" style="margin-top:16px">
-            <div class="tool-option">
+          <div class="qr-options-row">
+            <div class="qr-option-group">
               <label for="qr-size">QR Size</label>
-              <select id="qr-size" class="tool-select" onchange="generateQR()">
+              <select id="qr-size" class="qr-select" onchange="generateQR()">
                 <option value="200">Small (200px)</option>
                 <option value="300" selected>Medium (300px)</option>
                 <option value="400">Large (400px)</option>
                 <option value="600">XL (600px)</option>
               </select>
             </div>
-            <div class="tool-option">
-              <label for="qr-fg">QR Color</label>
-              <input type="color" id="qr-fg" value="#f0eefb" onchange="generateQR()" style="height:42px;border-radius:10px;cursor:pointer"/>
+            <div class="qr-option-group">
+              <label for="qr-fg">QR Modules</label>
+              <div class="qr-color-wrap">
+                <input type="color" id="qr-fg" class="qr-color-input" value="#0b1324" aria-label="QR module color" onchange="onColorChange()"/>
+                <span id="qr-fg-hex" class="qr-color-hex">#0B1324</span>
+              </div>
             </div>
-            <div class="tool-option">
+            <div class="qr-option-group">
               <label for="qr-bg">Background</label>
-              <input type="color" id="qr-bg" value="#111119" onchange="generateQR()" style="height:42px;border-radius:10px;cursor:pointer"/>
+              <div class="qr-color-wrap">
+                <input type="color" id="qr-bg" class="qr-color-input" value="#ffffff" aria-label="QR background color" onchange="onColorChange()"/>
+                <span id="qr-bg-hex" class="qr-color-hex">#FFFFFF</span>
+              </div>
             </div>
           </div>
 
-          <div class="tool-actions" style="margin-top:20px">
-            <button class="btn-primary" onclick="generateQR()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg> Generate QR Code</button>
-            <button class="btn-secondary" onclick="downloadQR()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download PNG</button>
+          <div class="qr-actions">
+            <button type="button" id="qr-generate-btn" class="qr-btn qr-btn-primary" onclick="generateQR()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <span>Generate QR Code</span>
+            </button>
+            <button type="button" id="qr-download-btn" class="qr-btn qr-btn-secondary" onclick="downloadQR()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download PNG</span>
+            </button>
+            <button type="button" class="qr-btn qr-btn-secondary" onclick="resetColors()" title="Reset to high-contrast dark modules on white">
+              <span>Reset Colors</span>
+            </button>
           </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
-          <div style="background:var(--bg2);border:2px solid var(--brd);border-radius:20px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:300px">
-            <canvas id="qr-canvas" style="image-rendering:pixelated"></canvas>
+
+        <div class="qr-output-col">
+          <div class="qr-stage">
+            <div class="qr-canvas-frame">
+              <canvas id="qr-canvas" role="img" aria-label="Generated QR code preview"></canvas>
+            </div>
           </div>
-          <p style="color:var(--tx3);font-size:.8rem;text-align:center">Scan with any smartphone camera or QR reader app</p>
+          <p id="qr-status" class="qr-status" aria-live="polite">Ready to scan — dark modules on white quiet zone</p>
+          <p class="qr-hint">Scan with any smartphone camera or QR reader app. Keep dark modules on a light background for highest scan reliability.</p>
         </div>
       </div>
     </div>
@@ -84,20 +476,18 @@
       <ul>
         <li>Enter any URL, text, email, phone number, or message in the input area</li>
         <li>Choose your preferred QR code size (200px to 600px)</li>
-        <li>Customize the QR code and background colors to match your brand</li>
-        <li>Click "Generate QR Code" to create your code</li>
+        <li>Keep dark modules on a light background for best camera scanning reliability</li>
+        <li>Click "Generate QR Code" to update your code immediately</li>
         <li>Click "Download PNG" to save the QR code image to your device</li>
-        <li>Print or share the QR code on business cards, flyers, or digital content</li>
       </ul>
     </section>
 
     <section class="tool-section">
       <h2><span class="section-icon">❓</span> Frequently Asked Questions</h2>
       <div class="faq-list">
-        <div class="faq-item"><div class="faq-q">What is a QR code?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">A QR (Quick Response) code is a two-dimensional barcode that stores data like URLs, text, or contact information. It can be scanned instantly by any smartphone camera, making it a powerful tool for bridging physical and digital experiences.</div></div></div>
-        <div class="faq-item"><div class="faq-q">Can I customize the QR code colors?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">Yes! You can set custom foreground (QR pattern) and background colors using the color pickers. Ensure there's enough contrast between colors for reliable scanning.</div></div></div>
-        <div class="faq-item"><div class="faq-q">Are the QR codes free for commercial use?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">Absolutely! All QR codes generated are free for both personal and commercial use. Print them on business cards, packaging, posters, menus — anywhere you need them.</div></div></div>
-        <div class="faq-item"><div class="faq-q">Do the QR codes expire?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">No! QR codes generated by our tool are static — the data is encoded directly into the image. They never expire and will always work as long as the encoded URL or data is valid.</div></div></div>
+        <div class="faq-item"><div class="faq-q">What is a QR code?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">A QR (Quick Response) code is a two-dimensional barcode that stores data like URLs, text, or contact information and can be scanned by smartphone cameras.</div></div></div>
+        <div class="faq-item"><div class="faq-q">Can I customize the QR code colors?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">Yes. Use dark modules on a bright background with high contrast so all smartphone scanners read the code reliably.</div></div></div>
+        <div class="faq-item"><div class="faq-q">Do the QR codes expire?<svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a"><div class="faq-a-inner">No. Static QR codes encode the data directly into the image and never expire.</div></div></div>
       </div>
     </section>
 
@@ -110,27 +500,37 @@
       </div>
     </section>
 
-    <div class="cta-box"><h3>Explore All NexaGrowth Tools</h3><p>50+ free online tools for SEO, AI, text, development, and more.</p><div class="cta-actions"><a href="index.html" class="btn-primary">Browse All Tools</a><a href="../blog/index.html" class="btn-secondary">Read Our Blog</a></div></div>
+    <div class="cta-box"><h3>Explore All NexaGrowth Tools</h3><p>50 free online tools for SEO, AI, text, development, and more.</p><div class="cta-actions"><a href="index.html" class="btn-primary">Browse All Tools</a><a href="../blog/index.html" class="btn-secondary">Read Our Blog</a></div></div>
   </div></main>
 
   <footer class="tool-footer"><div class="container"><p>© 2026 NexaGrowth. All rights reserved.</p><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">Tools</a><a href="../blog/index.html">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div></div></footer>
 </div>
 <script src="tools.js"></script>
 <script>
-// Minimal QR Code generator — Supports alphanumeric encoding, version 1-10
-// Based on the QR code specification with Reed-Solomon error correction
-(function(){
-  // QR Code generation using a compact implementation
-  function QRCode(text,ecl){
-    ecl=ecl||'M';
-    const ECC={L:1,M:0,Q:3,H:2};
-    const ec=ECC[ecl]||0;
-    // Use a simple encoding approach
-    this.modules=[];
-    this.text=text;
-    this.make(text);
+// Live Same-Origin Theme Sync Listener (zero reload when parent switches Dark <-> Light)
+(function syncThemeListener() {
+  function applyTheme(next) {
+    if (next !== 'dark' && next !== 'light') return;
+    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.style.colorScheme = next;
   }
-  // Simplified QR using a deterministic approach
+
+  window.addEventListener('message', function (event) {
+    if (event.origin !== window.location.origin) return;
+    if (event.data && event.data.type === 'NG_THEME_CHANGE') {
+      applyTheme(event.data.theme);
+    }
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'ng-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+      applyTheme(event.newValue);
+    }
+  });
+})();
+
+// Minimal QR Code generator — Byte mode encoding, version 1-10 with Reed-Solomon error correction
+(function(){
   const GF256={
     exp:new Uint8Array(512),
     log:new Uint8Array(256),
@@ -156,9 +556,8 @@
     }
   };
   GF256.init();
-  
+
   function makeQR(text){
-    // Encode as byte mode
     const data=[];
     for(let i=0;i<text.length;i++){
       const c=text.charCodeAt(i);
@@ -166,15 +565,13 @@
       else if(c<2048){data.push(192|(c>>6));data.push(128|(c&63));}
       else{data.push(224|(c>>12));data.push(128|((c>>6)&63));data.push(128|(c&63));}
     }
-    // Determine version (1-10) based on data length
     const caps=[17,32,53,78,106,134,154,192,230,271];
     let ver=1;
     for(let i=0;i<caps.length;i++){if(data.length<=caps[i]-2){ver=i+1;break;}if(i===caps.length-1)ver=caps.length;}
     const size=17+ver*4;
     const modules=Array.from({length:size},()=>new Uint8Array(size));
     const reserved=Array.from({length:size},()=>new Uint8Array(size));
-    
-    // Place finder patterns
+
     function placeFinder(row,col){
       for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){
         const rr=row+r,cc=col+c;
@@ -184,21 +581,17 @@
       }
     }
     placeFinder(0,0);placeFinder(0,size-7);placeFinder(size-7,0);
-    
-    // Timing patterns
+
     for(let i=8;i<size-8;i++){
       if(!reserved[6][i]){modules[6][i]=i%2===0?1:0;reserved[6][i]=1;}
       if(!reserved[i][6]){modules[i][6]=i%2===0?1:0;reserved[i][6]=1;}
     }
-    
-    // Dark module
+
     modules[size-8][8]=1;reserved[size-8][8]=1;
-    
-    // Reserve format info areas
+
     for(let i=0;i<9;i++){if(!reserved[8][i]){reserved[8][i]=1;}if(!reserved[i][8]){reserved[i][8]=1;}}
     for(let i=0;i<8;i++){if(!reserved[8][size-1-i]){reserved[8][size-1-i]=1;}if(!reserved[size-1-i][8]){reserved[size-1-i][8]=1;}}
-    
-    // Alignment pattern for version >= 2
+
     if(ver>=2){
       const pos=[6,size-7];
       for(let ri=0;ri<pos.length;ri++)for(let ci=0;ci<pos.length;ci++){
@@ -211,39 +604,32 @@
         }
       }
     }
-    
-    // Encode data
+
     const totalBytes=caps[ver-1];
     const ecBytes=[7,10,13,16,22,28,22,28,36,36][ver-1]||10;
     const dataBytes=totalBytes-ecBytes;
     const bits=[];
-    // Mode: byte (0100)
     bits.push(0,1,0,0);
-    // Character count (8 or 16 bits depending on version)
     if(ver<=9){for(let i=7;i>=0;i--)bits.push((data.length>>i)&1);}
     else{for(let i=15;i>=0;i--)bits.push((data.length>>i)&1);}
-    // Data
     for(const b of data)for(let i=7;i>=0;i--)bits.push((b>>i)&1);
-    // Terminator
     for(let i=0;i<4&&bits.length<dataBytes*8;i++)bits.push(0);
     while(bits.length%8)bits.push(0);
     while(bits.length<dataBytes*8){bits.push(1,1,1,0,1,1,0,0);if(bits.length<dataBytes*8)bits.push(0,0,0,1,0,0,0,1);}
     bits.length=dataBytes*8;
-    
+
     const codewords=[];
     for(let i=0;i<bits.length;i+=8)codewords.push((bits[i]<<7)|(bits[i+1]<<6)|(bits[i+2]<<5)|(bits[i+3]<<4)|(bits[i+4]<<3)|(bits[i+5]<<2)|(bits[i+6]<<1)|bits[i+7]);
-    
-    // Generate EC codewords
+
     let gen=[1];
     for(let i=0;i<ecBytes;i++)gen=GF256.poly_mul(gen,[1,GF256.exp[i]]);
     const ec=GF256.poly_rest(new Uint8Array(codewords),gen);
     const allBytes=[...codewords,...ec];
-    
-    // Place data
+
     let bitIdx=0;
     const allBits=[];
     for(const b of allBytes)for(let i=7;i>=0;i--)allBits.push((b>>i)&1);
-    
+
     let upward=true;
     for(let col=size-1;col>=1;col-=2){
       if(col===6)col--;
@@ -258,64 +644,105 @@
       }
       upward=!upward;
     }
-    
-    // Apply mask 0 (checkerboard)
+
     for(let r=0;r<size;r++)for(let c=0;c<size;c++){
       if(!reserved[r][c])modules[r][c]^=((r+c)%2===0)?1:0;
     }
-    
-    // Format info (mask 0, EC level M = 00)
+
     const fmtBits=[1,0,1,0,1,0,0,0,0,0,1,0,0,1,0];
-    // Top-left
     for(let i=0;i<6;i++)modules[8][i]=fmtBits[i];
     modules[8][7]=fmtBits[6];modules[8][8]=fmtBits[7];modules[7][8]=fmtBits[8];
     for(let i=0;i<6;i++)modules[5-i][8]=fmtBits[9+i];
-    // Bottom-left and top-right
     for(let i=0;i<7;i++)modules[size-1-i][8]=fmtBits[i];
     for(let i=0;i<8;i++)modules[8][size-8+i]=fmtBits[7+i];
-    
+
     return modules;
   }
-  
+
   window._makeQR=makeQR;
 })();
 
+function setError(msg) {
+  const input = document.getElementById('qr-input');
+  const errEl = document.getElementById('qr-error');
+  const dlBtn = document.getElementById('qr-download-btn');
+  if (msg) {
+    errEl.textContent = msg;
+    errEl.classList.add('visible');
+    input.setAttribute('aria-invalid', 'true');
+    if (dlBtn) dlBtn.disabled = true;
+  } else {
+    errEl.textContent = '';
+    errEl.classList.remove('visible');
+    input.removeAttribute('aria-invalid');
+    if (dlBtn) dlBtn.disabled = false;
+  }
+}
+
+function updateCharCount() {
+  const val = document.getElementById('qr-input').value;
+  document.getElementById('qr-char-count').textContent = val.length + ' chars';
+}
+
+function onColorChange() {
+  document.getElementById('qr-fg-hex').textContent = document.getElementById('qr-fg').value.toUpperCase();
+  document.getElementById('qr-bg-hex').textContent = document.getElementById('qr-bg').value.toUpperCase();
+  generateQR();
+}
+
+function resetColors() {
+  document.getElementById('qr-fg').value = '#0b1324';
+  document.getElementById('qr-bg').value = '#ffffff';
+  onColorChange();
+}
+
 function generateQR(){
-  const text=document.getElementById('qr-input').value.trim();
-  if(!text){showToast('Please enter text or a URL');return;}
-  const size=parseInt(document.getElementById('qr-size').value);
-  const fg=document.getElementById('qr-fg').value;
-  const bg=document.getElementById('qr-bg').value;
-  
+  const text = document.getElementById('qr-input').value.trim();
+  updateCharCount();
+  if(!text){
+    setError('Please enter text or a valid URL to generate a QR code.');
+    return;
+  }
+  setError('');
+  const size = parseInt(document.getElementById('qr-size').value, 10);
+  const fg = document.getElementById('qr-fg').value;
+  const bg = document.getElementById('qr-bg').value;
+
   try{
-    const modules=window._makeQR(text);
-    const canvas=document.getElementById('qr-canvas');
-    const qrSize=modules.length;
-    const cellSize=Math.floor(size/qrSize);
-    const totalSize=cellSize*qrSize+8*2;
-    canvas.width=totalSize;canvas.height=totalSize;
-    const ctx=canvas.getContext('2d');
-    ctx.fillStyle=bg;ctx.fillRect(0,0,totalSize,totalSize);
-    ctx.fillStyle=fg;
+    const modules = window._makeQR(text);
+    const canvas = document.getElementById('qr-canvas');
+    const qrSize = modules.length;
+    const cellSize = Math.max(2, Math.floor(size / qrSize));
+    const quietZone = cellSize * 2;
+    const totalSize = cellSize * qrSize + quietZone * 2;
+    canvas.width = totalSize;
+    canvas.height = totalSize;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, totalSize, totalSize);
+    ctx.fillStyle = fg;
     for(let r=0;r<qrSize;r++)for(let c=0;c<qrSize;c++){
-      if(modules[r][c])ctx.fillRect(8+c*cellSize,8+r*cellSize,cellSize,cellSize);
+      if(modules[r][c])ctx.fillRect(quietZone + c*cellSize, quietZone + r*cellSize, cellSize, cellSize);
     }
+    const status = document.getElementById('qr-status');
+    if (status) status.textContent = 'QR code ready (' + totalSize + '×' + totalSize + 'px PNG)';
   }catch(e){
-    showToast('Error: text may be too long. Try shorter input.');
+    setError('Input is too long for QR version 10 (max ~230 bytes). Try a shorter URL or text.');
     console.error(e);
   }
 }
 
 function downloadQR(){
-  const canvas=document.getElementById('qr-canvas');
-  if(!canvas.width){showToast('Generate a QR code first');return;}
-  const link=document.createElement('a');
-  link.download='nexagrowth-qrcode.png';
-  link.href=canvas.toDataURL('image/png');
+  const canvas = document.getElementById('qr-canvas');
+  if(!canvas.width){setError('Generate a QR code before downloading.');return;}
+  const link = document.createElement('a');
+  link.download = 'nexagrowth-qrcode.png';
+  link.href = canvas.toDataURL('image/png');
   link.click();
-  showToast('QR code downloaded!');
+  showToast('QR code downloaded as PNG!');
 }
 
+document.getElementById('qr-input').addEventListener('input', updateCharCount);
 generateQR();
 </script>
 </body>

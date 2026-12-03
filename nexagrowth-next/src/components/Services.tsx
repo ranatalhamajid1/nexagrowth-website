@@ -7,40 +7,44 @@ const SERVICES = [
     icon: Code,
     title: "Web Development",
     tag: "Engineering",
+    href: "/services/web-development",
     problem: "Slow, generic templates and clunky page builders destroy credibility and leak potential leads.",
     benefit: "We engineer lightning-fast, custom websites and custom e-commerce stores designed for high-end user experience and conversion optimization. Zero templates, zero bloat.",
-    outcomes: ["Sub-2s load speeds", "Bespoke user interface layouts", "Frictionless checkout checkouts"],
-    cta: "Request Web Audit",
+    outcomes: ["Sub-2s load speeds", "Bespoke user interface layouts", "Frictionless checkout flows"],
+    cta: "Explore Web Development",
     color: "teal"
   },
   {
     icon: Cpu,
-    title: "SaaS Development",
+    title: "SaaS & Software Systems",
     tag: "Software Systems",
+    href: "/services/software-development",
     problem: "Building a complex application from scratch takes too long or suffers from unscalable architecture.",
     benefit: "We design and develop scalable MVPs, robust custom SaaS platforms, interactive data dashboards, and reliable API integrations. Built with secure backend frameworks.",
     outcomes: ["Rapid MVP development", "Interactive analytics dashboards", "Secure payment & auth systems"],
-    cta: "Discuss SaaS MVP",
+    cta: "Explore Software Development",
     color: "teal"
   },
   {
     icon: Bot,
-    title: "AI Automation",
+    title: "AI Automation & Agents",
     tag: "Intelligent Workflows",
+    href: "/services/ai-automation",
     problem: "Repetitive tasks and slow customer response times drain team hours and lose customers.",
-    benefit: "We deploy custom AI chatbots, workflow automations, and intelligent business tools that integrate into your existing systems to work for you 24/7.",
-    outcomes: ["24/7 AI chatbot responses", "Automated email & CRM sync", "Custom automated databases"],
-    cta: "Automate My Business",
+    benefit: "We deploy custom AI agents, workflow automations, and intelligent business tools with human approval gates that integrate into your existing systems cleanly.",
+    outcomes: ["24/7 grounded AI responses", "Automated email & CRM sync", "Human-in-the-loop approval gates"],
+    cta: "Explore AI Automation",
     color: "gold"
   },
   {
     icon: Search,
-    title: "SEO Growth",
+    title: "SEO & Organic Growth",
     tag: "Organic Search",
+    href: "/services/seo-digital-marketing",
     problem: "Paid ads get more expensive daily, causing customer acquisition costs (CAC) to spiral.",
-    benefit: "We build compounding search authority. Through technical audits, local maps optimization, and targeted content hubs, we drive long-term organic traffic that works.",
-    outcomes: ["Top-3 Google maps ranking", "Targeted organic search traffic", "High-intent lead generation"],
-    cta: "Get Organic Strategy",
+    benefit: "We build compounding search authority. Through technical audits, structured schema, local search optimization, and targeted content hubs, we drive durable organic traffic.",
+    outcomes: ["Technical SEO & JSON-LD schema", "Targeted organic search traffic", "High-intent lead generation"],
+    cta: "Explore SEO & Marketing",
     color: "gold"
   }
 ];
@@ -59,7 +63,7 @@ export default function Services() {
             Core capabilities designed to scale <em className="italic text-foreground/60">modern growth companies</em>.
           </h2>
           <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don't sell cheap, generic marketing templates. We build modern digital infrastructure and organic growth search systems that convert users into high-paying clients.
+            We don&apos;t sell cheap, generic marketing templates. We build modern digital infrastructure and organic growth search systems that convert users into high-paying clients.
           </p>
         </div>
 
@@ -131,11 +135,11 @@ export default function Services() {
                   </ul>
 
                   <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground/90 hover:text-foreground transition-colors duration-300 group/link"
+                    href={s.href}
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground/90 hover:text-foreground transition-colors duration-200 group/link"
                   >
                     <span>{s.cta}</span>
-                    <ArrowRight size={13} className={`transform group-hover/link:translate-x-0.5 transition-transform duration-300 ${s.color === "teal" ? "text-accent-teal" : "text-accent-gold"}`} />
+                    <ArrowRight size={13} className={`transform group-hover/link:translate-x-0.5 transition-transform duration-200 ${s.color === "teal" ? "text-accent-teal" : "text-accent-gold"}`} />
                   </a>
                 </div>
               </div>

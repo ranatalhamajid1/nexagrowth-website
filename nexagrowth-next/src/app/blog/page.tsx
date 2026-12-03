@@ -3,8 +3,9 @@ import Footer from "../../components/Footer";
 import React, { useState, useMemo } from "react";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
-import Link from "next/link";
-import { Sparkles, ArrowRight, BookOpen, Clock, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Search } from "lucide-react";
+import { safeJsonLd } from "../../lib/security";
+import { EDITORIAL_ARTICLES } from "../../lib/editorialArticles";
 
 interface PostItem {
   title: string;
@@ -118,21 +119,37 @@ export default function BlogHubPage() {
     },
   ];
 
+  const allPosts = useMemo(
+    () => [
+      ...EDITORIAL_ARTICLES.map((a) => ({
+        title: a.title,
+        excerpt: a.description,
+        cat: a.category,
+        readTime: a.readTime,
+        url: `/blog/${a.slug}`,
+        date: a.date,
+      })),
+      ...posts,
+    ],
+    [posts]
+  );
+
   // Unique categories
   const categories = useMemo(() => {
-    const list = new Set(posts.map(p => p.cat));
+    const list = new Set(allPosts.map((p) => p.cat));
     return ["All", ...Array.from(list)];
-  }, [posts]);
+  }, [allPosts]);
 
   // Filter posts
   const filteredPosts = useMemo(() => {
-    return posts.filter(p => {
-      const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                            p.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+    return allPosts.filter((p) => {
+      const matchesSearch =
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCat = activeCategory === "All" || p.cat === activeCategory;
       return matchesSearch && matchesCat;
     });
-  }, [searchQuery, activeCategory, posts]);
+  }, [searchQuery, activeCategory, allPosts]);
 
   // JSON-LD Schema for rich snippet SEO support
   const structuredSchema = {
@@ -159,14 +176,14 @@ export default function BlogHubPage() {
       {/* Structured Schema script injection */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredSchema) }}
       />
 
       {/* ── Page Hero Banner ── */}
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
-            <BookOpen size={12} className="text-accent animate-pulse" />
+            <BookOpen size={12} className="text-accent" aria-hidden="true" />
             The Growth Journal
           </div>
           <h1 className="font-serif text-[48px] sm:text-[68px] md:text-[80px] font-normal leading-[1.0] tracking-[-2px] text-foreground mb-6 fade-rise-headline">

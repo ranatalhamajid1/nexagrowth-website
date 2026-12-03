@@ -170,7 +170,7 @@ export default function Hero() {
           muted
           playsInline
         >
-          <source src="/hero-video.mp4" type="video/mp4" />
+          <source src="/19109601-hd_1920_1080_24fps.mp4" type="video/mp4" />
         </video>
         {/* Shimmering interactive particle canvas */}
         <canvas ref={canvasRef} id="hero-canvas" className="absolute inset-0 w-full h-full pointer-events-none" />
@@ -188,7 +188,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2.5 bg-accent-teal/8 border border-accent-teal/25 rounded-full px-5 py-2.5 text-[12px] font-semibold tracking-wider uppercase text-accent-teal mb-8 shadow-[0_0_15px_rgba(51,214,200,0.15)]"
         >
           <span className="w-2 h-2 rounded-full bg-accent-teal pulse-glow" />
-          <span>Pakistan's Digital Growth Partner</span>
+          <span>Pakistan&apos;s Digital Growth Partner</span>
         </motion.div>
 
         {/* Display Headline */}
@@ -198,7 +198,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.4 }}
           className="font-serif text-[44px] sm:text-[64px] md:text-[84px] leading-[1.05] font-normal tracking-tight text-white mb-6 max-w-3xl"
         >
-          We don't just market. <br />
+          We don&apos;t just market. <br />
           <span className="font-serif italic text-white/58">We grow you.</span>
         </motion.h1>
 

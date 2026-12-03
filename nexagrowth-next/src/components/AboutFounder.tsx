@@ -100,7 +100,7 @@ export default function AboutFounder() {
             <div className="lg:col-span-7 flex flex-col justify-center">
               <span className="text-[11px] font-bold text-accent uppercase tracking-widest mb-3">Our Mission Statement</span>
               <blockquote className="font-serif text-[20px] sm:text-[24px] text-foreground/90 leading-relaxed italic mb-8">
-                "I started NexaGrowth because I saw Pakistani businesses losing customers to poor digital presence. We combine technical expertise with real growth strategy — no fluff, no fake numbers, just results."
+                &ldquo;I started NexaGrowth because I saw Pakistani businesses losing customers to poor digital presence. We combine technical expertise with real growth strategy — no fluff, no fake numbers, just results.&rdquo;
               </blockquote>
               
               <div className="text-[14px] text-text-muted leading-relaxed flex flex-col gap-4">

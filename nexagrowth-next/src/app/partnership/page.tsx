@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
@@ -88,7 +87,7 @@ export default function PartnershipPage() {
         {/* CTA */}
         <div className="text-center">
           <a
-            href="mailto:partnerships@nexagrowth.xyz?subject=Partnership Inquiry"
+            href="mailto:rtmajid.business@gmail.com?subject=Partnership Inquiry"
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#001f3d] bg-white px-8 py-4 rounded-full hover:scale-[1.03] transition-all duration-300"
           >
             Let&apos;s Talk Partnership <ArrowRight size={14} />

@@ -1,38 +1,24 @@
 "use client";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { 
-  Wrench, 
-  MapPin, 
-  TrendingUp, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Target, 
-  Calendar, 
-  PhoneCall, 
-  Shield, 
-  Heart, 
-  Award, 
-  Smile, 
-  QrCode, 
-  BookOpen, 
-  Clock, 
-  Eye,
+import {
+  Wrench,
+  MapPin,
+  TrendingUp,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Target,
+  QrCode,
+  BookOpen,
+  Clock,
   Search,
-  BarChart3,
-  Users,
   MessageSquare,
-  Megaphone,
-  Globe,
   Zap,
   FileText,
   Camera,
   Send,
   Mail,
-  Star,
-  Lock,
-  HandshakeIcon,
   ChevronRight,
   Code
 } from "lucide-react";
@@ -42,13 +28,13 @@ import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import AboutOrbit from "../components/AboutOrbit";
 import ServiceMarquee from "../components/ServiceMarquee";
-import { useTheme } from "../components/ThemeProvider";
 import PricingPreview from "../components/PricingPreview";
 import Testimonials from "../components/Testimonials";
 import TechStack from "../components/TechStack";
 import Services from "../components/Services";
 import Portfolio from "../components/Portfolio";
 import Trust from "../components/Trust";
+import ContactForm from "../components/ContactForm";
 
 // Custom Magnetic Button wrapper
 function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; strength?: number }) {
@@ -87,61 +73,38 @@ function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; st
   );
 }
 
-// City data for Local SEO section
+// Global & regional delivery markets
 const cities = [
   {
-    name: "Multan",
+    name: "USA & Canada",
+    emoji: "🌎",
+    desc: "Timezone-aligned remote engineering and technical SEO for North American startups, SaaS teams, and D2C e-commerce brands demanding production-grade velocity.",
+    points: ["Next.js & TypeScript SaaS engineering", "AI workflow & CRM automation", "High-intent North American SEO"],
+  },
+  {
+    name: "UK & Europe",
+    emoji: "🌍",
+    desc: "Clean, GDPR-conscious web platforms, custom AI agents, and conversion-focused storefronts engineered for ambitious founders across London, Berlin, and Amsterdam.",
+    points: ["Core Web Vitals 95+ architectures", "Custom AI support & RAG assistants", "Multi-region technical SEO"],
+  },
+  {
+    name: "UAE & MENA",
+    emoji: "✨",
+    desc: "Luxury-grade digital presence, bilingual-ready storefronts, and automated WhatsApp + CRM lead pipelines for high-growth Dubai, Abu Dhabi, and Riyadh brands.",
+    points: ["Premium brand & e-commerce builds", "WhatsApp & AI lead qualification", "Performance paid & organic funnels"],
+  },
+  {
+    name: "Pakistan Hub",
     emoji: "🏛️",
-    desc: "Our home base. We help local businesses generate consistent leads through organic search presence, local SEO clusters, and custom dashboards.",
-    points: ["Local search maps ranking", "Next.js performance sites", "Automated lead alerts"],
-  },
-  {
-    name: "Lahore",
-    emoji: "🏙️",
-    desc: "For competitive Lahore businesses, we design high-converting e-commerce web portals, custom software platforms, and search SEO strategies.",
-    points: ["Shopify & React e-commerce", "SaaS dashboard platforms", "High-conversion checkout design"],
-  },
-  {
-    name: "Karachi",
-    emoji: "🌊",
-    desc: "We scale Karachi enterprises with custom web systems built for scale, workflow automation bots, and full-funnel search performance.",
-    points: ["Bespoke API integrations", "AI chatbot assistants", "Technical speed optimization"],
-  },
-  {
-    name: "Islamabad",
-    emoji: "🏔️",
-    desc: "For tech and B2B brands, we build custom SaaS MVPs, technical SEO architectures, and automated customer qualification pipelines.",
-    points: ["MVP software engineering", "CRM database integrations", "SEO keyword authority plans"],
+    desc: "Our engineering home base serving Lahore, Karachi, Islamabad, and Multan with full-stack software, Shopify storefronts, and nationwide search dominance.",
+    points: ["Custom web & SaaS platforms", "Local & nationwide SEO clusters", "Dedicated remote engineering teams"],
   },
 ];
 
 export default function Home() {
-  const { theme } = useTheme();
-  const [formSubmitted, setFormSubmitted] = useState(false);
   const [activeCity, setActiveCity] = useState(0);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    formData.append("_subject", "New NexaGrowth Premium Audit Request!");
-    formData.append("_captcha", "false");
-    
-    try {
-      await fetch("https://formsubmit.co/ajax/ranatalhamajid@gmail.com", {
-        method: "POST",
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-    } catch (err) {
-      console.error("Form submission error:", err);
-    }
-    
-    setFormSubmitted(true);
-  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,8 +126,8 @@ export default function Home() {
             className="inline-flex items-center gap-2 text-[12px] font-semibold text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-7 fade-rise-eyebrow"
             role="text"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-            Pakistan&apos;s Technology & Growth Partner
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Global Digital Engineering &amp; Growth Partner
           </div>
 
           {/* Editorial Display Headline */}
@@ -221,8 +184,8 @@ export default function Home() {
                 <MapPin size={18} />
               </div>
               <div className="metric-text text-left">
-                <strong>Nationwide Reach</strong>
-                <span>Lahore, Karachi, Islamabad</span>
+                <strong>Global Delivery</strong>
+                <span>USA, UK, UAE, Canada &amp; Pakistan</span>
               </div>
             </div>
 
@@ -241,18 +204,18 @@ export default function Home() {
         {/* ── Section 2: Trust Strip & Logos (Modular Component) ── */}
         <Trust />
 
-        {/* ── Section 3: City-Specific Local SEO ── */}
+        {/* ── Section 3: Global & Regional Delivery ── */}
         <section className="mx-auto max-w-[1100px] px-6 py-20 border-t border-glass-border" id="locations">
           <div className="text-center flex flex-col items-center mb-14">
             <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-4">
-              <MapPin size={12} className="text-accent animate-pulse" />
-              Nationwide Reach
+              <MapPin size={12} className="text-accent" />
+              Global &amp; Local Reach
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground font-normal mb-4">
-              We Grow Brands Across Pakistan
+              We Scale Brands Worldwide
             </h2>
-            <p className="text-[14.5px] text-foreground/60 leading-relaxed max-w-[560px]">
-              Based in Multan and trusted nationwide, NexaGrowth helps brands in Lahore, Karachi, Islamabad, and beyond grow through custom React code, AI systems, and technical SEO.
+            <p className="text-[14.5px] text-foreground/60 leading-relaxed max-w-[580px]">
+              Operating remote-first from Pakistan for international founders across the USA, UK, UAE, Europe, and Canada — delivering custom Next.js engineering, AI automation, and technical SEO.
             </p>
           </div>
 
@@ -744,18 +707,40 @@ export default function Home() {
 
             {subscribed ? (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex items-center justify-center gap-2 text-accent text-[15px] font-medium py-3"
+                className="flex flex-col items-center gap-3 py-2"
+                role="status"
+                aria-live="polite"
               >
-                <CheckCircle2 size={18} />
-                <span>Check your inbox for a welcome email!</span>
+                <div className="flex items-center justify-center gap-2 text-accent text-[14.5px] font-medium">
+                  <CheckCircle2 size={18} />
+                  <span>Confirm your subscription via Email or WhatsApp:</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <a
+                    href={`mailto:contact@nexagrowth.xyz?subject=${encodeURIComponent("NexaGrowth Newsletter Subscription")}&body=${encodeURIComponent(`Please add ${email.trim()} to the NexaGrowth weekly SEO, AI & web engineering briefing.`)}`}
+                    className="text-[13px] font-semibold text-background bg-foreground px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity"
+                  >
+                    Confirm via Email
+                  </a>
+                  <a
+                    href={`https://wa.me/923390061165?text=${encodeURIComponent(`Hi NexaGrowth, please add ${email.trim()} to your weekly SEO & AI briefing!`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13px] font-medium text-foreground glass border border-glass-border hover:border-accent px-5 py-2.5 rounded-full transition-colors"
+                  >
+                    Join via WhatsApp
+                  </a>
+                </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-[440px] mx-auto">
                 <input
                   type="email"
                   required
+                  autoComplete="email"
+                  spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
@@ -763,7 +748,7 @@ export default function Home() {
                 />
                 <button
                   type="submit"
-                  className="font-sans text-[14px] font-medium text-background bg-foreground px-6 py-3.5 rounded-full hover:scale-[1.03] hover:shadow-md transition-all duration-300 flex items-center gap-2 justify-center"
+                  className="font-sans text-[14px] font-medium text-background bg-foreground px-6 py-3.5 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2 justify-center cursor-pointer"
                 >
                   <Send size={14} />
                   <span>Subscribe</span>
@@ -849,131 +834,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Section 14: High-Converting Contact Strategy Form ── */}
-        <section className="mx-auto max-w-[800px] px-6 py-20 border-t border-glass-border" id="contact">
-          <div className="text-center flex flex-col items-center mb-16">
-            <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-4">
-              <Sparkles size={12} className="text-accent animate-pulse" />
-              Scale Today
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl text-foreground font-normal mb-4">
-              Start Your Free Consultation
-            </h2>
-            <p className="text-[14.5px] text-foreground/60 leading-relaxed max-w-[500px]">
-              Tell us about your brand. We&apos;ll respond within 24 hours with a free, tailored growth strategy — no strings attached.
-            </p>
-            
-            {/* Contact Info Badges */}
-            <div className="flex items-center gap-4 mt-6 flex-wrap justify-center">
-              <a href="mailto:contact@nexagrowth.xyz" className="inline-flex items-center gap-2 text-[12px] text-foreground/60 hover:text-foreground transition-colors glass px-4 py-2 rounded-full border border-glass-border hover:bg-glass-hover">
-                <Mail size={12} />
-                <span>contact@nexagrowth.xyz</span>
-              </a>
-              <a href="https://wa.me/923390061165" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[12px] text-foreground/60 hover:text-green-500 transition-colors glass px-4 py-2 rounded-full border border-glass-border hover:bg-glass-hover">
-                <PhoneCall size={12} />
-                <span>0339-0061165</span>
-              </a>
-            </div>
-          </div>
-
-          {formSubmitted ? (
-            <div 
-              className="glass p-8 md:p-12 rounded-[24px] text-center border border-accent/40 shadow-lg"
-              style={{ background: "rgba(32, 210, 190, 0.05)" }}
-            >
-              <h3 className="font-serif text-2xl text-foreground mb-3">Audit Strategy Request Received!</h3>
-              <p className="text-[14.5px] text-foreground/60 leading-relaxed mb-6">
-                Thank you! Talha will personally analyze your website and get back to you on WhatsApp within 12-24 hours. Let&apos;s make something amazing together!
-              </p>
-              <a 
-                href="https://wa.me/923390061165" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[13.5px] font-medium text-white bg-green-500 hover:bg-green-600 px-6 py-3 rounded-full transition-colors shadow-[0_4px_20px_rgba(37,211,102,0.3)]"
-              >
-                <span>Instant WhatsApp Strategy Chat</span>
-              </a>
-            </div>
-          ) : (
-            <form 
-              onSubmit={handleSubmit}
-              className="glass p-8 md:p-12 rounded-[24px] border border-glass-border bg-glass-bg flex flex-col gap-6 shadow-sm"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-[12px] font-semibold text-foreground/80 tracking-wider uppercase">Your Name *</label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    name="name"
-                    required 
-                    placeholder="Talha Majid"
-                    className="glass border border-glass-border focus:border-accent hover:border-foreground/20 bg-transparent text-foreground px-5 py-3 rounded-[12px] text-[14.5px] outline-none transition-colors"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="whatsapp" className="text-[12px] font-semibold text-foreground/80 tracking-wider uppercase">WhatsApp / Contact Number *</label>
-                  <input 
-                    type="tel" 
-                    id="whatsapp" 
-                    name="whatsapp"
-                    required 
-                    placeholder="+92 339 0061165"
-                    className="glass border border-glass-border focus:border-accent hover:border-foreground/20 bg-transparent text-foreground px-5 py-3 rounded-[12px] text-[14.5px] outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-[12px] font-semibold text-foreground/80 tracking-wider uppercase">Email Address</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email"
-                    placeholder="client@growthbrand.com"
-                    className="glass border border-glass-border focus:border-accent hover:border-foreground/20 bg-transparent text-foreground px-5 py-3 rounded-[12px] text-[14.5px] outline-none transition-colors"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="website" className="text-[12px] font-semibold text-foreground/80 tracking-wider uppercase">Website / Page URL *</label>
-                  <input 
-                    type="url" 
-                    id="website" 
-                    name="website"
-                    required 
-                    placeholder="https://mybrand.com"
-                    className="glass border border-glass-border focus:border-accent hover:border-foreground/20 bg-transparent text-foreground px-5 py-3 rounded-[12px] text-[14.5px] outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="goals" className="text-[12px] font-semibold text-foreground/80 tracking-wider uppercase">Describe Your Growth Goals & Blockages *</label>
-                <textarea 
-                  id="goals" 
-                  name="goals"
-                  required 
-                  rows={4}
-                  placeholder="Tell us about your business. (e.g. 'We are an online shoes brand based in Lahore. We want to design a custom e-commerce web portal and scale organic search traffic...')"
-                  className="glass border border-glass-border focus:border-accent hover:border-foreground/20 bg-transparent text-foreground px-5 py-4 rounded-[12px] text-[14.5px] outline-none resize-none transition-colors"
-                />
-              </div>
-
-              <button 
-                type="submit"
-                className="mt-2 inline-flex items-center justify-center gap-2 font-sans text-[14.5px] font-medium text-background bg-foreground hover:scale-[1.02] hover:shadow-md active:scale-100 py-4 rounded-full cursor-pointer transition-all duration-300"
-              >
-                <span>Submit & Book Strategy Audit</span>
-                <ArrowRight size={15} />
-              </button>
-
-              <p className="text-center text-[11px] text-foreground/40 mt-1">
-                We&apos;ll get back to you within 24 hours.
-              </p>
-            </form>
-          )}
-        </section>
+        {/* ── Section 14: Hardened Contact Strategy Form ── */}
+        <ContactForm />
 
         {/* ── Services Keyword Marquee Banner ── */}
         <div className="w-full bg-accent/5 py-4 border-y border-accent/20 select-none overflow-hidden mt-6 mb-12">

@@ -26,11 +26,10 @@ export default function Footer() {
               NexaGrowth<span className="text-[12px] align-super opacity-80 ml-0.5">®</span>
             </Link>
             <p className="text-[13px] text-text-muted leading-relaxed max-w-sm mb-8">
-              Pakistan's Premium Digital Growth Partner. We combine technical engineering competence with data-backed conversion and SEO strategy to scale local and international brands.
+              Global Digital Engineering &amp; Growth Partner. We combine full-stack software engineering, AI automation, and technical SEO to scale ambitious brands across the USA, UK, UAE, Canada, Europe, and Pakistan.
             </p>
-            
             <span className="block text-[11px] text-text-subtle">
-              Based in Pakistan. Operating Globally. Remote-First.
+              Serving International &amp; Local Clients · Remote-First Worldwide.
             </span>
           </div>
 
@@ -72,7 +71,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-[13px] text-text-muted">
               <li>
                 <Link href="/tools" className="hover:text-foreground transition-colors duration-300">
-                  14+ Free Online Tools
+                  50+ Free Online Tools
                 </Link>
               </li>
               <li>

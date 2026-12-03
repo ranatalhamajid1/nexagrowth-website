@@ -3,8 +3,7 @@ import Footer from "../../components/Footer";
 import React from "react";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
-import Link from "next/link";
-import { Sparkles, Shield, ArrowRight, Mail } from "lucide-react";
+import { Shield, Mail } from "lucide-react";
 
 export default function TermsPage() {
   const sections = [
@@ -61,14 +60,12 @@ export default function TermsPage() {
     {
       num: "11",
       title: "Contact Information",
-      content: "If you have any questions, concerns, or disputes regarding these Terms of Service, please contact us: Email: contact@nexagrowth.xyz, WhatsApp: +92 339-0061165, Location: Multan, Pakistan.",
+      content: "If you have any questions, concerns, or disputes regarding these Terms of Service, please contact us: Email: rtmajid.business@gmail.com, WhatsApp: +92 339-0061165, Location: Multan, Pakistan.",
     },
   ];
 
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
-      <title>Terms of Service — NexaGrowth</title>
-      <meta name="description" content="Read the Terms of Service for using NexaGrowth's free tools and digital growth services." />
       <Background />
       <Navigation activeRoute="other" />
 
@@ -118,11 +115,11 @@ export default function TermsPage() {
             We are committed to mutual trust and legal clarity. Reach out and we will respond within 48 hours.
           </p>
           <a
-            href="mailto:contact@nexagrowth.xyz"
+            href="mailto:rtmajid.business@gmail.com"
             className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-background bg-foreground px-6 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 shadow-sm"
           >
             <Mail size={13} />
-            <span>contact@nexagrowth.xyz</span>
+            <span>rtmajid.business@gmail.com</span>
           </a>
         </section>
       </main>

@@ -5,12 +5,11 @@ import Navigation from "../../../components/Navigation";
 import Link from "next/link";
 import AddressBar from "../../../components/AddressBar";
 import ToolIframe from "../../../components/ToolIframe";
+import { isValidSlug, safeJsonLd } from "../../../lib/security";
 import { notFound } from "next/navigation";
-import { Wrench, ArrowLeft, ShieldCheck, ChevronRight } from "lucide-react";
+import { ArrowLeft, ShieldCheck, ChevronRight } from "lucide-react";
 import { Metadata } from "next";
 import toolsData from "../../../data/toolsData.json";
-
-export const runtime = 'edge';
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -335,18 +334,25 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     };
   }
 
+  const canonicalUrl = `https://www.nexagrowth.xyz/tools/${slug}`;
+
   return {
     title: `${meta.title} | NexaGrowth`,
     description: meta.desc,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${meta.title} | NexaGrowth`,
       description: meta.desc,
-      url: `https://nexagrowth.xyz/tools/${slug}`,
+      url: canonicalUrl,
+      images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${meta.title} | NexaGrowth`,
       description: meta.desc,
+      images: ["/logo.png"],
     },
   };
 }
@@ -355,8 +361,8 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
   const { slug } = await params;
   const meta = TOOLS_METADATA[slug];
 
-  // Verify that the tool is compiled and registered in our toolsData database
-  const fileExists = (toolsData as Record<string, any>)[slug]?.exists;
+  // Verify that the slug is strictly valid and compiled in our toolsData database
+  const fileExists = isValidSlug(slug) && (toolsData as Record<string, { exists?: boolean }>)[slug]?.exists;
 
   if (!meta || !fileExists) {
     notFound();
@@ -367,7 +373,7 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": meta.title.split(" — ")[0],
-    "url": `https://nexagrowth.xyz/tools/${slug}`,
+    "url": `https://www.nexagrowth.xyz/tools/${slug}`,
     "applicationCategory": meta.schemaCat,
     "operatingSystem": "All",
     "description": meta.desc,
@@ -377,9 +383,7 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
       "priceCurrency": "USD",
     },
     "publisher": {
-      "@type": "Organization",
-      "name": "NexaGrowth",
-      "url": "https://nexagrowth.xyz",
+      "@id": "https://www.nexagrowth.xyz/#organization",
     },
   };
 
@@ -391,7 +395,7 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
       {/* Dynamic Schema Injection */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webAppSchema) }}
       />
 
       {/* ── Page Hero ── */}

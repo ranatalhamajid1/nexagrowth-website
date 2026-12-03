@@ -6,7 +6,7 @@ import { use } from "react";
 import Background from "../../../components/Background";
 import Navigation from "../../../components/Navigation";
 import Footer from "../../../components/Footer";
-import { ArrowLeft, ArrowRight, CheckCircle2, Calendar, Target, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Target } from "lucide-react";
 import portfolioData from "../../../data/portfolioData.json";
 
 interface PortfolioItem {

@@ -43,17 +43,38 @@ function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; st
 import ThemeToggle from "./ThemeToggle";
 
 interface NavigationProps {
-  activeRoute: "home" | "services" | "portfolio" | "case-studies" | "about" | "other";
+  activeRoute?:
+    | "home"
+    | "services"
+    | "industries"
+    | "work"
+    | "portfolio"
+    | "case-studies"
+    | "about"
+    | "contact"
+    | "other";
 }
 
-export default function Navigation({ activeRoute }: NavigationProps) {
+export default function Navigation({ activeRoute = "other" }: NavigationProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   const getLinkClass = (route: string) => {
-    const base = "text-[13.5px] font-normal transition-colors duration-300";
-    return activeRoute === route
+    const base = "text-[13.5px] font-normal transition-colors duration-200";
+    const isMatch =
+      activeRoute === route ||
+      (route === "portfolio" && activeRoute === "work");
+    return isMatch
       ? `${base} text-foreground font-medium`
-      : `${base} text-foreground/70 hover:text-foreground`;
+      : `${base} text-foreground/75 hover:text-foreground`;
   };
 
   return (
@@ -65,7 +86,7 @@ export default function Navigation({ activeRoute }: NavigationProps) {
             NexaGrowth<span className="text-[11px] font-sans font-normal text-foreground/50 align-super select-none">®</span>
           </Link>
 
-          <ul className="hidden md:flex items-center gap-8 list-none">
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-8 list-none">
             <li><Link href="/services" className={getLinkClass("services")}>Services</Link></li>
             <li><Link href="/portfolio" className={getLinkClass("portfolio")}>Work</Link></li>
             <li><Link href="/case-studies" className={getLinkClass("case-studies")}>Case Studies</Link></li>
@@ -73,23 +94,23 @@ export default function Navigation({ activeRoute }: NavigationProps) {
             <li><Link href="/blog" className={getLinkClass("other")}>Resources</Link></li>
             <li><Link href="/tools" className={getLinkClass("other")}>Tools</Link></li>
             <li><Link href="/about" className={getLinkClass("about")}>About</Link></li>
-            <li><a href="/#contact" className="text-[13.5px] font-normal text-foreground/70 hover:text-foreground transition-colors duration-300">Contact</a></li>
+            <li><Link href="/#contact" className="text-[13.5px] font-normal text-foreground/70 hover:text-foreground transition-colors duration-300">Contact</Link></li>
           </ul>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <ThemeToggle />
             <Magnetic>
-              <a 
+              <Link
                 href="/#contact" 
                 className="inline-flex text-[13.5px] font-medium text-foreground px-5.5 py-2.5 rounded-full glass hover:bg-foreground/5 transition-all duration-300 shadow-sm border border-glass-border"
                 style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05)" }}
               >
                 Get Free Audit
-              </a>
+              </Link>
             </Magnetic>
           </div>
 
-          <div className="flex md:hidden items-center gap-3">
+          <div className="flex lg:hidden items-center gap-3">
             <ThemeToggle />
             <button 
               onClick={() => setMobileMenuOpen(true)}
@@ -130,7 +151,7 @@ export default function Navigation({ activeRoute }: NavigationProps) {
         <Link href="/tools" onClick={() => setMobileMenuOpen(false)} className={`font-serif text-[32px] transition-colors ${activeRoute === 'other' ? 'text-foreground font-medium' : 'text-foreground/70 hover:text-foreground'}`}>Tools</Link>
         <Link href="/portfolio" onClick={() => setMobileMenuOpen(false)} className={`font-serif text-[32px] transition-colors ${activeRoute === 'portfolio' ? 'text-foreground font-medium' : 'text-foreground/70 hover:text-foreground'}`}>Work</Link>
         <Link href="/pricing" onClick={() => setMobileMenuOpen(false)} className={`font-serif text-[32px] transition-colors text-foreground/70 hover:text-foreground`}>Pricing</Link>
-        <a href="/#contact" onClick={() => setMobileMenuOpen(false)} className="font-serif text-[32px] text-foreground/70 hover:text-foreground transition-colors">Contact</a>
+        <Link href="/#contact" onClick={() => setMobileMenuOpen(false)} className="font-serif text-[32px] text-foreground/70 hover:text-foreground transition-colors">Contact</Link>
       </div>
 
     </>

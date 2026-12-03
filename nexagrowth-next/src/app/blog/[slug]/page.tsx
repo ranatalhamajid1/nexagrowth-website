@@ -1,152 +1,269 @@
 import React from "react";
-import Background from "../../../components/Background";
-import Navigation from "../../../components/Navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock, Calendar, Tag, ArrowLeft, ArrowRight, MessageSquare, ChevronRight } from "lucide-react";
-import { Metadata } from "next";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Clock } from "lucide-react";
+import Navigation from "../../../components/Navigation";
 import Footer from "../../../components/Footer";
+import { JsonLd, buildBreadcrumbSchema } from "../../../components/seo/JsonLd";
 import blogData from "../../../data/blogData.json";
-
-export const runtime = 'edge';
+import { getEditorialArticleBySlug } from "../../../lib/editorialArticles";
+import { SITE_CONFIG } from "../../../lib/siteConfig";
+import { sanitizeLegacyHtml } from "../../../lib/legacyHtmlSanitizer";
 
 interface BlogPostProps {
   params: Promise<{ slug: string }>;
 }
 
-// Helper function to load compiled static blog post data
-function getBlogContent(slug: string) {
-  const post = (blogData as Record<string, any>)[slug];
+interface LegacyPost {
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  readTime: string;
+  headline: string;
+  bodyHtml: string;
+}
+
+function getLegacyBlogContent(slug: string): LegacyPost | null {
+  const map = blogData as Record<string, LegacyPost | undefined>;
+  const post = map[slug];
   if (!post) return null;
-  return {
-    title: post.title,
-    description: post.description,
-    category: post.category,
-    date: post.date,
-    readTime: post.readTime,
-    headline: post.headline,
-    bodyHtml: post.bodyHtml,
-  };
+  return post;
 }
 
-// 2. Generate dynamic metadata for SEO optimization
-export async function generateMetadata({
-  params,
-}: BlogPostProps): Promise<Metadata> {
+export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogContent(slug);
-  if (!post) return {};
+  const editorial = getEditorialArticleBySlug(slug);
+  if (editorial) {
+    return {
+      title: editorial.title,
+      description: editorial.description,
+      alternates: {
+        canonical: `${SITE_CONFIG.brand.domain}/blog/${editorial.slug}`,
+      },
+      openGraph: {
+        title: `${editorial.title} | NexaGrowth`,
+        description: editorial.description,
+        url: `${SITE_CONFIG.brand.domain}/blog/${editorial.slug}`,
+        type: "article",
+      },
+    };
+  }
+
+  const legacy = getLegacyBlogContent(slug);
+  if (!legacy) return { title: "Article Not Found" };
 
   return {
-    title: `${post.title} — NexaGrowth Journal`,
-    description: post.description,
+    title: legacy.title,
+    description: legacy.description,
+    alternates: {
+      canonical: `${SITE_CONFIG.brand.domain}/blog/${slug}`,
+    },
+    openGraph: {
+      title: `${legacy.title} | NexaGrowth`,
+      description: legacy.description,
+      url: `${SITE_CONFIG.brand.domain}/blog/${slug}`,
+      type: "article",
+    },
   };
 }
 
-// 3. Dynamic Blog Article Render component
 export default async function BlogPost({ params }: BlogPostProps) {
   const { slug } = await params;
-  const post = getBlogContent(slug);
+  const editorial = getEditorialArticleBySlug(slug);
+  const legacy = editorial ? null : getLegacyBlogContent(slug);
 
-  if (!post) {
+  if (!editorial && !legacy) {
     notFound();
   }
 
+  const title = editorial ? editorial.headline : legacy!.headline;
+  const description = editorial ? editorial.description : legacy!.description;
+  const category = editorial ? editorial.category : legacy!.category;
+  const date = editorial ? editorial.date : legacy!.date;
+  const readTime = editorial ? editorial.readTime : legacy!.readTime;
+
+  const articleSchema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: `${SITE_CONFIG.brand.domain}/blog/${slug}`,
+    author: {
+      "@type": "Person",
+      name: SITE_CONFIG.founder.name,
+      url: SITE_CONFIG.founder.website,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.brand.domain}/#organization`,
+    },
+    ...(editorial ? { datePublished: editorial.isoDate, dateModified: editorial.isoDate } : {}),
+  };
+
   return (
-    <div className="relative z-10 min-h-screen flex flex-col">
-      <Background />
+    <div className="min-h-screen flex flex-col bg-[var(--st-ground)] text-[var(--st-ink)]">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Journal", path: "/blog" },
+          { name: title, path: `/blog/${slug}` },
+        ])}
+      />
+      <JsonLd data={articleSchema} />
       <Navigation activeRoute="other" />
 
-      <main className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 pb-24 relative z-20">
-        {/* Back Link */}
-        <div className="mb-10">
-          <Link 
-            href="/blog" 
-            className="inline-flex items-center gap-2 text-[12.5px] font-medium text-foreground/50 hover:text-foreground transition-colors"
+      <main
+        id="main-content"
+        className="flex-1 w-full max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12 py-12 pb-24"
+      >
+        <div className="mb-8">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--st-ink-muted)] hover:text-[var(--st-accent)] transition-colors"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft size={14} aria-hidden="true" />
             <span>Back to Journal</span>
           </Link>
         </div>
 
-        {/* Article Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
-          {/* Main Article Content */}
-          <article className="glass p-8 md:p-12 rounded-[24px] border border-glass-border bg-glass-bg shadow-sm">
-            {/* Header Meta */}
-            <div className="flex items-center gap-4 text-[11px] font-bold text-accent tracking-wider uppercase mb-5">
-              <span className="bg-accent/15 px-2.5 py-0.5 rounded-md border border-accent/25">{post.category}</span>
-              <div className="flex items-center gap-1 text-foreground/40 font-normal">
-                <Calendar size={11} />
-                <span>{post.date}</span>
-              </div>
-              <div className="flex items-center gap-1 text-foreground/40 font-normal">
-                <Clock size={11} />
-                <span>{post.readTime}</span>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_330px] gap-10 items-start">
+          {/* Main Editorial Sheet */}
+          <article className="border border-[var(--st-rule)] bg-[var(--st-surface)] p-7 sm:p-10 lg:p-12">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] mb-6">
+              <span className="border border-[var(--st-rule-strong)] bg-[var(--st-ground)] px-2.5 py-0.5 uppercase tracking-[0.1em] text-[var(--st-accent)]">
+                {category}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[var(--st-ink-subtle)]">
+                <Calendar size={12} aria-hidden="true" />
+                {date}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[var(--st-ink-subtle)]">
+                <Clock size={12} aria-hidden="true" />
+                {readTime}
+              </span>
             </div>
 
-            <h1 className="font-serif text-[36px] sm:text-[48px] md:text-[56px] font-normal leading-[1.1] tracking-[-1.5px] text-foreground mb-8 border-b border-glass-border pb-6">
-              {post.headline}
+            <h1 className="font-serif font-normal text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.08] tracking-[-0.02em] text-[var(--st-ink)] mb-8 pb-6 border-b border-[var(--st-rule)]">
+              {title}
             </h1>
 
-            {/* Static HTML content injected safely */}
-            <div 
-              className="blog-html-content text-[15px] leading-relaxed text-foreground/80 space-y-6"
-              dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
-            />
+            {editorial ? (
+              <div className="space-y-8 text-[15.5px] leading-[1.78] text-[var(--st-ink-muted)]">
+                {editorial.sections.map((section) => (
+                  <section key={section.heading} className="space-y-4">
+                    <h2 className="font-sans font-semibold text-[24px] sm:text-[28px] leading-[1.18] tracking-[-0.025em] text-[var(--st-ink)]">
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                    {section.bullets && (
+                      <ul className="space-y-2.5 pt-1 list-none">
+                        {section.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-3 text-[var(--st-ink)]">
+                            <span
+                              className="mt-2.5 h-[1.5px] w-3.5 bg-[var(--st-accent)] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+
+                <div className="mt-10 pt-6 border-t border-[var(--st-rule)] flex flex-wrap items-center justify-between gap-4">
+                  <p className="font-mono text-[12px] text-[var(--st-ink-subtle)]">
+                    Written by {SITE_CONFIG.founder.name}, {SITE_CONFIG.brand.name}.
+                  </p>
+                  <Link
+                    href={editorial.relatedService.href}
+                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--st-accent)] hover:text-[var(--st-ink)] transition-colors"
+                  >
+                    <span>{editorial.relatedService.label}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div
+                className="blog-html-content text-[15px] leading-relaxed text-[var(--st-ink-muted)] space-y-6"
+                dangerouslySetInnerHTML={{ __html: sanitizeLegacyHtml(legacy!.bodyHtml) }}
+              />
+            )}
           </article>
 
-          {/* Sticky Sidebar with high-converting CTA */}
+          {/* Studio Sidebar */}
           <aside className="lg:sticky lg:top-24 flex flex-col gap-6">
-            {/* conversion widget */}
-            <div 
-              className="glass p-6 rounded-[20px] border border-accent/30 text-center relative overflow-hidden shadow-sm"
-              style={{ background: "linear-gradient(135deg, rgba(32, 210, 190, 0.05) 0%, rgba(139, 92, 246, 0.03) 100%)" }}
-            >
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-accent to-accent-glow" />
-              <span className="text-[9px] font-bold text-accent tracking-widest uppercase block mb-1">Free Consultation</span>
-              <h3 className="font-serif text-xl text-foreground font-normal mb-3">Ready to Scale Your Brand?</h3>
-              <p className="text-[12.5px] text-foreground/60 leading-relaxed mb-6">
-                Get a free, custom website and SEO audit from Talha Majid. No commitments, just growth.
+            <div className="border border-[var(--st-rule)] border-t-2 border-t-[var(--st-accent)] bg-[var(--st-surface)] p-6 flex flex-col gap-4">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--st-accent)]">
+                EXPLORE OUR SERVICES
+              </span>
+              <h2 className="font-sans font-semibold text-[22px] leading-[1.18] tracking-[-0.025em] text-[var(--st-ink)]">
+                Turn Insights Into Working Systems
+              </h2>
+              <p className="text-[13.5px] leading-relaxed text-[var(--st-ink-muted)]">
+                Discuss AI automation, custom web engineering, or technical SEO directly with our
+                team.
               </p>
-              <a 
-                href="/#contact" 
-                className="inline-flex items-center justify-center gap-1.5 w-full font-sans text-[13px] font-semibold text-background bg-foreground px-5 py-3 rounded-full hover:scale-[1.02] transition-transform"
+              <Link
+                href={editorial ? editorial.relatedService.href : "/contact"}
+                className="ng-btn-primary inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-[13.5px] font-medium"
               >
-                <span>Book Free Audit</span>
-                <ChevronRight size={14} />
-              </a>
+                <span>{editorial ? editorial.relatedService.label : "Start a Conversation"}</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             </div>
 
-            {/* Directory guide */}
-            <div className="glass p-6 rounded-[20px] border border-glass-border bg-glass-bg shadow-sm">
-              <h4 className="font-serif text-[16px] text-foreground font-normal mb-3 border-b border-glass-border pb-2">Categories</h4>
-              <div className="flex flex-col gap-2.5">
-                <Link href="/blog" className="inline-flex items-center justify-between text-[13px] text-foreground/60 hover:text-foreground transition-colors">
-                  <span>SEO & Traffic</span>
-                  <ChevronRight size={12} className="text-foreground/20" />
-                </Link>
-                <Link href="/blog" className="inline-flex items-center justify-between text-[13px] text-foreground/60 hover:text-foreground transition-colors">
-                  <span>Paid Advertising</span>
-                  <ChevronRight size={12} className="text-foreground/20" />
-                </Link>
-                <Link href="/blog" className="inline-flex items-center justify-between text-[13px] text-foreground/60 hover:text-foreground transition-colors">
-                  <span>Web Engineering</span>
-                  <ChevronRight size={12} className="text-foreground/20" />
-                </Link>
-              </div>
-              <hr className="border-glass-border my-4" />
-              <Link href="/blog" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-foreground/50 hover:text-accent transition-colors">
-                <span>Browse Articles</span>
-                <ArrowRight size={12} />
-              </Link>
+            <div className="border border-[var(--st-rule)] bg-[var(--st-surface)] p-6">
+              <h3 className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--st-ink)] pb-3 mb-3 border-b border-[var(--st-rule)]">
+                SERVICE PILLARS
+              </h3>
+              <ul className="flex flex-col divide-y divide-[var(--st-rule)] text-[13.5px] text-[var(--st-ink-muted)] list-none">
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/services/ai-automation"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>AI Automation Services</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/services/ai-agents"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>Custom AI Agents</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/services/web-development"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>Web Development</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/services/seo-digital-marketing"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>SEO &amp; Digital Marketing</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+              </ul>
             </div>
           </aside>
         </div>
       </main>
 
-      {/* ── Footer Component ── */}
       <Footer />
     </div>
   );

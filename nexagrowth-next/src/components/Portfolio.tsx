@@ -1,206 +1,418 @@
 "use client";
-import React, { useState, useMemo } from "react";
-import { ArrowUpRight, FolderOpen, Tag, CheckCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useCallback } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { motion, AnimatePresence, type PanInfo } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, Sparkles } from "lucide-react";
 
-interface Project {
-  num: string;
-  name: string;
-  type: string;
-  category: "web" | "saas" | "ai" | "seo";
-  desc: string;
-  outcomes: string[];
-  result: string;
-  status: string;
-  color: string;
+type ProjectCategory = "all" | "ai-security" | "fullstack" | "platforms";
+
+interface PortfolioItem {
+  id: string;
+  index: string;
+  title: string;
+  category: Exclude<ProjectCategory, "all">;
+  categoryLabel: string;
+  badge: string;
+  description: string;
+  stack: string[];
+  image: string;
+  href: string;
 }
 
-const PROJECTS: Project[] = [
+const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    num: "01",
-    name: "NexaBuild SaaS Dashboard",
-    type: "SaaS Development + Web Engineering",
-    category: "saas",
-    desc: "A custom React/Next.js dashboard solution built for a logistics platform. Re-engineered data pipelines, implemented interactive charts, and optimized API endpoints to resolve loading lags.",
-    outcomes: ["Interactive web metrics dashboard", "Sub-1.5s API query responses", "+220% Signups conversion rate"],
-    result: "+220% Signups CVR",
-    status: "Live Production App",
-    color: "teal"
+    id: "ai-devsecops",
+    index: "01",
+    title: "AI DevSecOps Security Hub",
+    category: "ai-security",
+    categoryLabel: "AI & Security",
+    badge: "AI Security Platform",
+    description:
+      "Unified security command center combining Semgrep SAST, Gitleaks secret detection, Trivy container scanning, OSV dependency audits, and an AI Security Assistant for instant remediation guidance.",
+    stack: ["Next.js", "AI Assistant", "Semgrep", "Trivy", "CI/CD Security"],
+    image: "/images/portfolio/aidevsecops.jpg",
+    href: "/work",
   },
   {
-    num: "02",
-    name: "Artisan E-Commerce Hub",
-    type: "Web Development + Custom Store",
-    category: "web",
-    desc: "A high-end custom Shopify 2.0 theme built for a craft boutique. Designed frictionless COD shipping workflows, integrated local payment checkouts, and optimized core web vital speeds.",
-    outcomes: ["Custom theme layout files", "PKR direct local payment integration", "PKR 1.2M monthly sales"],
-    result: "PKR 1.2M/mo Sales",
-    status: "Live & Active Store",
-    color: "gold"
+    id: "spotter-ai",
+    index: "02",
+    title: "Spotter AI Route Planner",
+    category: "ai-security",
+    categoryLabel: "AI & Logistics",
+    badge: "Full-Stack AI App",
+    description:
+      "Intelligent route planning and logistics assistant built for dispatch efficiency, automated multi-stop optimization, and clean real-time operator workflows.",
+    stack: ["React", "TypeScript", "AI Routing", "Maps API"],
+    image: "/images/portfolio/spotter-ai.jpg",
+    href: "/work/spotter-ai-route-planner",
   },
   {
-    num: "03",
-    name: "AI Lead Chatbot & Workflow",
-    type: "AI Automation + CRM Integration",
-    category: "ai",
-    desc: "An intelligent chatbot and automated workflow system built for a B2B firm. Integrates custom OpenAI models into Slack/WhatsApp to capture, qualify, and route leads automatically.",
-    outcomes: ["24/7 client response bot", "Slack/WhatsApp API automation", "75% manual overhead saved"],
-    result: "75% Operation Saved",
-    status: "Active Workflow System",
-    color: "teal"
+    id: "spectraops",
+    index: "03",
+    title: "SpectraOps Cybersecurity Platform",
+    category: "ai-security",
+    categoryLabel: "Cybersecurity Web",
+    badge: "Enterprise Concept",
+    description:
+      "High-contrast enterprise cybersecurity storefront engineered for international security teams—combining clear threat-intel positioning with sub-second page transitions.",
+    stack: ["Next.js", "Tailwind CSS", "Enterprise UI", "Technical SEO"],
+    image: "/images/portfolio/spectraops.jpg",
+    href: "/work/spectraops",
   },
   {
-    num: "04",
-    name: "LuxeVibe Search Dominance",
-    type: "SEO Growth + Content SEO",
-    category: "seo",
-    desc: "A search-first content and mapping optimization campaign for a high-end apparel retailer. Built technical search content clusters, repaired crawling blocks, and dominated local search terms.",
-    outcomes: ["Google first-page positions", "320+ high-authority reviews", "+340% Organic traffic growth"],
-    result: "+340% Organic Traffic",
-    status: "Active SEO Campaign",
-    color: "gold"
-  }
+    id: "secure-banking-lab",
+    index: "04",
+    title: "Secure Banking Lab",
+    category: "ai-security",
+    categoryLabel: "FinTech Security",
+    badge: "Security Lab Build",
+    description:
+      "Hands-on financial security engineering lab demonstrating hardened authentication flows, RBAC isolation, transaction integrity checks, and OWASP defense patterns.",
+    stack: ["Node.js", "Security Architecture", "OWASP", "RBAC"],
+    image: "/images/portfolio/securebank.jpg",
+    href: "/work/secure-banking-lab",
+  },
+  {
+    id: "ums-fullstack",
+    index: "05",
+    title: "University Management System (UMS)",
+    category: "fullstack",
+    categoryLabel: "Full-Stack Portal",
+    badge: "Full-Stack Web App",
+    description:
+      "Complete Department of Computer Science portal with role-based student/faculty login, admin management dashboard, faculty directories, and institutional content workflows.",
+    stack: ["Full-Stack", "Admin Portal", "Role Auth", "Database CRUD"],
+    image: "/images/portfolio/ums-fullstack.jpg",
+    href: "/work",
+  },
+  {
+    id: "nexagrowth-platform",
+    index: "06",
+    title: "NexaGrowth Agency & 50+ Tools Hub",
+    category: "platforms",
+    categoryLabel: "SaaS & Growth Platform",
+    badge: "Live Production Build",
+    description:
+      "Our flagship Next.js 16 engineering platform featuring 50+ instant client-side SEO, PDF, image, and developer utilities, hardened CSP security, and dual-theme architecture.",
+    stack: ["Next.js 16", "TypeScript", "50+ Tools", "Technical SEO"],
+    image: "/images/portfolio/nexagrowth-platform.jpg",
+    href: "/tools",
+  },
+  {
+    id: "quizmaster",
+    index: "07",
+    title: "Web Dev QuizMaster",
+    category: "platforms",
+    categoryLabel: "Interactive Web App",
+    badge: "Frontend Engine",
+    description:
+      "Timed interactive developer assessment platform with live countdown timers, difficulty tiers, question navigation map, multi-language selector, and instant score analytics.",
+    stack: ["JavaScript", "Interactive UI", "Timer Engine", "Responsive"],
+    image: "/images/portfolio/quiz-app.jpg",
+    href: "/work",
+  },
+];
+
+const FILTERS: { id: ProjectCategory; label: string }[] = [
+  { id: "all", label: "All Builds" },
+  { id: "ai-security", label: "AI & Security" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "platforms", label: "Platforms & Apps" },
 ];
 
 export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState<"all" | "web" | "saas" | "ai" | "seo">("all");
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "all") return PROJECTS;
-    return PROJECTS.filter(p => p.category === activeFilter);
-  }, [activeFilter]);
+  const items =
+    activeFilter === "all"
+      ? PORTFOLIO_ITEMS
+      : PORTFOLIO_ITEMS.filter((p) => p.category === activeFilter);
+
+  const safeIndex = activeIndex % items.length;
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % items.length);
+  }, [items.length]);
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
+  }, [items.length]);
+
+  const handleFilterChange = (cat: ProjectCategory) => {
+    setActiveFilter(cat);
+    setActiveIndex(0);
+  };
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x < -60 || info.velocity.x < -300) {
+      handleNext();
+    } else if (info.offset.x > 60 || info.velocity.x > 300) {
+      handlePrev();
+    }
+  };
+
+  const currentProject = items[safeIndex];
+
+  // Build ordered stack: active card first, then up to 3 depth layers behind it
+  const visibleDepth = Math.min(4, items.length);
+  const stackCards = Array.from({ length: visibleDepth }, (_, offset) => {
+    const idx = (safeIndex + offset) % items.length;
+    return { item: items[idx], offset, idx };
+  });
 
   return (
-    <section id="work" className="w-full bg-background py-24 md:py-32 border-t border-glass-border relative">
+    <section
+      id="work"
+      className="w-full py-24 md:py-32 border-t border-glass-border relative overflow-x-clip"
+      aria-label="Selected portfolio builds"
+    >
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Header */}
-        <div className="w-full max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 bg-glass-bg border border-glass-border rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-text-muted mb-6">
-            <span>Redefining Selected Works</span>
+        {/* Header Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-accent mb-5">
+              <Layers size={12} />
+              <span>Real Portfolio Builds · 3D Interactive Stack</span>
+            </div>
+            <h2 className="font-serif text-[36px] sm:text-[48px] md:text-[58px] font-normal leading-[1.08] text-foreground tracking-tight">
+              Verified software &amp; platforms{" "}
+              <em className="italic text-foreground/60">engineered to ship</em>.
+            </h2>
           </div>
-          <h2 className="font-serif text-[36px] sm:text-[48px] md:text-[54px] font-normal leading-[1.15] text-foreground mb-6">
-            Proven engineering outcomes — <em className="italic text-foreground/60">our selected case archives</em>.
-          </h2>
-          <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don't manufacture fake testimonials. We let our actual engineering, custom software, and active platform systems demonstrate our capabilities.
-          </p>
-        </div>
 
-        {/* Filter Tabs */}
-        <div className="flex gap-2 mb-12 overflow-x-auto pb-2 scrollbar-none justify-start md:justify-center">
-          {[
-            { id: "all", label: "All Case Studies" },
-            { id: "web", label: "Web Development" },
-            { id: "saas", label: "SaaS Development" },
-            { id: "ai", label: "AI Automation" },
-            { id: "seo", label: "SEO Growth" }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id as any)}
-              className={`px-5 py-2.5 rounded-full text-[12.5px] font-semibold transition-all duration-300 border flex-shrink-0 cursor-pointer ${
-                activeFilter === tab.id
-                  ? "bg-accent/15 border-accent/40 text-accent shadow-[0_0_15px_rgba(51,214,200,0.15)]"
-                  : "border-glass-border text-foreground/60 hover:text-foreground hover:border-foreground/25 hover:bg-glass-hover glass"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Cards Column */}
-        <div className="flex flex-col gap-12">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((p) => {
-              const outlineBorder = p.color === "teal"
-                ? "hover:border-accent-teal/20"
-                : "hover:border-accent-gold/20";
-              
-              return (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.4 }}
-                  key={p.name}
-                  className={`group p-8 md:p-12 rounded-[32px] glass border border-glass-border hover:bg-glass-hover transition-all duration-500 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative overflow-hidden ${outlineBorder}`}
+          <div className="flex flex-col items-start lg:items-end gap-4">
+            {/* Filter Pills */}
+            <div className="flex flex-wrap gap-2">
+              {FILTERS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleFilterChange(tab.id)}
+                  className={`px-4 py-2 rounded-full text-[12px] font-semibold transition-colors border cursor-pointer ${
+                    activeFilter === tab.id
+                      ? "bg-accent/15 border-accent/45 text-accent"
+                      : "border-glass-border text-foreground/65 hover:text-foreground hover:border-foreground/25 glass"
+                  }`}
                 >
-                  {/* Number Backdrop */}
-                  <div className="absolute right-8 top-6 font-serif text-[110px] leading-none text-foreground/[0.02] select-none group-hover:scale-105 transition-transform duration-500 font-bold hidden md:block">
-                    {p.num}
-                  </div>
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <p className="text-[12px] text-text-muted">
+              Drag, click, or use arrows to cycle the 3D card stack ({safeIndex + 1} / {items.length})
+            </p>
+          </div>
+        </div>
 
-                  {/* Info Block */}
-                  <div className="lg:col-span-7 flex flex-col justify-between">
-                    <div>
-                      {/* Header */}
-                      <div className="flex flex-wrap items-center gap-3 mb-6">
-                        <span className="text-[10px] font-bold text-accent tracking-wider uppercase bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">
-                          {p.status}
+        {/* 3D Overlay Stack + Active Project Details Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left / Center: 3D Perspective Overlay Deck */}
+          <div
+            className="lg:col-span-7 relative h-[350px] sm:h-[430px] md:h-[470px] flex items-center justify-center pt-14"
+            style={{ perspective: "1400px" }}
+          >
+            <div className="relative w-full h-full">
+              <AnimatePresence initial={false} mode="popLayout">
+                {stackCards.map(({ item, offset, idx }) => {
+                  const isFront = offset === 0;
+                  const yOffset = -offset * 24;
+                  const scale = 1 - offset * 0.055;
+                  const rotateX = isFront ? 0 : offset * 2.5;
+
+                  return (
+                    <motion.div
+                      key={item.id}
+                      style={{
+                        zIndex: (visibleDepth - offset) * 10,
+                        transformOrigin: "center top",
+                      }}
+                      initial={{
+                        opacity: 0,
+                        y: 40,
+                        scale: 0.95,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        y: yOffset,
+                        scale,
+                        rotateX,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        x: -110,
+                        scale: 0.92,
+                        rotateZ: -4,
+                        transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 26,
+                        mass: 0.85,
+                      }}
+                      drag={isFront ? "x" : false}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.22}
+                      onDragEnd={isFront ? handleDragEnd : undefined}
+                      onClick={() => {
+                        if (!isFront) setActiveIndex(idx);
+                        else handleNext();
+                      }}
+                      className={`absolute inset-0 rounded-[24px] overflow-hidden border bg-[var(--bg-mid)] shadow-[0_26px_65px_-16px_rgba(0,0,0,0.62)] ${
+                        isFront
+                          ? "border-accent/50 cursor-grab active:cursor-grabbing"
+                          : "border-glass-border cursor-pointer hover:border-foreground/35"
+                      }`}
+                    >
+                      {/* Window Chrome Bar */}
+                      <div className="flex items-center justify-between px-4 py-2.5 border-b border-glass-border bg-[var(--bg-elevated)]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" />
+                        </div>
+                        <span className="font-mono text-[11px] text-text-muted truncate max-w-[60%]">
+                          {item.index} · {item.title}
                         </span>
-                        <span className="text-[11px] font-medium text-text-subtle">
-                          {p.type}
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-accent shrink-0">
+                          {item.badge}
                         </span>
                       </div>
 
-                      {/* Name & Desc */}
-                      <h3 className="font-serif text-[28px] sm:text-[36px] text-foreground leading-tight mb-4">
-                        {p.name}
-                      </h3>
-                      <p className="text-[14px] text-text-muted leading-relaxed max-w-xl mb-8">
-                        {p.desc}
-                      </p>
-                    </div>
-
-                    {/* Actions */}
-                    <div>
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-2.5 text-[13px] font-semibold text-foreground group-hover:text-foreground/90 transition-colors duration-300 w-fit"
-                      >
-                        <span>Request custom strategy brief</span>
-                        <span className="w-8 h-8 rounded-full bg-glass-bg border border-glass-border group-hover:bg-glass-hover flex items-center justify-center transition-colors duration-300">
-                          <ArrowUpRight size={14} className="text-foreground transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Outcomes Grid */}
-                  <div className="lg:col-span-5 p-6 md:p-8 rounded-2xl glass border border-glass-border flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <h4 className="text-[12px] font-semibold text-accent-gold uppercase tracking-widest flex items-center gap-2">
-                          <FolderOpen size={13} />
-                          <span>Target Deliverables Mapped</span>
-                        </h4>
-                        <span className="text-[11px] font-bold text-accent bg-accent/10 border border-accent/25 px-2.5 py-0.5 rounded-md">
-                          {p.result}
-                        </span>
+                      {/* Real Project Screenshot */}
+                      <div className="relative w-full h-[calc(100%-38px)] bg-[var(--bg-mid)]">
+                        <Image
+                          src={item.image}
+                          alt={`${item.title} — ${item.categoryLabel} screenshot`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          priority={item.id === "ai-devsecops"}
+                          className="object-cover object-top select-none pointer-events-none"
+                        />
+                        {!isFront && (
+                          <div
+                            className="absolute inset-0 bg-background/45 pointer-events-none"
+                            style={{ opacity: Math.min(0.7, offset * 0.24) }}
+                          />
+                        )}
+                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none" />
                       </div>
-                      
-                      <ul className="flex flex-col gap-4">
-                        {p.outcomes.map((out) => (
-                          <li key={out} className="flex items-start gap-3">
-                            <CheckCircle size={16} className="text-accent-teal mt-0.5 flex-shrink-0" />
-                            <span className="text-[13.5px] text-foreground/90 leading-normal">{out}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          </div>
 
-                    <div className="mt-8 pt-4 border-t border-glass-border flex items-center gap-2 text-text-subtle text-[11px]">
-                      <Tag size={12} />
-                      <span>Outcome-focused engineering model</span>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+          {/* Right: Active Card Details + Controls */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentProject.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="glass rounded-[24px] border border-glass-border p-7 md:p-8"
+              >
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-accent bg-accent/10 border border-accent/25 px-3 py-1 rounded-full">
+                    <Sparkles size={11} />
+                    {currentProject.categoryLabel}
+                  </span>
+                  <span className="font-mono text-[12px] text-text-subtle">
+                    {currentProject.index} / 0{items.length}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-[28px] sm:text-[34px] text-foreground font-normal leading-tight mb-3">
+                  {currentProject.title}
+                </h3>
+
+                <p className="text-[14px] text-text-muted leading-relaxed mb-6">
+                  {currentProject.description}
+                </p>
+
+                {/* Tech Stack Chips */}
+                <div className="flex flex-wrap gap-2 mb-7">
+                  {currentProject.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[11.5px] font-medium text-foreground/80 bg-glass-bg border border-glass-border px-3 py-1 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={currentProject.href}
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-background bg-foreground px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity"
+                  >
+                    <span>Inspect Project</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground glass border border-glass-border hover:border-accent px-5 py-2.5 rounded-full transition-colors"
+                  >
+                    <span>Build Something Similar</span>
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Deck Navigation Controls + Quick Jump Dots */}
+            <div className="flex items-center justify-between gap-4 px-1">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous portfolio build"
+                  className="w-11 h-11 rounded-full glass border border-glass-border hover:border-accent text-foreground flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next portfolio build"
+                  className="w-11 h-11 rounded-full glass border border-glass-border hover:border-accent text-foreground flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Select project">
+                {items.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === safeIndex}
+                    aria-label={`Show ${item.title}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === safeIndex
+                        ? "w-7 bg-accent"
+                        : "w-2 bg-foreground/25 hover:bg-foreground/50"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <Link
+                href="/portfolio"
+                className="text-[12.5px] font-semibold text-accent hover:underline inline-flex items-center gap-1"
+              >
+                <span>All Work</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

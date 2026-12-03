@@ -4,7 +4,7 @@ import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
-import { CheckCircle2, ArrowRight, Download } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function ThankYouPage() {
   const [visible, setVisible] = useState(false);

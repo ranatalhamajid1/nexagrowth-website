@@ -3,8 +3,7 @@ import Footer from "../../components/Footer";
 import React, { useState, useMemo } from "react";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
-import Link from "next/link";
-import { Sparkles, ArrowRight, Wrench, Binary, Smile, Calculator, HelpCircle, Palette, FileText, Landmark, Search, ShieldCheck, QrCode, Type, Globe, FileJson, Hash, RefreshCw, Scissors, Lock, Timer, Percent, Tag, DollarSign, Calendar, Eye, Image } from "lucide-react";
+import { Sparkles, ArrowRight, Wrench, Binary, Smile, Calculator, HelpCircle, Palette, FileText, Landmark, Search, ShieldCheck, QrCode, Type, Globe, FileJson, Hash, RefreshCw, Scissors, Lock, Timer, Percent, Tag, DollarSign, Calendar, Image as ImageIcon } from "lucide-react";
 
 interface ToolItem {
   title: string;
@@ -153,7 +152,7 @@ export default function ToolsHubPage() {
     {
       title: "Image to PDF Converter",
       desc: "Convert images (JPG, PNG, WebP) to high-quality PDF files. Reorder images and download instantly.",
-      icon: <Image className="w-5 h-5" />,
+      icon: <ImageIcon className="w-5 h-5" />,
       url: "/tools/image-to-pdf",
       tag: "PDF",
     },
@@ -196,7 +195,7 @@ export default function ToolsHubPage() {
     {
       title: "Image Compressor",
       desc: "Compress JPG, PNG, or WebP images while maintaining optimal quality. 100% local.",
-      icon: <Image className="w-5 h-5" />,
+      icon: <ImageIcon className="w-5 h-5" />,
       url: "/tools/image-compressor",
       tag: "Image",
       featured: true
@@ -204,7 +203,7 @@ export default function ToolsHubPage() {
     {
       title: "Image Resizer",
       desc: "Resize JPG, PNG, and WebP images to custom dimensions in pixels. Lock aspect ratio.",
-      icon: <Image className="w-5 h-5" />,
+      icon: <ImageIcon className="w-5 h-5" />,
       url: "/tools/image-resizer",
       tag: "Image",
     },
@@ -225,7 +224,7 @@ export default function ToolsHubPage() {
     {
       title: "Screenshot to Image",
       desc: "Capture browser tabs, windows, or your screen and download as a high-quality PNG image.",
-      icon: <Image className="w-5 h-5" />,
+      icon: <ImageIcon className="w-5 h-5" />,
       url: "/tools/screenshot-to-image",
       tag: "Image",
     },
@@ -411,7 +410,7 @@ export default function ToolsHubPage() {
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
-            <Wrench size={12} className="text-accent animate-pulse" />
+            <Wrench size={12} className="text-accent" aria-hidden="true" />
             100% Free Resources
           </div>
           <h1 className="font-serif text-[48px] sm:text-[68px] md:text-[80px] font-normal leading-[1.0] tracking-[-2px] text-foreground mb-6 fade-rise-headline">
@@ -437,8 +436,8 @@ export default function ToolsHubPage() {
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 py-4 pb-24 relative z-20">
         
-        {/* ── Category Filters ── */}
-        <div className="flex gap-2 mb-12 overflow-x-auto pb-3 scrollbar-none justify-start md:justify-center">
+        {/* ── Category Filters (Centered & Wrapping across all viewports) ── */}
+        <div className="flex flex-wrap gap-2 mb-12 pb-3 justify-center">
           {categories.map((cat) => (
             <button
               key={cat}

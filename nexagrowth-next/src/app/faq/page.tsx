@@ -5,7 +5,8 @@ import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, HelpCircle, ChevronDown, Search, ArrowRight, MessageSquare } from "lucide-react";
+import { HelpCircle, ChevronDown, Search, ArrowRight, MessageSquare } from "lucide-react";
+import { safeJsonLd } from "../../lib/security";
 
 interface FAQItem {
   id: string;
@@ -150,21 +151,21 @@ export default function FAQPage() {
       {/* Dynamic Schema Injection */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
       />
 
       {/* ── Page Hero ── */}
       <header className="page-hero w-full relative">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
-            <HelpCircle size={12} className="text-accent animate-pulse" />
+            <HelpCircle size={12} className="text-accent" aria-hidden="true" />
             Help Center
           </div>
           <h1 className="font-serif text-[48px] sm:text-[68px] md:text-[80px] font-normal leading-[1.0] tracking-[-2px] text-foreground mb-6 fade-rise-headline">
             Frequently Asked Questions
           </h1>
           <p className="text-[15px] sm:text-[17px] md:text-[18px] font-normal text-foreground/60 leading-[1.7] max-w-[640px] mb-8 fade-rise-subheadline">
-            Everything you need to know about scaling your brand with NexaGrowth. Can't find what you need? WhatsApp us directly.
+            Everything you need to know about scaling your brand with NexaGrowth. Can&apos;t find what you need? WhatsApp us directly.
           </p>
 
           {/* Search bar inside Hero */}

@@ -1,0 +1,32 @@
+# NexaGrowth — UI Library Component Matrix
+
+- **Date:** 2026-11-28
+- **Purpose:** Evidence-based selection matrix evaluating candidate components from six reference repositories for the **Independent Digital Engineering Studio** transformation of NexaGrowth.
+- **Guiding Standard:** Adopt or adapt only components that solve a concrete NexaGrowth communication or interaction problem; reject decorative noise, heavy WebGL shaders, duplicate animation runtimes, and generic SaaS clichés.
+
+---
+
+## Component Evaluation Matrix
+
+| Repository | License | Candidate Component | Intended Page / Section | Dependencies Required | React 19 & Tailwind v4 Compatibility | Accessibility Notes | Performance Cost | Decision | Rationale |
+|---|---|---|---|---|---|---|---|---|---|
+| `DavidHDev/react-bits` | MIT + Commons Clause | **Split Text** → `SplitDisplayText` | Hero monumental display headline | Existing `framer-motion` | **Compatible** (TS/Tailwind source port) | Renders full semantic `<h1>` with `aria-label`; individual word spans `aria-hidden="true"`; instant static text under `prefers-reduced-motion` | **Low** (GPU `transform`/`opacity`, runs once on mount) | **Adapt** | Creates a confident, single orchestrated typographic entrance without cluttering the hero with floating widgets. Compliant with Commons Clause (application use only). |
+| `DavidHDev/react-bits` | MIT + Commons Clause | **Aurora / Liquid Chrome / Particles / Splash Cursor** | Background / Cursor | `ogl` / `three` WebGL | Requires new heavy WebGL deps | Motion sensitivity risk; can reduce text contrast | **High** (continuous GPU/RAF loop; poor on 8GB RAM laptops & mobile battery) | **Reject** | Directly conflicts with the matte editorial studio identity and anti-AI-slop performance standards. |
+| `ibelick/motion-primitives` | MIT | **Transition Panel** → `EditorialTransitionPanel` | Interactive Service Index ("What We Do") dossier viewer | Existing `framer-motion` | **Compatible** (source-ported; demo repo package.json NOT used) | Preserves semantic region updates & `aria-live="polite"`; instant swap under `prefers-reduced-motion` | **Low** (`AnimatePresence mode="wait"`, short 220ms transition) | **Adapt** | Replaces repetitive 3-column service cards with an editorial Swiss index + crisp dossier panel. |
+| `ibelick/motion-primitives` | MIT | **Border Trail** | Cards / Buttons | Existing `framer-motion` | Compatible | Distracting continuous motion if always running | **Medium** (infinite keyframe loop) | **Reject** | Infinite glowing border loops read as generic AI/SaaS decoration; replaced with sharp architectural hairlines. |
+| `ibelick/motion-primitives` | MIT | **Morphing Dialog** | Future Case Study Quick-Inspect (Phase 2+) | Existing `framer-motion` | Compatible | Requires strict focus trap & Escape handling | **Low–Medium** | **Defer / Adapt Later** | Not needed for Milestone 1 preview; candidate for full `/work` case study rollout after visual sign-off. |
+| `nolly-studio/cult-ui` | MIT | **Shift Card** → `ArchiveFrame` | Editorial Project Archive ("What We Build") | Existing `framer-motion`, Tailwind v4 | **Compatible** (ref-as-prop React 19 clean port) | Full keyboard focus ring, semantic `<figure>`/`<figcaption>`, clear `alt` text; static under reduced motion | **Low** (CSS scale/border transition + optimized `.webp`/`.avif` assets) | **Adapt** | Gives each real project screenshot (`Spotter AI`, `SpectraOps`, `Secure Banking Lab`, `UMS`) an art-directed editorial plate with an archival spec footer instead of generic rounded cards. |
+| `nolly-studio/cult-ui` | MIT | **Texture Card / Retro 3D Buttons** | General surfaces | Tailwind v4 | Compatible | Neutral | **Low** | **Reject** | Heavy skeuomorphic/noise textures conflict with crisp Swiss architectural minimalism. |
+| `magicuidesign/magicui` | MIT | **Animated Beam** → `ArchitectureBeam` | AI Automation Engineering Publication Visual | Existing `framer-motion`, native SVG | **Compatible** | Decorative `<svg aria-hidden="true">` layered behind semantic HTML node list so screen readers read the full 5-stage pipeline cleanly; pulses halt under `prefers-reduced-motion` | **Low** (lightweight SVG stroke/gradient animation; no `<canvas>`) | **Adapt** | Communicates real AI workflow orchestration (`Trigger → Guard → Agent → Human Approval → Output`) far better than decorative stock art or fake terminals. |
+| `magicuidesign/magicui` | MIT | **Globe / Confetti / Orbiting Circles / Meteors** | Hero / Background | `cobe`, `canvas-confetti` | Requires extra deps | High distraction; low information density | **High** | **Reject** | Textbook generic AI-agency template tropes with zero engineering credibility. |
+| `shadcn-ui/ui` | MIT | **Tabs** (WAI-ARIA Roving Focus Pattern) → `StudioTabs` | AI Automation workflow scenario switcher | Zero new deps (native React + `clsx`/`tailwind-merge`) | **Compatible** (React 19 native) | Full `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation | **Negligible** | **Adapt** | Provides rock-solid keyboard accessibility without adding unused Radix runtime packages in Milestone 1. |
+| `shadcnblocks/kibo` (Kibo UI, originally by Hayden Bleasel) | MIT | **Pill / Status Indicator** → `StudioStatusPill` | Project Archive honest status stamps (`Live`, `Render Paused · HTTP 503`, `Founder Live`) | Zero new deps (`clsx`/`tailwind-merge`) | **Compatible** (Tailwind v4 CSS variables) | High-contrast semantic text + non-pulsing static indicator dot (never relies on color alone) | **Negligible** | **Adapt** | Solves a real NexaGrowth honesty requirement: clearly distinguishing live deployments from paused Render services (`HTTP 503`) and academic/concept work. |
+| `shadcnblocks/kibo` (Kibo UI) | MIT | **Marquee / Banner / Dropzone** | Homepage / Tools | Optional deps | Compatible | Continuous marquee motion conflicts with editorial calm | **Low–Medium** | **Reject** | Marquee logo strips feel templated and undermine editorial authority. |
+
+---
+
+## Milestone 1 Summary Counts
+- **Repositories Evaluated:** 6 (`react-bits`, `motion-primitives`, `cult-ui`, `magicui`, `shadcn/ui`, `kibo`)
+- **Components Adapted (Source-Owned):** 5 (`SplitDisplayText`, `EditorialTransitionPanel`, `ArchiveFrame`, `ArchitectureBeam`, `StudioTabs` + `StudioStatusPill`)
+- **Components Rejected:** 10+ generic/heavy/cliché patterns (WebGL shaders, globes, meteors, border trails, confetti, marquees)
+- **New npm Packages Installed:** **0**
