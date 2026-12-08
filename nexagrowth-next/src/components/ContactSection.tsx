@@ -23,6 +23,7 @@ interface ContactFormValues {
   service: string;
   budget: string;
   details: string;
+  _gotcha: string;
 }
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
@@ -66,10 +67,17 @@ export default function ContactSection({
     service: initialService,
     budget: "",
     details: "",
+    _gotcha: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formErrorSummary, setFormErrorSummary] = useState<string | null>(null);
   const [submittedBrief, setSubmittedBrief] = useState<ContactFormValues | null>(null);
+  const [submissionStatus, setSubmissionStatus] = useState<{
+    recorded: boolean;
+    enquiryRef?: string;
+    note?: string;
+  } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const validate = (data: ContactFormValues): FieldErrors => {
@@ -114,8 +122,10 @@ export default function ContactSection({
     if (formErrorSummary) setFormErrorSummary(null);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
 
@@ -125,8 +135,63 @@ export default function ContactSection({
     }
 
     setFormErrorSummary(null);
-    setSubmittedBrief({ ...values });
-    setCopied(false);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/confirm-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          company: values.company,
+          service: values.service,
+          budget: values.budget,
+          details: values.details,
+          _gotcha: values._gotcha,
+        }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        enquiry_ref?: string;
+        error?: string;
+      };
+
+      if (response.ok && data.ok) {
+        setSubmissionStatus({
+          recorded: true,
+          enquiryRef: data.enquiry_ref,
+          note: "Your enquiry has been logged for team review. You can also copy or send a copy via Email or WhatsApp below.",
+        });
+        setSubmittedBrief({ ...values });
+        setCopied(false);
+        return;
+      }
+
+      if (response.status === 400 || response.status === 429) {
+        setFormErrorSummary(
+          data.error || "Please check your details and try again in a moment."
+        );
+        return;
+      }
+
+      // 501 (not configured) or 502 (HQ offline): graceful fallback to brief handoff
+      setSubmissionStatus({
+        recorded: false,
+        note: "Direct server-side intake is currently offline; choose Email, WhatsApp, or Copy Brief below to send your structured brief.",
+      });
+      setSubmittedBrief({ ...values });
+      setCopied(false);
+    } catch {
+      setSubmissionStatus({
+        recorded: false,
+        note: "Unable to reach the intake endpoint right now; choose Email, WhatsApp, or Copy Brief below to send your structured brief.",
+      });
+      setSubmittedBrief({ ...values });
+      setCopied(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const formatBriefText = (brief: ContactFormValues) =>
@@ -326,6 +391,18 @@ export default function ContactSection({
 
               {!submittedBrief ? (
                 <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-gotcha">Leave this field blank</label>
+                    <input
+                      id="contact-gotcha"
+                      name="_gotcha"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={values._gotcha}
+                      onChange={handleChange}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -513,9 +590,10 @@ export default function ContactSection({
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="ng-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 text-[14px] font-medium cursor-pointer"
+                      disabled={isSubmitting}
+                      className="ng-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 text-[14px] font-medium cursor-pointer disabled:opacity-60"
                     >
-                      <span>Prepare Project Brief</span>
+                      <span>{isSubmitting ? "Submitting Brief..." : "Submit Project Brief"}</span>
                       <Send size={15} aria-hidden="true" />
                     </button>
                   </div>
@@ -530,11 +608,18 @@ export default function ContactSection({
                     />
                     <div>
                       <h3 className="font-sans font-semibold text-[20px] leading-tight text-[var(--st-ink)]">
-                        Brief Validated &amp; Ready to Deliver
+                        {submissionStatus?.recorded
+                          ? "Brief Received & Queued for Review"
+                          : "Brief Validated & Ready to Deliver"}
                       </h3>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--st-ink-muted)]">
-                        Because direct server-side email submission is pending backend integration,
-                        choose your preferred handoff below to send your structured brief right now.
+                        {submissionStatus?.note ||
+                          "Choose your preferred handoff below to send your structured brief right now."}
+                        {submissionStatus?.enquiryRef ? (
+                          <span className="block mt-1 font-mono text-[12px] text-[var(--st-ink)]">
+                            Reference: {submissionStatus.enquiryRef}
+                          </span>
+                        ) : null}
                       </p>
                     </div>
                   </div>

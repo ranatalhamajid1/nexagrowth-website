@@ -1,7 +1,7 @@
 "use client";
 import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 
-export type Theme = "light" | "dark";
+export type Theme = "dark" | "light";
 
 const STORAGE_KEY = "ng-theme";
 
@@ -27,26 +27,23 @@ function notifyListeners() {
   listeners.forEach((listener) => listener());
 }
 
-function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+function normalizeTheme(raw: string | null | undefined): Theme {
+  if (raw === "light" || raw === "notebook" || raw === "field-guide") return "light";
+  return "dark";
 }
 
 function readResolvedTheme(): Theme {
   if (typeof window === "undefined") return "dark";
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") {
-      return stored;
+    if (stored) {
+      return normalizeTheme(stored);
     }
   } catch {
-    // Ignore storage access errors in restricted browsing contexts
+    // Ignore storage restrictions
   }
   const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") {
-    return attr;
-  }
-  return getSystemTheme();
+  return normalizeTheme(attr);
 }
 
 function subscribe(callback: () => void) {
@@ -56,28 +53,10 @@ function subscribe(callback: () => void) {
     if (e.key === STORAGE_KEY) callback();
   };
 
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const onMediaChange = () => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored !== "light" && stored !== "dark") {
-        const next = getSystemTheme();
-        document.documentElement.setAttribute("data-theme", next);
-        document.documentElement.style.colorScheme = next;
-        callback();
-      }
-    } catch {
-      callback();
-    }
-  };
-
   window.addEventListener("storage", onStorage);
-  mediaQuery.addEventListener("change", onMediaChange);
-
   return () => {
     listeners.delete(callback);
     window.removeEventListener("storage", onStorage);
-    mediaQuery.removeEventListener("change", onMediaChange);
   };
 }
 
@@ -85,22 +64,8 @@ function getServerSnapshot(): Theme {
   return "dark";
 }
 
-let transitionTimer: ReturnType<typeof setTimeout> | null = null;
-
-function applyThemeToDocument(next: Theme, animate: boolean) {
+function applyThemeToDocument(next: Theme) {
   const root = document.documentElement;
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (animate && !reducedMotion) {
-    root.classList.add("theme-transitioning");
-    if (transitionTimer) clearTimeout(transitionTimer);
-    transitionTimer = setTimeout(() => {
-      root.classList.remove("theme-transitioning");
-    }, 280);
-  } else {
-    root.classList.remove("theme-transitioning");
-  }
   root.setAttribute("data-theme", next);
   root.style.colorScheme = next;
 }
@@ -109,23 +74,23 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const theme = useSyncExternalStore(subscribe, readResolvedTheme, getServerSnapshot);
 
   useEffect(() => {
-    applyThemeToDocument(theme, false);
+    applyThemeToDocument(theme);
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {
+    const clean = normalizeTheme(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(STORAGE_KEY, clean);
     } catch {
-      // Continue applying in-memory even if storage is unavailable
+      // Continue applying in-memory
     }
-    applyThemeToDocument(next, true);
+    applyThemeToDocument(clean);
     notifyListeners();
   }, []);
 
   const toggleTheme = useCallback(() => {
     const current = readResolvedTheme();
-    const next: Theme = current === "dark" ? "light" : "dark";
-    setTheme(next);
+    setTheme(current === "dark" ? "light" : "dark");
   }, [setTheme]);
 
   return (

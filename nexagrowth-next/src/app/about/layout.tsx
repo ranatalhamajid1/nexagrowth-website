@@ -4,16 +4,16 @@ import { SITE_CONFIG } from "../../lib/siteConfig";
 const url = `${SITE_CONFIG.brand.domain}/about`;
 
 export const metadata: Metadata = {
-  title: "About NexaGrowth — Founder Story, Mission & Engineering Ethos",
+  title: "About — Founder Story, Mission & Engineering Ethos",
   description:
     "Meet Rana Talha Majid and the NexaGrowth team. Learn how we combine full-stack software engineering, AI automation, and technical SEO for measurable growth.",
   alternates: { canonical: url },
   openGraph: {
-    title: "About NexaGrowth — Founder Story, Mission & Engineering Ethos",
+    title: "About — Founder Story, Mission & Engineering Ethos | NexaGrowth",
     description:
-      "Combining full-stack engineering, AI automation, and data-backed SEO to build measurable growth systems.",
+      "Combining full-stack engineering, AI automation, and technical SEO to build durable digital platforms.",
     url,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth — Web Engineering, AI Automation & Technical SEO" }],
   },
 };
 

@@ -8,7 +8,7 @@ import ThemeProvider from "../components/ThemeProvider";
 import ScrollProgress from "../components/ScrollProgress";
 import CookieConsent from "../components/CookieConsent";
 import FloatingContactWidget from "../components/FloatingContactWidget";
-import { SITE_CONFIG } from "../lib/siteConfig";
+import { SERVICES, SITE_CONFIG } from "../lib/siteConfig";
 import { safeJsonLd } from "../lib/security";
 
 const instrumentSerif = Instrument_Serif({
@@ -22,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -35,8 +35,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#07080B" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#111417" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -45,11 +45,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.brand.domain),
   title: {
-    default: "NexaGrowth — AI Automation, Web Development & Digital Growth Partner",
+    default: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
     template: "%s | NexaGrowth",
   },
   description:
-    "Custom Next.js web development, SaaS software engineering, AI automation & AI agents, Shopify e-commerce, and technical SEO for ambitious businesses in Pakistan, USA, UK, and Canada.",
+    "Custom Next.js web development, SaaS software engineering, guarded AI automation, Shopify storefronts, and technical SEO for global and Pakistan teams.",
   alternates: {
     canonical: `${SITE_CONFIG.brand.domain}/`,
   },
@@ -59,37 +59,38 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "NexaGrowth — AI Automation, Web Development & Digital Growth Partner",
+    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
     description:
-      "We engineer high-performance custom websites, production SaaS applications, AI workflow automations, Shopify storefronts, and technical SEO systems.",
+      "Production Next.js websites, custom SaaS applications, guarded AI agents, Shopify storefronts, and technical SEO built for measurable growth.",
     url: `${SITE_CONFIG.brand.domain}/`,
     siteName: "NexaGrowth",
-    images: [
-      {
-        url: "/logo.png",
-        width: 800,
-        height: 800,
-        alt: "NexaGrowth Logo",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexaGrowth — AI Automation, Web Development & Digital Growth Partner",
+    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
     description:
-      "Custom websites, SaaS platforms, AI automation, Shopify e-commerce, and technical SEO built for measurable growth.",
-    images: ["/logo.png"],
+      "Production Next.js websites, custom SaaS platforms, AI workflow automation, Shopify storefronts, and technical SEO.",
   },
   robots:
     process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
 };
 
-// Runs synchronously before first paint so saved or dark-default theme applies with zero flash.
-const themeInitScript = `(function(){try{var k='ng-theme';var s=window.localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+// Runs synchronously before first paint so saved color mode applies with zero flash.
+const themeInitScript = `(function(){try{var k='ng-theme';var s=window.localStorage.getItem(k);var t=(s==='light'||s==='notebook'||s==='field-guide')?'light':'dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}})();`;
 
 const schemaMarkup = {
   "@context": "https://schema.org",
@@ -107,17 +108,65 @@ const schemaMarkup = {
         url: `${SITE_CONFIG.brand.domain}/logo.png`,
         caption: "NexaGrowth",
       },
+      founder: {
+        "@type": "Person",
+        "@id": `${SITE_CONFIG.brand.domain}/#founder`,
+        name: SITE_CONFIG.founder.name,
+        jobTitle: SITE_CONFIG.founder.role,
+        url: SITE_CONFIG.founder.website,
+        sameAs: [SITE_CONFIG.founder.linkedin, SITE_CONFIG.founder.website],
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+923390061165",
+        contactType: "sales",
+        email: SITE_CONFIG.contact.email.label,
+        availableLanguage: ["English", "Urdu"],
+      },
       sameAs: [
         SITE_CONFIG.contact.instagram.href,
         SITE_CONFIG.contact.facebook.href,
         SITE_CONFIG.contact.linkedin.companyHref,
       ],
+      knowsAbout: [
+        "Next.js Web Development",
+        "SaaS Software Engineering",
+        "AI Workflow Automation",
+        "Custom AI Agents",
+        "Technical SEO",
+        "Shopify E-commerce Development",
+      ],
       areaServed: [
-        { "@type": "Country", name: "Pakistan" },
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "United Kingdom" },
         { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "Country", name: "Pakistan" },
       ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_CONFIG.brand.domain}/#service`,
+      name: "NexaGrowth Digital Engineering & SEO Studio",
+      url: `${SITE_CONFIG.brand.domain}/`,
+      provider: { "@id": `${SITE_CONFIG.brand.domain}/#organization` },
+      telephone: "+923390061165",
+      email: SITE_CONFIG.contact.email.label,
+      priceRange: "$$",
+      areaServed: ["United States", "United Kingdom", "Canada", "United Arab Emirates", "Pakistan"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Engineering & Growth Services",
+        itemListElement: SERVICES.map((svc) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: svc.title,
+            description: svc.summary,
+            url: `${SITE_CONFIG.brand.domain}${svc.href}`,
+          },
+        })),
+      },
     },
     {
       "@type": "WebSite",
@@ -151,10 +200,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent/30 selection:text-foreground overflow-x-clip">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent/25 selection:text-foreground overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-[6px] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--st-accent-ink)]"
         >
           Skip to main content
         </a>
@@ -183,7 +232,6 @@ export default function RootLayout({
 
         <ThemeProvider>
           <ScrollProgress />
-          <div className="noise-overlay" aria-hidden="true" />
           {children}
           <FloatingContactWidget />
           <CookieConsent />

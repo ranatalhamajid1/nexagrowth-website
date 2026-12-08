@@ -8,20 +8,32 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("ng-cookie-consent");
-    if (!consent) {
-      const timer = setTimeout(() => setVisible(true), 2500);
-      return () => clearTimeout(timer);
+    try {
+      const consent = localStorage.getItem("ng-cookie-consent");
+      if (!consent) {
+        const timer = setTimeout(() => setVisible(true), 2500);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Ignore storage restrictions
     }
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem("ng-cookie-consent", "accepted");
+    try {
+      localStorage.setItem("ng-cookie-consent", "accepted");
+    } catch {
+      // Ignore storage restrictions
+    }
     setVisible(false);
   };
 
   const handleReject = () => {
-    localStorage.setItem("ng-cookie-consent", "rejected");
+    try {
+      localStorage.setItem("ng-cookie-consent", "rejected");
+    } catch {
+      // Ignore storage restrictions
+    }
     setVisible(false);
   };
 
@@ -29,32 +41,28 @@ export default function CookieConsent() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 80, opacity: 0 }}
-          transition={{ type: "spring", damping: 28, stiffness: 240 }}
-          className="fixed bottom-4 left-4 right-4 sm:right-auto z-[200] max-w-[440px]"
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.97 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed bottom-[68px] sm:bottom-5 left-4 right-4 sm:right-auto z-[950] max-w-[400px]"
         >
-          <div className="glass rounded-2xl border border-white/10 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.45)] flex flex-col gap-3"
-            style={{ background: "rgba(4, 20, 35, 0.94)", backdropFilter: "blur(20px) saturate(1.6)" }}
-          >
+          <div className="rounded-[10px] border border-[var(--line-strong)] glass-overlay p-4 flex flex-col gap-3">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-accent/15 border border-accent/25 text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Shield size={15} />
-              </div>
-              <p className="text-[12.5px] text-white/80 leading-relaxed flex-1">
-                We use essential storage and analytics cookies to improve performance.{" "}
-                <Link href="/privacy" className="text-accent hover:text-white underline underline-offset-2 transition-colors">
-                  Privacy Policy
+              <Shield size={16} strokeWidth={1.5} className="text-[var(--accent)] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-[12.5px] text-text-muted leading-relaxed flex-1 m-0">
+                We use essential storage and analytics cookies to measure site speed.{" "}
+                <Link href="/privacy" className="text-foreground underline underline-offset-2 hover:text-accent">
+                  Privacy policy
                 </Link>
               </p>
               <button
                 type="button"
                 onClick={handleReject}
-                className="text-white/40 hover:text-white transition-colors p-1 cursor-pointer"
-                aria-label="Close cookie banner"
+                className="text-text-subtle hover:text-foreground transition-colors p-0.5 cursor-pointer"
+                aria-label="Close cookie notice"
               >
-                <X size={15} />
+                <X size={15} strokeWidth={1.5} />
               </button>
             </div>
 
@@ -62,16 +70,16 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={handleReject}
-                className="text-[12px] font-medium text-white/70 hover:text-white px-3.5 py-2 rounded-full border border-white/10 hover:border-white/25 transition-colors cursor-pointer"
+                className="btn-motion h-8 px-3 rounded-[4px] text-[12px] font-medium text-text-muted hover:text-foreground border border-[var(--line-strong)] bg-[var(--bg-elevated)]/80 cursor-pointer"
               >
-                Reject
+                Decline
               </button>
               <button
                 type="button"
                 onClick={handleAccept}
-                className="text-[12px] font-medium text-[#001f3d] bg-white hover:bg-white/90 px-4 py-2 rounded-full transition-colors shadow-sm cursor-pointer"
+                className="btn-motion h-8 px-3.5 rounded-[4px] text-[12px] font-medium bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] cursor-pointer"
               >
-                Accept All
+                Accept
               </button>
             </div>
           </div>

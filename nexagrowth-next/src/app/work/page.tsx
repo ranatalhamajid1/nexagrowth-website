@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description:
       "Real full-stack builds, concept websites, and technical architecture breakdowns—clearly labelled with verified stacks and repositories.",
     url: `${SITE_CONFIG.brand.domain}/work`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth — Web Engineering, AI Automation & Technical SEO" }],
   },
 };
 

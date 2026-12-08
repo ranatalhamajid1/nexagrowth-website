@@ -48,7 +48,23 @@ export function buildServiceSchema(params: {
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
       { "@type": "Country", name: "Canada" },
+      { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "Country", name: "Pakistan" },
     ],
+  };
+}
+
+export function buildFaqSchema(items: Array<{ question: string; answer: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }

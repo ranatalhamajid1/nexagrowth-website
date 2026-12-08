@@ -10,11 +10,12 @@ interface ToolIframeProps {
 
 export default function ToolIframe({ slug, title }: ToolIframeProps) {
   const { theme } = useTheme();
+  const embedTheme: "light" | "dark" = theme === "dark" ? "dark" : "light";
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   // Capture initial theme once on mount so live theme changes propagate via
   // same-origin postMessage without reloading the iframe or wiping user input.
-  const [initialTheme] = useState<"light" | "dark">(() => theme);
+  const [initialTheme] = useState<"light" | "dark">(() => embedTheme);
 
   const syncThemeToIframe = useCallback((nextTheme: "light" | "dark") => {
     const iframe = iframeRef.current;
@@ -43,8 +44,8 @@ export default function ToolIframe({ slug, title }: ToolIframeProps) {
   }, []);
 
   useEffect(() => {
-    syncThemeToIframe(theme);
-  }, [theme, syncThemeToIframe]);
+    syncThemeToIframe(embedTheme);
+  }, [embedTheme, syncThemeToIframe]);
 
   if (!isValidSlug(slug)) {
     return (
@@ -58,8 +59,8 @@ export default function ToolIframe({ slug, title }: ToolIframeProps) {
     <iframe
       ref={iframeRef}
       src={`/tools/${slug}.html?theme=${initialTheme}&embed=true`}
-      onLoad={() => syncThemeToIframe(theme)}
-      style={{ colorScheme: theme }}
+      onLoad={() => syncThemeToIframe(embedTheme)}
+      style={{ colorScheme: embedTheme }}
       className="w-full h-[calc(100%-48px)] border-none bg-transparent"
       title={title}
       sandbox="allow-scripts allow-same-origin allow-downloads allow-forms"
