@@ -61,17 +61,26 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
     description:
-      "Production Next.js websites, custom SaaS applications, guarded AI agents, Shopify storefronts, and technical SEO built for measurable growth.",
+      "Production Next.js websites, custom SaaS applications, guarded AI agents, Shopify storefronts, technical SEO, and Motion Studio product films.",
     url: `${SITE_CONFIG.brand.domain}/`,
     siteName: "NexaGrowth",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "NexaGrowth — Web Engineering, AI Automation, Technical SEO & Motion Studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
     description:
-      "Production Next.js websites, custom SaaS platforms, AI workflow automation, Shopify storefronts, and technical SEO.",
+      "Production Next.js websites, custom SaaS platforms, AI workflow automation, Shopify storefronts, technical SEO, and Motion Studio films.",
+    images: ["/opengraph-image"],
   },
   robots:
     process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
@@ -135,6 +144,9 @@ const schemaMarkup = {
         "Custom AI Agents",
         "Technical SEO",
         "Shopify E-commerce Development",
+        "SaaS Product Launch Videos",
+        "UI Motion Design",
+        "Brand Identity Animation",
       ],
       areaServed: [
         { "@type": "Country", name: "United States" },
@@ -147,25 +159,43 @@ const schemaMarkup = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_CONFIG.brand.domain}/#service`,
-      name: "NexaGrowth Digital Engineering & SEO Studio",
+      name: "NexaGrowth Digital Engineering, SEO & Motion Studio",
       url: `${SITE_CONFIG.brand.domain}/`,
       provider: { "@id": `${SITE_CONFIG.brand.domain}/#organization` },
       telephone: "+923390061165",
       email: SITE_CONFIG.contact.email.label,
       priceRange: "$$",
-      areaServed: ["United States", "United Kingdom", "Canada", "United Arab Emirates", "Pakistan"],
+      areaServed: [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "United Arab Emirates",
+        "Pakistan",
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Engineering & Growth Services",
-        itemListElement: SERVICES.map((svc) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: svc.title,
-            description: svc.summary,
-            url: `${SITE_CONFIG.brand.domain}${svc.href}`,
+        name: "Engineering, Growth & Motion Studio Services",
+        itemListElement: [
+          ...SERVICES.map((svc) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: svc.title,
+              description: svc.summary,
+              url: `${SITE_CONFIG.brand.domain}${svc.href}`,
+            },
+          })),
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "NEXAMOTION — Motion Studio (SaaS Launch Films & UI Animation)",
+              description:
+                "Bespoke 2D/2.5D SaaS product launch videos, UI motion design, brand identity reveals, and vertical 9:16 social video adaptations.",
+              url: `${SITE_CONFIG.brand.domain}/motion-studio`,
+            },
           },
-        })),
+        ],
       },
     },
     {

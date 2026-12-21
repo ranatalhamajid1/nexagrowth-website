@@ -45,10 +45,18 @@ export async function generateMetadata({
       canonical: `${SITE_CONFIG.brand.domain}/work/${project.slug}`,
     },
     openGraph: {
-      title: `${project.name} | NexaGrowth Work`,
+      title: `${project.name} — Technical Breakdown | NexaGrowth`,
       description: project.shortDescription,
       url: `${SITE_CONFIG.brand.domain}/work/${project.slug}`,
-      images: project.imageWebp ? [{ url: project.imageWebp, alt: project.imageAlt }] : undefined,
+      images: project.imageWebp
+        ? [{ url: project.imageWebp, alt: project.imageAlt }]
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: project.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} — Technical Breakdown | NexaGrowth`,
+      description: project.shortDescription,
+      images: [project.imageWebp || "/opengraph-image"],
     },
   };
 }
@@ -79,6 +87,20 @@ export default async function WorkCaseStudyPage({
         ? "DEPLOYMENT PAUSED (HTTP 503)"
         : "PUBLIC REPOSITORY";
 
+  const workSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.name,
+    applicationCategory: project.category,
+    operatingSystem: "Web",
+    description: project.verifiedOverview,
+    url: `${SITE_CONFIG.brand.domain}/work/${project.slug}`,
+    image: project.imageWebp ? `${SITE_CONFIG.brand.domain}${project.imageWebp}` : undefined,
+    creator: {
+      "@id": `${SITE_CONFIG.brand.domain}/#organization`,
+    },
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--st-ground)] text-[var(--st-ink)]">
       <JsonLd
@@ -88,6 +110,7 @@ export default async function WorkCaseStudyPage({
           { name: project.name, path: `/work/${project.slug}` },
         ])}
       />
+      <JsonLd data={workSchema} />
       <Navigation activeRoute="work" />
 
       <main id="main-content" className="flex-1 w-full">

@@ -15,11 +15,18 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.brand.domain}/contact`,
   },
   openGraph: {
-    title: "Contact NexaGrowth",
+    title: "Contact NexaGrowth — Start an AI, Web, SEO or Motion Project",
     description:
       "Start a conversation via our structured project brief, email, WhatsApp, or official social channels.",
     url: `${SITE_CONFIG.brand.domain}/contact`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Contact NexaGrowth" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact NexaGrowth — Start an AI, Web, SEO or Motion Project",
+    description:
+      "Start a conversation via our structured project brief, email, WhatsApp, or official social channels.",
+    images: ["/opengraph-image"],
   },
 };
 

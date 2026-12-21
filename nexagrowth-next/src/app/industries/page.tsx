@@ -10,18 +10,25 @@ import { JsonLd, buildBreadcrumbSchema } from "../../components/seo/JsonLd";
 import { SITE_CONFIG } from "../../lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Industries — Digital, AI Automation & Web Solutions by Sector",
+  title: "Industries — AI Automation, Web & SEO Solutions by Sector",
   description:
-    "Explore how NexaGrowth structures AI automation, web development, Shopify storefronts, and technical SEO for Healthcare, Real Estate, E-commerce, Professional Services, Construction, Hospitality, and Startups.",
+    "How NexaGrowth builds AI workflows, Next.js web platforms, Shopify storefronts, and technical SEO for healthcare, real estate, e-commerce, and B2B startups.",
   alternates: {
     canonical: `${SITE_CONFIG.brand.domain}/industries`,
   },
   openGraph: {
-    title: "Industries We Serve | NexaGrowth",
+    title: "Industries We Serve — AI, Web & SEO Solutions | NexaGrowth",
     description:
       "Practical digital architecture, AI workflow automation, and search foundations tailored to seven core industries.",
     url: `${SITE_CONFIG.brand.domain}/industries`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth Industries Served" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Industries We Serve — AI, Web & SEO Solutions | NexaGrowth",
+    description:
+      "Practical digital architecture, AI workflow automation, and search foundations tailored to seven core industries.",
+    images: ["/opengraph-image"],
   },
 };
 

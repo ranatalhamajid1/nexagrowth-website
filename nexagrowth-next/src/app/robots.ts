@@ -11,6 +11,14 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
+  const privateDisallows = [
+    "/api/",
+    "/admin/",
+    "/private/",
+    "/design-preview",
+    "/thank-you",
+  ];
+
   return {
     rules: [
       {
@@ -18,9 +26,41 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
       {
+        userAgent: "Googlebot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      {
+        userAgent: "Bingbot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      // AI search discovery crawlers (configured independently from foundation-model training bots)
+      {
+        userAgent: "OAI-SearchBot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      {
+        userAgent: "Claude-SearchBot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      // OpenAI model-training crawler — explicitly separated from OAI-SearchBot; preserves existing allow preference
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: privateDisallows,
+      },
+      {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/admin/", "/private/", "/design-preview", "/thank-you"],
+        disallow: privateDisallows,
       },
     ],
     sitemap: `${SITE_CONFIG.brand.domain}/sitemap.xml`,

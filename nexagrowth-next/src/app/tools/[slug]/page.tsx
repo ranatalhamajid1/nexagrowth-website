@@ -6,6 +6,7 @@ import Link from "next/link";
 import AddressBar from "../../../components/AddressBar";
 import ToolIframe from "../../../components/ToolIframe";
 import { isValidSlug, safeJsonLd } from "../../../lib/security";
+import { buildBreadcrumbSchema, JsonLd } from "../../../components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShieldCheck, ChevronRight } from "lucide-react";
 import { Metadata } from "next";
@@ -337,7 +338,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const canonicalUrl = `https://www.nexagrowth.xyz/tools/${slug}`;
 
   return {
-    title: `${meta.title} | NexaGrowth`,
+    title: meta.title,
     description: meta.desc,
     alternates: {
       canonical: canonicalUrl,
@@ -346,13 +347,20 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       title: `${meta.title} | NexaGrowth`,
       description: meta.desc,
       url: canonicalUrl,
-      images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${meta.title} — NexaGrowth Free Browser Tool`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${meta.title} | NexaGrowth`,
       description: meta.desc,
-      images: ["/logo.png"],
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -393,6 +401,13 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
       <Navigation activeRoute="other" />
 
       {/* Dynamic Schema Injection */}
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Free Tools", path: "/tools" },
+          { name: meta.title.split(" — ")[0], path: `/tools/${slug}` },
+        ])}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(webAppSchema) }}
@@ -451,6 +466,37 @@ export default async function ToolLauncherPage({ params }: ToolPageProps) {
           <ToolIframe slug={slug} title={meta.title} />
         </div>
  
+        {/* Contextual Internal Links: Related Engineering & SEO Resources */}
+        <section
+          aria-label="Related NexaGrowth guides and services"
+          className="mt-10 w-full rounded-[12px] border border-glass-border bg-glass-bg p-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-1">
+                Built by NexaGrowth Engineering
+              </p>
+              <p className="text-[14px] text-foreground/75 m-0">
+                Need custom Next.js web software, technical SEO architecture, AI workflow automation, or SaaS launch videos?
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0 text-[13px] font-medium">
+              <Link href="/blog" className="text-foreground hover:text-accent underline underline-offset-4">
+                Read SEO &amp; Engineering Guides
+              </Link>
+              <Link href="/services/seo-digital-marketing" className="text-foreground hover:text-accent underline underline-offset-4">
+                Technical SEO Services
+              </Link>
+              <Link href="/services/web-development" className="text-foreground hover:text-accent underline underline-offset-4">
+                Web &amp; SaaS Development
+              </Link>
+              <Link href="/motion-studio" className="text-foreground hover:text-accent underline underline-offset-4">
+                Motion Studio
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Back navigation */}
         <div className="mt-8 self-start">
           <Link

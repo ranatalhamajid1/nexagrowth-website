@@ -55,6 +55,40 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
+  const aboutPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About NexaGrowth",
+    url: `${SITE_CONFIG.brand.domain}/about`,
+    description:
+      "Independent digital engineering, AI automation, technical SEO, and motion design studio based in Pakistan serving international teams remotely.",
+    mainEntity: {
+      "@id": `${SITE_CONFIG.brand.domain}/#organization`,
+    },
+  };
+
+  const founderSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_CONFIG.brand.domain}/#founder`,
+    name: SITE_CONFIG.founder.name,
+    jobTitle: SITE_CONFIG.founder.role,
+    url: SITE_CONFIG.founder.website,
+    image: `${SITE_CONFIG.brand.domain}${SITE_CONFIG.founder.photo}`,
+    worksFor: {
+      "@id": `${SITE_CONFIG.brand.domain}/#organization`,
+    },
+    sameAs: [SITE_CONFIG.founder.linkedin, SITE_CONFIG.founder.website],
+    knowsAbout: [
+      "Next.js",
+      "TypeScript",
+      "SaaS Architecture",
+      "AI Workflow Automation",
+      "Technical SEO",
+      "Motion Design",
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <JsonLd
@@ -63,6 +97,8 @@ export default function AboutPage() {
           { name: "About", path: "/about" },
         ])}
       />
+      <JsonLd data={aboutPageSchema} />
+      <JsonLd data={founderSchema} />
       <Navigation activeRoute="about" />
 
       <main id="main-content" className="flex-1 w-full">

@@ -11,6 +11,7 @@ interface NavigationProps {
     | "services"
     | "industries"
     | "work"
+    | "motion-studio"
     | "portfolio"
     | "case-studies"
     | "about"
@@ -21,6 +22,7 @@ interface NavigationProps {
 const NAV_LINKS = [
   { label: "Services", href: "/services", key: "services" },
   { label: "Work", href: "/work", key: "work" },
+  { label: "Motion Studio", href: "/motion-studio", key: "motion-studio" },
   { label: "Industries", href: "/industries", key: "industries" },
   { label: "Pricing", href: "/pricing", key: "pricing" },
   { label: "Journal", href: "/blog", key: "blog" },
@@ -85,19 +87,28 @@ export default function Navigation({ activeRoute = "other" }: NavigationProps) {
             </span>
           </Link>
 
-          <ul className="hidden xl:flex items-center gap-6 list-none m-0 p-0">
+          <ul className="hidden xl:flex items-center gap-5 list-none m-0 p-0">
             {NAV_LINKS.map((item) => {
               const active = isRouteActive(item.key);
+              const isStudio = item.key === "motion-studio";
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`group relative py-1 text-[13.5px] transition-colors duration-150 ${
+                    className={`group relative py-1 text-[13.5px] transition-colors duration-150 inline-flex items-center gap-1.5 whitespace-nowrap ${
                       active
                         ? "text-foreground font-medium"
+                        : isStudio
+                        ? "text-foreground/90 hover:text-[var(--accent)] font-medium"
                         : "text-text-muted hover:text-foreground font-normal"
                     }`}
                   >
+                    {isStudio && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[#E63B19] shrink-0"
+                      />
+                    )}
                     <span>{item.label}</span>
                     <span
                       aria-hidden="true"

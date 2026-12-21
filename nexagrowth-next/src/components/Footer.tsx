@@ -82,6 +82,12 @@ export default function Footer() {
                   Creative &amp; video production
                 </Link>
               </li>
+              <li>
+                <Link href="/motion-studio" className="hover:text-[var(--band-fg)] transition-colors duration-150 inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E63B19]" aria-hidden="true" />
+                  <span>Motion Studio (NexaMotion)</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

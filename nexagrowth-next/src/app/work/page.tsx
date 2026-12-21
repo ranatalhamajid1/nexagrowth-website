@@ -16,11 +16,18 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.brand.domain}/work`,
   },
   openGraph: {
-    title: "Work & Portfolio | NexaGrowth",
+    title: "Work & Portfolio — Verified Software, AI & Web Builds | NexaGrowth",
     description:
       "Real full-stack builds, concept websites, and technical architecture breakdowns—clearly labelled with verified stacks and repositories.",
     url: `${SITE_CONFIG.brand.domain}/work`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth — Web Engineering, AI Automation & Technical SEO" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Work & Portfolio — Verified Software, AI & Web Builds | NexaGrowth",
+    description:
+      "Real full-stack builds, concept websites, and technical architecture breakdowns—clearly labelled with verified stacks and repositories.",
+    images: ["/opengraph-image"],
   },
 };
 

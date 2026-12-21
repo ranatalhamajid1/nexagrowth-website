@@ -54,6 +54,38 @@ export function buildServiceSchema(params: {
   };
 }
 
+export function buildVideoObjectSchema(params: {
+  name: string;
+  description: string;
+  thumbnailPath: string;
+  contentPath: string;
+  pagePath: string;
+  durationIso: string;
+  uploadDate: string;
+  width?: number;
+  height?: number;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: params.name,
+    description: params.description,
+    thumbnailUrl: [`${SITE_CONFIG.brand.domain}${params.thumbnailPath}`],
+    contentUrl: `${SITE_CONFIG.brand.domain}${params.contentPath}`,
+    embedUrl: `${SITE_CONFIG.brand.domain}${params.pagePath}`,
+    uploadDate: params.uploadDate,
+    duration: params.durationIso,
+    encodingFormat: "video/webm",
+    width: params.width ?? 1920,
+    height: params.height ?? 1080,
+    inLanguage: "en",
+    isFamilyFriendly: true,
+    publisher: {
+      "@id": `${SITE_CONFIG.brand.domain}/#organization`,
+    },
+  };
+}
+
 export function buildFaqSchema(items: Array<{ question: string; answer: string }>) {
   return {
     "@context": "https://schema.org",

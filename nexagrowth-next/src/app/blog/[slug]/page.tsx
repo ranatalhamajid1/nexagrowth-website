@@ -32,6 +32,13 @@ function getLegacyBlogContent(slug: string): LegacyPost | null {
   return post;
 }
 
+function parseIsoDate(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) return undefined;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
 export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
   const { slug } = await params;
   const editorial = getEditorialArticleBySlug(slug);
@@ -47,12 +54,23 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
         description: editorial.description,
         url: `${SITE_CONFIG.brand.domain}/blog/${editorial.slug}`,
         type: "article",
+        publishedTime: editorial.isoDate,
+        authors: [SITE_CONFIG.founder.name],
+        images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: editorial.title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${editorial.title} | NexaGrowth`,
+        description: editorial.description,
+        images: ["/opengraph-image"],
       },
     };
   }
 
   const legacy = getLegacyBlogContent(slug);
-  if (!legacy) return { title: "Article Not Found" };
+  if (!legacy) return { title: "Article Not Found", robots: { index: false, follow: false } };
+
+  const publishedIso = parseIsoDate(legacy.date);
 
   return {
     title: legacy.title,
@@ -65,6 +83,15 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
       description: legacy.description,
       url: `${SITE_CONFIG.brand.domain}/blog/${slug}`,
       type: "article",
+      ...(publishedIso ? { publishedTime: publishedIso } : {}),
+      authors: [SITE_CONFIG.founder.name],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: legacy.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${legacy.title} | NexaGrowth`,
+      description: legacy.description,
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -84,21 +111,31 @@ export default async function BlogPost({ params }: BlogPostProps) {
   const date = editorial ? editorial.date : legacy!.date;
   const readTime = editorial ? editorial.readTime : legacy!.readTime;
 
+  const publishedIso = editorial ? editorial.isoDate : parseIsoDate(legacy?.date);
+
   const articleSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: title,
     description,
     url: `${SITE_CONFIG.brand.domain}/blog/${slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.brand.domain}/blog/${slug}`,
+    },
+    image: `${SITE_CONFIG.brand.domain}/opengraph-image`,
+    articleSection: category,
+    inLanguage: "en",
     author: {
       "@type": "Person",
+      "@id": `${SITE_CONFIG.brand.domain}/#founder`,
       name: SITE_CONFIG.founder.name,
       url: SITE_CONFIG.founder.website,
     },
     publisher: {
       "@id": `${SITE_CONFIG.brand.domain}/#organization`,
     },
-    ...(editorial ? { datePublished: editorial.isoDate, dateModified: editorial.isoDate } : {}),
+    ...(publishedIso ? { datePublished: publishedIso, dateModified: publishedIso } : {}),
   };
 
   return (
@@ -255,6 +292,24 @@ export default async function BlogPost({ params }: BlogPostProps) {
                     className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
                   >
                     <span>SEO &amp; Digital Marketing</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/motion-studio"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>NEXAMOTION Motion Studio</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    href="/tools"
+                    className="flex items-center justify-between hover:text-[var(--st-accent)] transition-colors"
+                  >
+                    <span>50 Free Browser Tools</span>
                     <ArrowUpRight size={13} aria-hidden="true" />
                   </Link>
                 </li>

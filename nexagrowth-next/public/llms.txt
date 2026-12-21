@@ -1,0 +1,47 @@
+# NexaGrowth
+
+> Optional machine-readable directory for compatible AI tools. NexaGrowth is an independent digital engineering, AI workflow automation, technical SEO, and motion design studio based in Pakistan, serving clients remotely across the United States, United Kingdom, Canada, United Arab Emirates, and Pakistan.
+
+- Canonical Domain: https://www.nexagrowth.xyz/
+- Founder & Principal Systems Developer: Rana Muhammad Talha Majid
+- Contact Email: rtmajid.business@gmail.com
+- WhatsApp Direct: +92 339 0061165
+- Delivery Model: Remote-first direct engineering based in Pakistan (no physical overseas branch offices or walk-in retail storefront)
+
+## Core Divisions & Official Pages
+
+- [Homepage](https://www.nexagrowth.xyz/): Overview of NexaGrowth web engineering, guarded AI workflows, technical SEO, verified builds, pricing, and inquiry intake.
+- [Services Overview](https://www.nexagrowth.xyz/services): Complete scope across Web & SaaS, AI Automation & AI Agents, Shopify E-commerce, Technical SEO, and Creative Production.
+- [AI Automation & Workflows](https://www.nexagrowth.xyz/services/ai-automation): Human-gated AI workflow automation, RAG assistants, CRM routing, and document processing.
+- [Custom AI Agents](https://www.nexagrowth.xyz/services/ai-agents): Role-scoped conversational and operational AI agents with approval guardrails.
+- [Next.js Web Development](https://www.nexagrowth.xyz/services/web-development): Server-rendered Next.js, React, and TypeScript websites engineered for speed and full repository ownership.
+- [SaaS & Custom Software](https://www.nexagrowth.xyz/services/software-development): Full-stack web applications, dashboards, REST APIs, and scalable databases.
+- [Shopify & E-Commerce](https://www.nexagrowth.xyz/services/ecommerce): Mobile-first Shopify storefronts, catalog UX, and clean analytics tracking.
+- [Technical SEO & Search Strategy](https://www.nexagrowth.xyz/services/seo-digital-marketing): Crawl architecture, structured data, topical authority, Core Web Vitals, and honest organic growth.
+- [Creative & Content Production](https://www.nexagrowth.xyz/services/creative-content): Commercial video editing, short-form vertical content, and brand visual systems.
+
+## NEXAMOTION — Motion Studio by NexaGrowth
+
+- [Motion Studio (NEXAMOTION)](https://www.nexagrowth.xyz/motion-studio): Specialist 2D/2.5D motion design division crafting SaaS product launch films, UI animations, and brand identity reveals.
+- [FLOWTASK — Product Motion Film (Concept)](https://www.nexagrowth.xyz/motion-studio/flowtask): Self-initiated 20-second 30 FPS SaaS product motion film concept (16:9 and 9:16 exports).
+- [PulseSync 2.0 — SaaS Launch Film (Concept)](https://www.nexagrowth.xyz/motion-studio/pulsesync): Self-initiated 20-second 30 FPS software launch film concept.
+- [NexaGrowth Brand Reveal](https://www.nexagrowth.xyz/motion-studio/brand-reveal): 15-second 30 FPS animated brand identity reveal film.
+
+## Verified Work, Pricing & Company Info
+
+- [Verified Work & Case Studies](https://www.nexagrowth.xyz/work): Inspected software, security, and full-stack builds with honest deployment status.
+- [Industries Served](https://www.nexagrowth.xyz/industries): Healthcare, Real Estate, E-commerce, Professional Services, Construction, Hospitality, and Startups.
+- [Transparent Pricing](https://www.nexagrowth.xyz/pricing): Project scopes and monthly retainer structures.
+- [About NexaGrowth](https://www.nexagrowth.xyz/about): Founder story, engineering principles, and direct delivery ethos.
+- [Frequently Asked Questions](https://www.nexagrowth.xyz/faq): Answers on services, security guardrails, delivery regions, and free browser tools.
+- [Contact & Project Intake](https://www.nexagrowth.xyz/contact): Structured inquiry form and verified direct contact channels.
+
+## Free Browser Tools & Engineering Journal
+
+- [50 Free Browser Tools Hub](https://www.nexagrowth.xyz/tools): Client-side SEO, developer, PDF, image, text, and calculator utilities running locally in the browser with zero signup.
+- [Growth & Technical SEO Journal](https://www.nexagrowth.xyz/blog): Guides on AI automation, Next.js engineering, technical SEO, and digital marketing strategy.
+
+## Optional Discovery Endpoints
+
+- [XML Sitemap](https://www.nexagrowth.xyz/sitemap.xml)
+- [Robots Policy](https://www.nexagrowth.xyz/robots.txt)

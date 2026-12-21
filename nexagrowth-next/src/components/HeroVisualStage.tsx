@@ -1,10 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Tilt3DCard } from "./MotionPrimitives";
+import type { ShowcaseMode } from "./Hero3DEcosystemCanvas";
+
+const Hero3DEcosystemCanvas = dynamic(() => import("./Hero3DEcosystemCanvas"), {
+  ssr: false,
+});
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -51,16 +57,23 @@ export default function HeroVisualStage() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [userLocked, setUserLocked] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  const handleCanvasReady = useCallback(() => {
+    setCanvasReady(true);
+  }, []);
 
   useEffect(() => {
-    if (reduced || paused) return;
+    if (reduced || paused || userLocked) return;
     const timer = window.setInterval(() => {
       setActive((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
-    }, 5200);
+    }, 6500);
     return () => window.clearInterval(timer);
-  }, [reduced, paused]);
+  }, [reduced, paused, userLocked]);
 
   const slide = SHOWCASE_SLIDES[active];
+  const activeMode = slide.id as ShowcaseMode;
 
   return (
     <motion.div
@@ -82,32 +95,46 @@ export default function HeroVisualStage() {
         sheenTone="dark"
         className="glass-avionics rounded-[12px] border border-[var(--band-border-strong)] hover:border-[var(--band-accent)]/60 p-2.5 overflow-hidden"
       >
-        {/* Main Full-Bleed 3D Architectural Render Frame */}
-        <div className="relative aspect-[16/11] w-full rounded-[8px] overflow-hidden bg-[#0E1115] border border-[var(--band-border)]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.42, ease: EASE_OUT }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                priority={slide.id === "web"}
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              {/* Subtle legibility gradient purely under bottom floating glass caption */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0E12]/90 via-[#0B0E12]/45 to-transparent"
-              />
-            </motion.div>
-          </AnimatePresence>
+        {/* Main Interactive 3D Digital Ecosystem Frame (Poster Fallback -> Live 3D Canvas) */}
+        <div className="relative aspect-[16/11] w-full rounded-[8px] overflow-hidden bg-[#0C0F13] border border-[var(--band-border)]">
+          {/* Static Poster Image: Instant SSR paint & fallback if Canvas is unavailable */}
+          <div
+            aria-hidden={canvasReady}
+            className={`absolute inset-0 transition-opacity duration-500 ${
+              canvasReady ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.id}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={slide.id === "web"}
+                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Live Lazy-Loaded Interactive 4-Mode 3D Ecosystem Canvas */}
+          <div className="absolute inset-0 z-10">
+            <Hero3DEcosystemCanvas mode={activeMode} onReady={handleCanvasReady} />
+          </div>
+
+          {/* Subtle legibility gradient purely under bottom floating glass caption */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#0B0E12]/90 via-[#0B0E12]/40 to-transparent"
+          />
 
           {/* Elevated 3D Floating Frosted Glass Caption Overlay */}
           <div className="absolute inset-x-3 bottom-3 z-20 z-pop">
@@ -144,7 +171,10 @@ export default function HeroVisualStage() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setActive(idx)}
+                onClick={() => {
+                  setActive(idx);
+                  setUserLocked(true);
+                }}
                 className={`relative py-1.5 px-2 rounded-[6px] font-mono text-[11px] transition-colors cursor-pointer truncate ${
                   isSelected
                     ? "text-[var(--band-btn-fg)] font-semibold"

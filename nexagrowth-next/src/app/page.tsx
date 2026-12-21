@@ -27,32 +27,68 @@ import { SITE_CONFIG } from "../lib/siteConfig";
 export const metadata: Metadata = {
   title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
   description:
-    "Custom Next.js websites, SaaS software engineering, guarded AI automation, Shopify storefronts, and technical SEO for teams across the USA, UK, UAE, and Pakistan.",
+    "Custom Next.js websites, SaaS software engineering, guarded AI automation, Shopify storefronts, technical SEO, and Motion Studio films for global and Pakistan teams.",
   alternates: {
     canonical: `${SITE_CONFIG.brand.domain}/`,
+  },
+  openGraph: {
+    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
+    description:
+      "Custom Next.js websites, SaaS platforms, human-gated AI workflows, Shopify storefronts, technical SEO, and Motion Studio product films.",
+    url: `${SITE_CONFIG.brand.domain}/`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "NexaGrowth — Web Engineering, AI Automation, Technical SEO & Motion Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
+    description:
+      "Custom Next.js websites, SaaS engineering, guarded AI workflows, technical SEO, and Motion Studio launch films.",
+    images: ["/opengraph-image"],
   },
 };
 
 const HOME_FAQS = [
   {
-    question: "Are NexaGrowth's browser tools free to use?",
+    question: "What does NexaGrowth do and what services do you offer?",
     answer:
-      "Yes. All 50+ tools on NexaGrowth run locally in your browser with no signup or fees. Inputs stay on your device and are never uploaded to our servers.",
+      "NexaGrowth is an independent digital engineering, technical SEO, and creative technology studio based in Pakistan. We build custom Next.js websites, full-stack SaaS software, Shopify storefronts, human-gated AI workflow automations, technical SEO architectures, and SaaS product launch videos through our NEXAMOTION Motion Studio division.",
   },
   {
-    question: "What engineering and growth services does NexaGrowth deliver?",
+    question: "Does NexaGrowth build custom SaaS applications and business software?",
     answer:
-      "We build custom Next.js and React web platforms, full-stack SaaS software, Shopify storefronts, human-gated AI workflow automations, and technical SEO architectures.",
+      "Yes. We engineer custom React and Next.js web applications, internal dashboards, PostgreSQL/MongoDB-backed platforms, and REST APIs with clean TypeScript codebases and full repository ownership.",
   },
   {
-    question: "Which regions and time zones do you work with?",
+    question: "What is included in a technical SEO and AI automation project?",
     answer:
-      "Our engineering team is based in Pakistan and delivers remotely for founders and operators across the United States, United Kingdom, Canada, UAE, Europe, and Pakistan.",
+      "Technical SEO engagements cover crawlability, canonical URL architecture, dynamic XML sitemaps, structured JSON-LD data, Core Web Vitals optimization, and topical internal linking. AI automation engagements connect your forms, CRM, and knowledge bases with deterministic validation and explicit human approval gates.",
   },
   {
-    question: "How do you handle security and AI automation guardrails?",
+    question: "How does NexaGrowth Motion Studio (NEXAMOTION) create product videos?",
     answer:
-      "Every web build ships with strict CSP and OWASP security headers, parameterized queries, and zero hardcoded secrets. AI automations enforce explicit human approval before external actions.",
+      "Our Motion Studio follows a structured 4-stage workflow—creative brief, 6-panel storyboard contact sheet, native vector UI and typography animation, and frame-level QA—delivering 16:9 widescreen and 9:16 vertical launch films without stock templates.",
+  },
+  {
+    question: "What is the typical project delivery process?",
+    answer:
+      "Every engagement runs through four transparent milestones: Discover (audit workflows and technical baseline), Design (architecture, permissions, and visual direction), Build & Integrate (production code with cross-device QA), and Monitor & Improve (post-launch speed and search health reviews).",
+  },
+  {
+    question: "Which countries does NexaGrowth serve?",
+    answer:
+      "Our engineering team is based in Pakistan and delivers remotely with direct engineer communication for founders and teams across the United States, United Kingdom, Canada, UAE, and Pakistan.",
+  },
+  {
+    question: "Are NexaGrowth's 50+ browser tools free and secure?",
+    answer:
+      "Yes. All 50+ browser utilities run locally on your device with no signup or fees, and every web platform we ship includes strict CSP and OWASP security headers with zero hardcoded secrets.",
   },
 ];
 
@@ -147,21 +183,21 @@ export default function HomePage() {
                 </p>
 
                 <div className="fade-rise-ctas flex flex-wrap items-center gap-3 mb-10">
-                  <MagneticAction strength={0.14}>
+                  <MagneticAction strength={0.28} maxPull={16}>
                     <a
                       href="#contact"
-                      className="btn-motion group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[4px] bg-[var(--band-btn-bg)] text-[var(--band-btn-fg)] text-[14px] font-semibold"
+                      className="btn-motion group inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-[4px] bg-[var(--band-btn-bg)] text-[var(--band-btn-fg)] text-[14px] font-semibold shadow-[0_10px_28px_-10px_rgba(232,104,44,0.65)] hover:shadow-[0_14px_34px_-10px_rgba(232,104,44,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--band-accent)]"
                     >
                       <span>Request diagnostic audit</span>
                       <ArrowRight
                         size={15}
-                        strokeWidth={1.6}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
+                        strokeWidth={1.8}
+                        className="transition-transform duration-200 ease-out group-hover:translate-x-1.5"
                       />
                     </a>
                   </MagneticAction>
 
-                  <MagneticAction strength={0.12}>
+                  <MagneticAction strength={0.14} maxPull={10}>
                     <Link
                       href="/work"
                       className="btn-motion group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[4px] glass-avionics border border-[var(--band-border-strong)] text-[var(--band-fg)] text-[14px] font-medium hover:border-[var(--band-accent)]"

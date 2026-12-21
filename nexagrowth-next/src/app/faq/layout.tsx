@@ -4,16 +4,23 @@ import { SITE_CONFIG } from "../../lib/siteConfig";
 const url = `${SITE_CONFIG.brand.domain}/faq`;
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — Services, Pricing, SEO & Free Tools",
+  title: "FAQ — Web Engineering, AI Automation, SEO & Free Tools",
   description:
-    "Answers to common questions about NexaGrowth's web development, AI automation, technical SEO timelines, pricing models, and 50+ free browser utilities.",
+    "Clear answers on NexaGrowth's web development, AI automation guardrails, technical SEO timelines, pricing models, Motion Studio, and 50 free browser tools.",
   alternates: { canonical: url },
   openGraph: {
-    title: "Frequently Asked Questions | NexaGrowth",
+    title: "FAQ — Web Engineering, AI Automation, SEO & Free Tools | NexaGrowth",
     description:
-      "Clear answers on NexaGrowth's engineering process, SEO timelines, pricing, and free browser tools.",
+      "Clear answers on NexaGrowth's engineering process, SEO timelines, pricing, Motion Studio, and free browser tools.",
     url,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth FAQ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FAQ — Web Engineering, AI Automation, SEO & Free Tools | NexaGrowth",
+    description:
+      "Clear answers on NexaGrowth's engineering process, SEO timelines, pricing, Motion Studio, and free browser tools.",
+    images: ["/opengraph-image"],
   },
 };
 

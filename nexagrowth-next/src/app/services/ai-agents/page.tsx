@@ -18,7 +18,14 @@ export const metadata: Metadata = {
     description:
       "Scope and build custom AI agents with bounded permissions, tool integrations, and human-in-the-loop guardrails.",
     url: `${SITE_CONFIG.brand.domain}/services/ai-agents`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth Custom AI Agents" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom AI Agent Development Services | NexaGrowth",
+    description:
+      "Scope and build custom AI agents with bounded permissions, tool integrations, and human-in-the-loop guardrails.",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexaGrowth — Unified Agency, 3D Showcase & NEXAMOTION Studio
 
-## Getting Started
+Production Next.js `16.4.6` (App Router, Turbopack, TypeScript, Tailwind CSS v4) web platform for **NexaGrowth** (`https://www.nexagrowth.xyz/`), combining:
 
-First, run the development server:
+- **Main Agency Platform** — Web & SaaS engineering, human-gated AI workflows & custom AI agents, Shopify e-commerce, technical SEO, 50 free client-side browser tools (`/tools`), and 28 engineering/growth journal guides (`/blog`).
+- **Interactive 4-Mode 3D Digital Ecosystem** — Integrated inside the right-side hero showcase (`HeroVisualStage.tsx` + `Hero3DEcosystemCanvas.tsx`), interactively driven by the 4 capability tabs (`Web & SaaS`, `AI Workflows`, `Creative & SEO`, `E-Commerce`).
+- **NEXAMOTION — Motion Studio by NexaGrowth** (`/motion-studio` & `/motion-studio/[slug]`) — Dedicated specialist motion design division featuring a 3D extruded opening title reveal (`NexaMotionIntro.tsx`) and 3 verified v2 30 FPS WebM portfolio films (`FLOWTASK` 16:9 & 9:16, `PulseSync 2.0`, `NexaGrowth Brand Reveal`).
+
+---
+
+## Local Development & Build
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # Runs scripts/compile-assets.mjs && next dev
+npm run build    # Compiles 24 legacy blogs + 50 tools and builds production bundle
+npm run start    # Starts compiled production server
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in a clean browser profile.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Integration & Visual QA Reports
 
-## Learn More
+- [LIVE_SITE_PRESERVATION_REPORT.md](./LIVE_SITE_PRESERVATION_REPORT.md)
+- [NEXAGROWTH_3D_SHOWCASE_REPORT.md](./NEXAGROWTH_3D_SHOWCASE_REPORT.md)
+- [NEXAMOTION_INTRO_REPORT.md](./NEXAMOTION_INTRO_REPORT.md)
+- [FINAL_STAGING_QA.md](./FINAL_STAGING_QA.md)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO, AEO & GEO Optimization Reports
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [SEO_SKILLS_RESEARCH.md](./SEO_SKILLS_RESEARCH.md) — Security, license, and compatibility review of `claude-seo`, `geo-skills`, and `agentic-aeo-skills`
+- [SEO_BASELINE_AUDIT.md](./SEO_BASELINE_AUDIT.md) — Full 109-URL inventory and live vs. staging baseline findings
+- [TECHNICAL_SEO_IMPLEMENTATION.md](./TECHNICAL_SEO_IMPLEMENTATION.md) — `robots.ts`, preview `X-Robots-Tag`, accurate `sitemap.ts` `<lastmod>`, canonicals, `/llms.txt`, and Lab CWV
+- [KEYWORD_RESEARCH_AND_MAPPING.md](./KEYWORD_RESEARCH_AND_MAPPING.md) — Search-intent keyword clusters mapped 1:1 to existing routes (zero doorway pages)
+- [ON_PAGE_SEO_REPORT.md](./ON_PAGE_SEO_REPORT.md) — Title/description deduplication, OG/Twitter cards, H1 hierarchy, and internal linking
+- [AEO_IMPLEMENTATION_REPORT.md](./AEO_IMPLEMENTATION_REPORT.md) — Direct-answer coverage for ChatGPT Search, Google AI Overviews, Perplexity, Gemini, and Copilot
+- [GEO_ENTITY_AND_AUTHORITY_REPORT.md](./GEO_ENTITY_AND_AUTHORITY_REPORT.md) — Brand entity consistency, live search grounding baseline, and legitimate authority plan
+- [AI_CRAWLER_ACCESS_REPORT.md](./AI_CRAWLER_ACCESS_REPORT.md) — Purpose-separated crawler policy (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`, `GPTBot`) and IndexNow protocol
+- [STRUCTURED_DATA_REPORT.md](./STRUCTURED_DATA_REPORT.md) — Validation of 307 JSON-LD blocks across 13 Schema.org types including `VideoObject`
+- [LOCAL_AND_INTERNATIONAL_SEO.md](./LOCAL_AND_INTERNATIONAL_SEO.md) — Honest Multan, Pakistan base + remote international coverage (USA, UK, CA, AU, UAE, PK)
+- [TOPICAL_AUTHORITY_CONTENT_PLAN.md](./TOPICAL_AUTHORITY_CONTENT_PLAN.md) — Sustainable 30-day flagship publishing roadmap
+- [SEO_GEO_MEASUREMENT_FRAMEWORK.md](./SEO_GEO_MEASUREMENT_FRAMEWORK.md) — Post-release GSC, Bing, GA4 AI-referral, and 6-query GEO citation recheck protocol
+- [FINAL_SEO_AEO_GEO_AUDIT.md](./FINAL_SEO_AEO_GEO_AUDIT.md) — Complete pre-push verification scorecard and manual post-release checklist

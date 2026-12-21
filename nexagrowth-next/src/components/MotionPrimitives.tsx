@@ -172,24 +172,28 @@ export function StaggerItem({
 export function MagneticAction({
   children,
   className = "",
-  strength = 0.16,
+  strength = 0.22,
+  maxPull = 14,
 }: {
   children: React.ReactNode;
   className?: string;
   strength?: number;
+  maxPull?: number;
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 20, mass: 0.25 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.25 });
+  const springX = useSpring(x, { stiffness: 240, damping: 16, mass: 0.35 });
+  const springY = useSpring(y, { stiffness: 240, damping: 16, mass: 0.35 });
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduced || e.pointerType === "touch" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    x.set(Math.max(-maxPull, Math.min(maxPull, dx)));
+    y.set(Math.max(-maxPull, Math.min(maxPull, dy)));
   };
 
   const handleLeave = () => {

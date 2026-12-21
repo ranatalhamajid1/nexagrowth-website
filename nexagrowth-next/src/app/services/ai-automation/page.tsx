@@ -34,7 +34,14 @@ export const metadata: Metadata = {
     description:
       "Turn repetitive work into intelligent workflows. Custom AI agents, business process automation, RAG knowledge systems, and API integrations.",
     url: `${SITE_CONFIG.brand.domain}/services/ai-automation`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth AI Automation Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Automation Services & Custom AI Agents | NexaGrowth",
+    description:
+      "Human-gated AI workflow automation, custom AI agents, CRM routing, and RAG knowledge systems.",
+    images: ["/opengraph-image"],
   },
 };
 

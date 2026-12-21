@@ -14,11 +14,18 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.brand.domain}/services/software-development`,
   },
   openGraph: {
-    title: "Custom Software Development | NexaGrowth",
+    title: "Custom Software & SaaS Development | NexaGrowth",
     description:
       "Full-stack custom software, SaaS platforms, operational dashboards, and secure API backends built with TypeScript, React, Node.js, and Python/Django.",
     url: `${SITE_CONFIG.brand.domain}/services/software-development`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth Custom Software Development" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Software & SaaS Development | NexaGrowth",
+    description:
+      "Full-stack custom software, SaaS platforms, operational dashboards, and secure API backends.",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -15,11 +15,18 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.brand.domain}/services/web-development`,
   },
   openGraph: {
-    title: "Web Development Services | NexaGrowth",
+    title: "Web Development Services — Next.js & React | NexaGrowth",
     description:
       "Fast, maintainable Next.js and React websites engineered for clarity, accessibility, and technical SEO.",
     url: `${SITE_CONFIG.brand.domain}/services/web-development`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth Web Development Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Web Development Services — Next.js & React | NexaGrowth",
+    description:
+      "Fast, maintainable Next.js and React websites engineered for clarity, accessibility, and technical SEO.",
+    images: ["/opengraph-image"],
   },
 };
 

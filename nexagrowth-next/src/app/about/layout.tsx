@@ -11,9 +11,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About — Founder Story, Mission & Engineering Ethos | NexaGrowth",
     description:
-      "Combining full-stack engineering, AI automation, and technical SEO to build durable digital platforms.",
+      "Combining full-stack engineering, AI automation, technical SEO, and motion design to build durable digital platforms.",
     url,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth — Web Engineering, AI Automation & Technical SEO" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Founder Story, Mission & Engineering Ethos | NexaGrowth",
+    description:
+      "Combining full-stack engineering, AI automation, technical SEO, and motion design to build durable digital platforms.",
+    images: ["/opengraph-image"],
   },
 };
 

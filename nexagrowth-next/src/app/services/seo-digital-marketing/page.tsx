@@ -13,11 +13,18 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.brand.domain}/services/seo-digital-marketing`,
   },
   openGraph: {
-    title: "SEO & Digital Marketing Services | NexaGrowth",
+    title: "Technical SEO & Digital Marketing Services | NexaGrowth",
     description:
       "Sustainable technical SEO, search-intent content architecture, local visibility, and disciplined digital growth strategy.",
     url: `${SITE_CONFIG.brand.domain}/services/seo-digital-marketing`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth Technical SEO Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Technical SEO & Digital Marketing Services | NexaGrowth",
+    description:
+      "Sustainable technical SEO, search-intent content architecture, local visibility, and disciplined digital growth strategy.",
+    images: ["/opengraph-image"],
   },
 };
 
