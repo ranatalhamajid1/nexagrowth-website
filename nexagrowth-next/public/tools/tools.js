@@ -189,3 +189,42 @@ function downloadText(content, filename, type) {
     document.documentElement.classList.add('is-embedded');
   }
 })();
+
+/* ════════════════════════════════════════
+   DYNAMIC COPYRIGHT YEAR
+════════════════════════════════════════ */
+(function DynamicCopyrightYear() {
+  const BASE_YEAR = 2026;
+
+  function resolveCurrentYear() {
+    const nowYear = new Date().getFullYear();
+    return Number.isFinite(nowYear) && nowYear >= BASE_YEAR ? nowYear : BASE_YEAR;
+  }
+
+  function updateFooterYears() {
+    const yearStr = String(resolveCurrentYear());
+    const footers = $$('footer');
+    if (!footers.length) return;
+
+    const yearPattern = /(\u00A9\s*)\d{4}(?!\s*[-\u2013\u2014]\s*\d{4})\b/;
+
+    footers.forEach(footer => {
+      const walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const value = node.nodeValue;
+        if (!value || !yearPattern.test(value)) continue;
+        const updated = value.replace(yearPattern, '$1' + yearStr);
+        if (updated !== value) {
+          node.nodeValue = updated;
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateFooterYears, { once: true });
+  } else {
+    updateFooterYears();
+  }
+})();

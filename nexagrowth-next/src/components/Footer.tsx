@@ -1,9 +1,20 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
+const BASE_COPYRIGHT_YEAR = 2026;
+
 export default function Footer() {
+  const [copyrightYear, setCopyrightYear] = useState<number>(BASE_COPYRIGHT_YEAR);
+
+  useEffect(() => {
+    const currentYear = new Date().getFullYear();
+    if (Number.isFinite(currentYear) && currentYear >= BASE_COPYRIGHT_YEAR) {
+      setCopyrightYear(currentYear);
+    }
+  }, []);
+
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -143,7 +154,7 @@ export default function Footer() {
 
         {/* Bottom Legal & Calibration Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-[var(--band-subtle)]">
-          <p className="m-0 font-mono">&copy; 2026 NexaGrowth. All rights reserved.</p>
+          <p className="m-0 font-mono">&copy; {copyrightYear} NexaGrowth. All rights reserved.</p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="hover:text-[var(--band-fg)] transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-[var(--band-fg)] transition-colors">Terms</Link>
