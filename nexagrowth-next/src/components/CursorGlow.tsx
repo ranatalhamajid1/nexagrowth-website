@@ -1,14 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 export default function CursorGlow() {
   const glowRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const canHover = useSyncExternalStore(
+    emptySubscribe,
+    () => !window.matchMedia("(pointer: coarse)").matches,
+    () => false
+  );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setMounted(true);
-    }, 0);
+    if (!canHover) return;
     const glow = glowRef.current;
     if (!glow) return;
 
@@ -28,7 +32,6 @@ export default function CursorGlow() {
     const updatePosition = () => {
       currentX += (mouseX - currentX) * 0.08;
       currentY += (mouseY - currentY) * 0.08;
-      
       if (glow) {
         glow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
       }
@@ -38,15 +41,12 @@ export default function CursorGlow() {
     updatePosition();
 
     return () => {
-      clearTimeout(timer);
       window.removeEventListener("mousemove", handleMouseMove);
       cancelAnimationFrame(animId);
     };
-  }, []);
+  }, [canHover]);
 
-  if (!mounted || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)) {
-    return null;
-  }
+  if (!canHover) return null;
 
   return (
     <div

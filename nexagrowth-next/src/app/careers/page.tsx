@@ -1,10 +1,9 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
-import { Sparkles, ArrowRight, Briefcase, MapPin, Clock } from "lucide-react";
+import { Sparkles, ArrowRight, Briefcase, Clock } from "lucide-react";
 
 const openings = [
   {
@@ -75,7 +74,7 @@ export default function CareersPage() {
               </div>
               <p className="text-[13.5px] text-foreground/60 leading-relaxed mb-4">{job.desc}</p>
               <a
-                href={`mailto:careers@nexagrowth.xyz?subject=Application: ${encodeURIComponent(job.title)}`}
+                href={`mailto:rtmajid.business@gmail.com?subject=Application: ${encodeURIComponent(job.title)}`}
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent hover:text-foreground transition-colors"
               >
                 Apply Now <ArrowRight size={13} />
@@ -90,7 +89,7 @@ export default function CareersPage() {
             Don&apos;t see a role that fits? We&apos;re always open to exceptional talent.
           </p>
           <a
-            href="mailto:careers@nexagrowth.xyz?subject=General Application"
+            href="mailto:rtmajid.business@gmail.com?subject=General Application"
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#001f3d] bg-white px-7 py-3.5 rounded-full hover:scale-[1.03] transition-all duration-300"
           >
             Send Your Portfolio <ArrowRight size={14} />

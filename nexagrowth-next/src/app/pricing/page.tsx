@@ -4,7 +4,7 @@ import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
-import { Sparkles, ArrowRight, CheckCircle2, MessageSquare, ShieldAlert } from "lucide-react";
+import { Sparkles, ArrowRight, CheckCircle2, MessageSquare } from "lucide-react";
 
 interface PricePlan {
   name: string;

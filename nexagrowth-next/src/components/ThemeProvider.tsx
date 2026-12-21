@@ -1,15 +1,19 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "dark" | "light";
+
+const STORAGE_KEY = "ng-theme";
 
 interface ThemeContextValue {
   theme: Theme;
+  setTheme: (next: Theme) => void;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "dark",
+  setTheme: () => {},
   toggleTheme: () => {},
 });
 
@@ -17,35 +21,80 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const stored = localStorage.getItem("ng-theme") as Theme | null;
-      if (stored === "dark" || stored === "light") {
-        setTheme(stored);
-      } else {
-        setTheme("dark");
-      }
-      setMounted(true);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
+function notifyListeners() {
+  listeners.forEach((listener) => listener());
+}
 
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("ng-theme", theme);
-  }, [theme, mounted]);
+function normalizeTheme(raw: string | null | undefined): Theme {
+  if (raw === "light" || raw === "notebook" || raw === "field-guide") return "light";
+  return "dark";
+}
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+function readResolvedTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      return normalizeTheme(stored);
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  const attr = document.documentElement.getAttribute("data-theme");
+  return normalizeTheme(attr);
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) callback();
   };
 
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+function applyThemeToDocument(next: Theme) {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", next);
+  root.style.colorScheme = next;
+}
+
+export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, readResolvedTheme, getServerSnapshot);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  const setTheme = useCallback((next: Theme) => {
+    const clean = normalizeTheme(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, clean);
+    } catch {
+      // Continue applying in-memory
+    }
+    applyThemeToDocument(clean);
+    notifyListeners();
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const current = readResolvedTheme();
+    setTheme(current === "dark" ? "light" : "dark");
+  }, [setTheme]);
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

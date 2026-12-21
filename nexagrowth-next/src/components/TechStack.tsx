@@ -1,61 +1,81 @@
 import React from "react";
-import { Code2 } from "lucide-react";
+import { MotionReveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import {
+  ReactIcon,
+  NextjsIcon,
+  TypeScriptIcon,
+  TailwindIcon,
+  NodejsIcon,
+  PhpIcon,
+  MySqlIcon,
+  ShopifyIcon,
+  WordPressIcon,
+  CloudflareIcon,
+  VercelIcon,
+  GitHubIcon,
+} from "./BrandIcons";
 
-const techStack = [
-  { name: "React", color: "#61DAFB" },
-  { name: "Next.js", color: "#ffffff" },
-  { name: "TypeScript", color: "#3178C6" },
-  { name: "Tailwind CSS", color: "#06B6D4" },
-  { name: "Node.js", color: "#339933" },
-  { name: "PHP", color: "#777BB4" },
-  { name: "MySQL", color: "#4479A1" },
-  { name: "Shopify", color: "#7AB55C" },
-  { name: "WordPress", color: "#21759B" },
-  { name: "Cloudflare", color: "#F48120" },
-  { name: "Vercel", color: "#ffffff" },
-  { name: "GitHub", color: "#ffffff" },
+const STACK_ITEMS = [
+  { name: "Next.js", category: "Framework", icon: <NextjsIcon className="w-5 h-5 text-[var(--band-fg)]" /> },
+  { name: "React", category: "UI", icon: <ReactIcon className="w-5 h-5" /> },
+  { name: "TypeScript", category: "Language", icon: <TypeScriptIcon className="w-5 h-5" /> },
+  { name: "Tailwind CSS", category: "Styling", icon: <TailwindIcon className="w-5 h-5" /> },
+  { name: "Node.js", category: "Runtime", icon: <NodejsIcon className="w-5 h-5" /> },
+  { name: "MySQL", category: "Database", icon: <MySqlIcon className="w-5 h-5" /> },
+  { name: "Shopify", category: "Commerce", icon: <ShopifyIcon className="w-5 h-5" /> },
+  { name: "WordPress", category: "CMS", icon: <WordPressIcon className="w-5 h-5" /> },
+  { name: "PHP", category: "Backend", icon: <PhpIcon className="w-5 h-5" /> },
+  { name: "Cloudflare", category: "Edge & DNS", icon: <CloudflareIcon className="w-5 h-5" /> },
+  { name: "Vercel", category: "Hosting", icon: <VercelIcon className="w-4 h-4 text-[var(--band-fg)]" /> },
+  { name: "GitHub", category: "Source", icon: <GitHubIcon className="w-5 h-5 text-[var(--band-fg)]" /> },
 ];
 
 export default function TechStack() {
   return (
-    <section className="mx-auto max-w-[1100px] px-6 py-20 border-t border-glass-border" id="tech-stack">
-      <div className="text-center flex flex-col items-center mb-14">
-        <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-4">
-          <Code2 size={12} className="text-accent animate-pulse" />
-          Our Stack
-        </div>
-        <h2 className="font-serif text-4xl sm:text-5xl text-foreground font-normal mb-4">
-          Technologies We Use
-        </h2>
-        <p className="text-[14.5px] text-foreground/60 leading-relaxed max-w-[500px]">
-          Modern, battle-tested technologies powering every project we deliver.
-        </p>
-      </div>
-
-      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)] py-4">
-        <div 
-          className="flex gap-4 w-max whitespace-nowrap hover:[animation-play-state:paused]"
-          style={{ 
-            animation: "marqueeScroll 35s linear infinite"
-          }}
-        >
-          {[...techStack, ...techStack, ...techStack].map((tech, idx) => (
-            <div
-              key={`${tech.name}-${idx}`}
-              className="glass p-5 rounded-[16px] border border-glass-border hover:border-accent/30 bg-glass-bg flex flex-col items-center gap-3 group hover:translate-y-[-3px] transition-all duration-300 cursor-default w-[120px] sm:w-[140px] flex-shrink-0"
-            >
-              <div
-                className="w-10 h-10 rounded-xl bg-glass-hover border border-glass-border flex items-center justify-center text-[18px] font-bold font-serif group-hover:scale-110 transition-transform duration-300"
-                style={{ color: tech.color === "#ffffff" ? "var(--fg)" : tech.color }}
-              >
-                {tech.name.charAt(0)}
+    <section
+      id="tech-stack"
+      className="band-avionics w-full py-20 border-t border-[var(--band-border)]"
+      aria-labelledby="stack-heading"
+    >
+      <div className="w-full max-w-[1320px] mx-auto px-5 md:px-8">
+        <MotionReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="font-mono text-[12px] text-[var(--band-subtle)] mb-2">
+                07 · Production stack
               </div>
-              <span className="text-[11px] font-medium text-foreground/70 group-hover:text-foreground transition-colors text-center leading-tight">
-                {tech.name}
-              </span>
+              <h2
+                id="stack-heading"
+                className="font-sans text-[28px] sm:text-[36px] font-medium tracking-[-0.02em] text-[var(--band-fg)] m-0"
+              >
+                Core technologies in daily production
+              </h2>
             </div>
+            <p className="text-[14px] text-[var(--band-muted)] max-w-md m-0">
+              Maintainable, widely supported tools selected for reliability, crawl performance, and straightforward client handover.
+            </p>
+          </div>
+        </MotionReveal>
+
+        <StaggerGrid stagger={0.04} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {STACK_ITEMS.map((tech) => (
+            <StaggerItem key={tech.name}>
+              <div className="group glass-avionics hover-lift rounded-[6px] border border-[var(--band-border)] hover:border-[var(--band-accent)]/60 p-4 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] bg-[var(--band-raised)] border border-[var(--band-border)] group-hover:border-[var(--band-accent)]/50 transition-transform duration-200 group-hover:scale-110">
+                    {tech.icon}
+                  </span>
+                  <span className="font-mono text-[10.5px] text-[var(--band-subtle)]">
+                    {tech.category}
+                  </span>
+                </div>
+                <span className="text-[13.5px] font-medium text-[var(--band-fg)]">
+                  {tech.name}
+                </span>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

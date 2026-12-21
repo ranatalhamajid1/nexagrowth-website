@@ -3,8 +3,7 @@ import Footer from "../../components/Footer";
 import React from "react";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
-import Link from "next/link";
-import { Sparkles, Shield, ArrowRight, Mail } from "lucide-react";
+import { Shield, Mail } from "lucide-react";
 
 export default function PrivacyPage() {
   const sections = [
@@ -16,7 +15,7 @@ export default function PrivacyPage() {
     {
       num: "02",
       title: "Information We Collect",
-      content: "We collect information in several ways to provide better services: (1) Information you provide directly — including your name, email address, company name, and message content submitted through our strategic audit contact form. (2) Automatically collected data — including IP addresses, browser types, operating systems, referral URLs, and pages visited, collected via standard server logs or analytics tools. (3) Communications — emails or messages you send to us directly at contact@nexagrowth.xyz. We do not collect billing details, credit cards, passwords, or sensitive personal data through our website.",
+      content: "We collect information in several ways to provide better services: (1) Information you provide directly — including your name, email address, company name, and message content submitted through our strategic audit contact form. (2) Automatically collected data — including IP addresses, browser types, operating systems, referral URLs, and pages visited, collected via standard server logs or analytics tools. (3) Communications — emails or messages you send to us directly at rtmajid.business@gmail.com. We do not collect billing details, credit cards, passwords, or sensitive personal data through our website.",
     },
     {
       num: "03",
@@ -26,22 +25,22 @@ export default function PrivacyPage() {
     {
       num: "04",
       title: "Third-Party Services",
-      content: "We partner with trusted third-party applications to handle specific data relays securely: (1) Google AdSense — We use Google AdSense to serve ads on our site. Google uses cookies to serve ads based on your previous visits. You can opt out of personalized advertising via Google Ads Settings. (2) Formsubmit.co — a secure email relay service that delivers your contact form submissions directly to our corporate email. (3) Cloudflare Turnstile — provides advanced bot detection, spam prevention, and rate-limiting on our forms. (4) Google Fonts — loads modern typography from secure global CDNs. We do not sell or trade your details with external data brokers.",
+      content: "We use a minimal set of trusted third-party services: (1) Google Analytics & Vercel Analytics — privacy-conscious traffic and performance diagnostics. (2) Google AdSense — serves ads on eligible pages; Google may use cookies based on your prior visits, and you can opt out of personalized advertising via Google Ads Settings. (3) Direct Inquiry Handoffs (Email & WhatsApp) — project briefs prepared in our contact forms are formatted locally in your browser so you can send them directly via your own Email client or WhatsApp; we do not route inquiries through unverified third-party form relays. (4) Google Fonts — delivers typography cleanly. We do not sell or trade your personal details with external data brokers.",
     },
     {
       num: "05",
       title: "Cookies Disclosure",
-      content: "Our website uses minimal cookies to optimize speed and preserve states: Theme preferences are saved in a local storage key (ng-theme) on your device to keep your dark/light mode preference active (this is never sent to our servers). Cloudflare Turnstile sets transient session cookies strictly to run interactive bot verification. No advertising trackers are placed. You can adjust your browser to block cookies entirely if preferred.",
+      content: "Our website uses minimal local storage and cookies to preserve user preferences: your Dark/Light theme choice (ng-theme) and cookie banner preference (ng-cookie-consent) are stored locally in your browser and never transmitted to our servers. Analytics and advertising partners (Google Analytics and Google AdSense) may set cookies when permitted. You can reject non-essential cookies or adjust your browser settings to block cookies at any time.",
     },
     {
       num: "06",
       title: "Data Retention",
-      content: "We retain standard contact form submissions in our secure, encrypted email inbox for as long as necessary to conduct ongoing business or project discussions, typically up to 2 years. You can request the complete extraction or permanent deletion of your contact records at any time by emailing contact@nexagrowth.xyz.",
+      content: "We retain standard contact form submissions in our secure, encrypted email inbox for as long as necessary to conduct ongoing business or project discussions, typically up to 2 years. You can request the complete extraction or permanent deletion of your contact records at any time by emailing rtmajid.business@gmail.com.",
     },
     {
       num: "07",
       title: "Your Data Rights",
-      content: "Under modern data guidelines, you retain clear rights: You can request a copy of the data we hold, request corrections to inaccurate entries, request erasure ('the right to be forgotten'), or object to specific processing formats. To invoke these rights, send a written request to contact@nexagrowth.xyz, and we will fulfill it within 30 days.",
+      content: "Under modern data guidelines, you retain clear rights: You can request a copy of the data we hold, request corrections to inaccurate entries, request erasure ('the right to be forgotten'), or object to specific processing formats. To invoke these rights, send a written request to rtmajid.business@gmail.com, and we will fulfill it within 30 days.",
     },
     {
       num: "08",
@@ -62,8 +61,6 @@ export default function PrivacyPage() {
 
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
-      <title>Privacy Policy — NexaGrowth</title>
-      <meta name="description" content="Learn about how we collect, store, and protect your information when using the NexaGrowth website." />
       <Background />
       <Navigation activeRoute="other" />
 
@@ -113,11 +110,11 @@ export default function PrivacyPage() {
             We are committed to user transparency and safety. Reach out and we will respond within 48 hours.
           </p>
           <a
-            href="mailto:contact@nexagrowth.xyz"
+            href="mailto:rtmajid.business@gmail.com"
             className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-background bg-foreground px-6 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 shadow-sm"
           >
             <Mail size={13} />
-            <span>contact@nexagrowth.xyz</span>
+            <span>rtmajid.business@gmail.com</span>
           </a>
         </section>
       </main>

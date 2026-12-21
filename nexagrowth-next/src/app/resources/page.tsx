@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import Background from "../../components/Background";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";

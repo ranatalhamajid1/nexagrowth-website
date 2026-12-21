@@ -1,146 +1,224 @@
 import React from "react";
+import Link from "next/link";
 import { Code, Cpu, Bot, Search, ArrowRight } from "lucide-react";
+import { MotionReveal, StaggerGrid, StaggerItem, Tilt3DCard } from "./MotionPrimitives";
 
-const SERVICES = [
+const CORE_SERVICES = [
   {
+    number: "01",
     icon: Code,
-    title: "Web Development",
-    tag: "Engineering",
-    problem: "Slow, generic templates and clunky page builders destroy credibility and leak potential leads.",
-    benefit: "We engineer lightning-fast, custom websites and custom e-commerce stores designed for high-end user experience and conversion optimization. Zero templates, zero bloat.",
-    outcomes: ["Sub-2s load speeds", "Bespoke user interface layouts", "Frictionless checkout checkouts"],
-    cta: "Request Web Audit",
-    color: "teal"
+    title: "Web development",
+    category: "Engineering",
+    href: "/services/web-development",
+    problem: "Slow templates and heavy page builders hurt Core Web Vitals and cost qualified leads.",
+    solution:
+      "We build custom Next.js, TypeScript, and Shopify storefronts engineered for fast loads, clean semantic HTML, and direct ownership.",
+    outcomes: ["Sub-2s load targets", "Bespoke component systems", "Mobile-first checkout flows"],
+    cta: "Web development scope",
   },
   {
+    number: "02",
     icon: Cpu,
-    title: "SaaS Development",
-    tag: "Software Systems",
-    problem: "Building a complex application from scratch takes too long or suffers from unscalable architecture.",
-    benefit: "We design and develop scalable MVPs, robust custom SaaS platforms, interactive data dashboards, and reliable API integrations. Built with secure backend frameworks.",
-    outcomes: ["Rapid MVP development", "Interactive analytics dashboards", "Secure payment & auth systems"],
-    cta: "Discuss SaaS MVP",
-    color: "teal"
+    title: "SaaS & software systems",
+    category: "Product architecture",
+    href: "/services/software-development",
+    problem: "Early prototypes often stall when authentication, billing, and data integrity enter production.",
+    solution:
+      "We architect full-stack SaaS applications, internal operational dashboards, and documented REST APIs with strict database safety.",
+    outcomes: ["Structured MVP delivery", "Internal operations dashboards", "Role-based auth & billing"],
+    cta: "Software engineering scope",
   },
   {
+    number: "03",
     icon: Bot,
-    title: "AI Automation",
-    tag: "Intelligent Workflows",
-    problem: "Repetitive tasks and slow customer response times drain team hours and lose customers.",
-    benefit: "We deploy custom AI chatbots, workflow automations, and intelligent business tools that integrate into your existing systems to work for you 24/7.",
-    outcomes: ["24/7 AI chatbot responses", "Automated email & CRM sync", "Custom automated databases"],
-    cta: "Automate My Business",
-    color: "gold"
+    title: "AI automation & agents",
+    category: "Guarded workflows",
+    href: "/services/ai-automation",
+    problem: "Repetitive lead triage, inbox routing, and reporting drain engineering and operations hours.",
+    solution:
+      "We deploy grounded AI workflows, RAG assistants, and CRM integrations with explicit human approval gates and clear fallback logic.",
+    outcomes: ["Human-in-the-loop approvals", "CRM & intake routing", "Audit-logged executions"],
+    cta: "AI automation scope",
   },
   {
+    number: "04",
     icon: Search,
-    title: "SEO Growth",
-    tag: "Organic Search",
-    problem: "Paid ads get more expensive daily, causing customer acquisition costs (CAC) to spiral.",
-    benefit: "We build compounding search authority. Through technical audits, local maps optimization, and targeted content hubs, we drive long-term organic traffic that works.",
-    outcomes: ["Top-3 Google maps ranking", "Targeted organic search traffic", "High-intent lead generation"],
-    cta: "Get Organic Strategy",
-    color: "gold"
-  }
+    title: "Technical SEO & search",
+    category: "Organic demand",
+    href: "/services/seo-digital-marketing",
+    problem: "Rising ad costs erode margins when a site lacks crawlable architecture and topical authority.",
+    solution:
+      "We fix technical crawlability, Core Web Vitals, structured JSON-LD schema, and search-intent content clusters that compound over time.",
+    outcomes: ["Technical & schema audits", "Hub-and-spoke topic clusters", "Local & international SEO"],
+    cta: "Technical SEO scope",
+  },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="w-full bg-background py-24 md:py-32 border-t border-glass-border relative">
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Header */}
-        <div className="w-full max-w-3xl mb-20">
-          <div className="inline-flex items-center gap-2 bg-glass-bg border border-glass-border rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-text-muted mb-6">
-            <span>Our Service Architecture</span>
-          </div>
-          <h2 className="font-serif text-[36px] sm:text-[48px] md:text-[54px] font-normal leading-[1.15] text-foreground mb-6">
-            Core capabilities designed to scale <em className="italic text-foreground/60">modern growth companies</em>.
-          </h2>
-          <p className="font-sans text-[15px] sm:text-[16px] text-text-muted leading-relaxed max-w-2xl">
-            We don&apos;t sell cheap, generic marketing templates. We build modern digital infrastructure and organic growth search systems that convert users into high-paying clients.
-          </p>
-        </div>
-
-        {/* Services Grid (Balanced 2x2 for premium aesthetics) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {SERVICES.map((s, idx) => {
-            const Icon = s.icon;
-            const accentClass = s.color === "teal" 
-              ? "hover:border-accent-teal/30 hover:shadow-[0_15px_40px_-20px_rgba(51,214,200,0.15)]" 
-              : "hover:border-accent-gold/30 hover:shadow-[0_15px_40px_-20px_rgba(245,183,49,0.12)]";
-
-            const iconAccentClass = s.color === "teal"
-              ? "bg-accent-teal/5 text-accent-teal group-hover:bg-accent-teal/10"
-              : "bg-accent-gold/5 text-accent-gold group-hover:bg-accent-gold/10";
-
-            return (
-              <div
-                key={s.title}
-                className={`group relative p-8 md:p-10 rounded-3xl glass border border-glass-border transition-all duration-500 flex flex-col justify-between ${accentClass}`}
+    <section
+      id="services"
+      className="band-field-guide w-full py-20 md:py-28 border-t border-[var(--band-border)]"
+      aria-labelledby="services-heading"
+    >
+      <div className="w-full max-w-[1320px] mx-auto px-5 md:px-8">
+        {/* Header Row */}
+        <MotionReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+            <div className="lg:col-span-8">
+              <div className="font-mono text-[12px] text-[var(--band-subtle)] mb-3">
+                01 · Service architecture
+              </div>
+              <h2
+                id="services-heading"
+                className="font-sans text-[32px] sm:text-[42px] md:text-[48px] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--band-fg)]"
               >
-                {/* Visual border spotlight overlay */}
-                <div 
-                  className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    padding: "1px",
-                    background: s.color === "teal" 
-                      ? "linear-gradient(135deg, rgba(51,214,200,0.2) 0%, transparent 60%)" 
-                      : "linear-gradient(135deg, rgba(245,183,49,0.15) 0%, transparent 60%)",
-                    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                    WebkitMaskComposite: "xor",
-                    maskComposite: "exclude"
-                  }}
-                />
+                Core engineering and search systems built to own
+              </h2>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-[15px] text-[var(--band-muted)] leading-relaxed m-0">
+                No bloated templates or vague retainers. Every engagement ships documented infrastructure, clean code, and measurable technical foundations.
+              </p>
+            </div>
+          </div>
+        </MotionReveal>
 
-                <div>
-                  {/* Icon & Tag */}
-                  <div className="flex items-center justify-between mb-8">
-                    <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-colors duration-300 ${iconAccentClass}`}>
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-[10px] font-semibold tracking-widest uppercase text-text-subtle">
-                      {s.tag}
-                    </span>
-                  </div>
-
-                  {/* Title & Desc */}
-                  <h3 className="font-serif text-[24px] sm:text-[28px] text-foreground leading-tight mb-4">
-                    {s.title}
-                  </h3>
-                  <div className="mb-6 space-y-3">
-                    <p className="text-[13px] text-foreground/50 leading-relaxed italic">
-                      <strong>The Problem:</strong> {s.problem}
-                    </p>
-                    <p className="text-[13.5px] text-text-muted leading-relaxed">
-                      <strong>The Solution:</strong> {s.benefit}
-                    </p>
-                  </div>
+        {/* Field Guide Signature: Three 3D Tactile Print Color-Block Moments */}
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <StaggerItem>
+            <div className="fg-block-cobalt fg-block-3d rounded-[8px] p-6 flex flex-col justify-between min-h-[128px]">
+              <div className="font-mono text-[11.5px] text-white/80">01 · Performance</div>
+              <div>
+                <div className="font-sans text-[22px] font-semibold tracking-[-0.02em] leading-tight">
+                  95+ Lighthouse targets
                 </div>
-
-                {/* Bullets & Action */}
-                <div>
-                  <ul className="flex flex-col gap-2.5 mb-8 border-t border-glass-border pt-6">
-                    {s.outcomes.map((out) => (
-                      <li key={out} className="text-[12.5px] text-foreground/80 flex items-center gap-2">
-                        <span className={`w-1.5 h-1.5 rounded-full ${s.color === "teal" ? "bg-accent-teal" : "bg-accent-gold"}`} />
-                        <span>{out}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground/90 hover:text-foreground transition-colors duration-300 group/link"
-                  >
-                    <span>{s.cta}</span>
-                    <ArrowRight size={13} className={`transform group-hover/link:translate-x-0.5 transition-transform duration-300 ${s.color === "teal" ? "text-accent-teal" : "text-accent-gold"}`} />
-                  </a>
+                <div className="text-[13px] text-white/80 mt-1">
+                  Server-rendered Next.js, AVIF media, lean bundles
                 </div>
               </div>
+            </div>
+          </StaggerItem>
+
+          <StaggerItem>
+            <div className="fg-block-forest fg-block-3d rounded-[8px] p-6 flex flex-col justify-between min-h-[128px]">
+              <div className="font-mono text-[11.5px] text-white/85">02 · Security &amp; trust</div>
+              <div>
+                <div className="font-sans text-[22px] font-semibold tracking-[-0.02em] leading-tight">
+                  Hardened CSP &amp; approvals
+                </div>
+                <div className="text-[13px] text-white/85 mt-1">
+                  OWASP headers, input sanitization, human-gated AI
+                </div>
+              </div>
+            </div>
+          </StaggerItem>
+
+          <StaggerItem>
+            <div className="fg-block-charcoal fg-block-3d rounded-[8px] p-6 flex flex-col justify-between min-h-[128px]">
+              <div className="font-mono text-[11.5px] text-white/70">03 · Delivery</div>
+              <div>
+                <div className="font-sans text-[22px] font-semibold tracking-[-0.02em] leading-tight">
+                  Direct engineer access
+                </div>
+                <div className="text-[13px] text-white/75 mt-1">
+                  Weekly milestones across USA, UK, Canada, UAE &amp; PK
+                </div>
+              </div>
+            </div>
+          </StaggerItem>
+        </StaggerGrid>
+
+        {/* 2x2 Optical Glass 3D Tilt Cards */}
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {CORE_SERVICES.map((s) => {
+            const Icon = s.icon;
+            return (
+              <StaggerItem key={s.title} className="h-full">
+                <Tilt3DCard
+                  maxTilt={5.5}
+                  sheenTone="light"
+                  className="glass-field border border-[var(--band-border)] hover:border-[var(--band-accent)]/50 rounded-[8px] p-6 md:p-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--band-border)]">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[12px] text-[var(--band-subtle)] tabular-nums">
+                          {s.number}
+                        </span>
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-[6px] bg-[var(--band-raised)] border border-[var(--band-border)] transition-transform duration-200 group-hover:scale-105 group-hover:border-[var(--band-accent)]/40">
+                          <Icon size={16} strokeWidth={1.5} className="text-[var(--band-fg)]" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11.5px] text-[var(--band-subtle)]">
+                        {s.category}
+                      </span>
+                    </div>
+
+                    <h3 className="font-sans text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[var(--band-fg)] mb-3">
+                      {s.title}
+                    </h3>
+
+                    <p className="text-[13.5px] text-[var(--band-subtle)] leading-relaxed mb-3">
+                      <span className="font-medium text-[var(--band-fg)]">Bottleneck:</span> {s.problem}
+                    </p>
+                    <p className="text-[14px] text-[var(--band-muted)] leading-relaxed mb-6">
+                      {s.solution}
+                    </p>
+                  </div>
+
+                  <div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-4 border-t border-[var(--band-border)] mb-5 list-none m-0 px-0">
+                      {s.outcomes.map((out) => (
+                        <li
+                          key={out}
+                          className="text-[12px] text-[var(--band-fg)] bg-[var(--band-raised)] border border-[var(--band-border)] rounded-[4px] px-2.5 py-1.5"
+                        >
+                          {out}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href={s.href}
+                      className="group/link inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--band-accent)] hover:opacity-85 transition-opacity"
+                    >
+                      <span>{s.cta}</span>
+                      <ArrowRight
+                        size={14}
+                        strokeWidth={1.5}
+                        className="transition-transform duration-200 group-hover/link:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </Tilt3DCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
+
+        <MotionReveal delay={0.08}>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[var(--band-border)]">
+            <p className="text-[13.5px] text-[var(--band-muted)] m-0">
+              Also delivering Shopify storefronts, custom AI agents, and short-form video production.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/services"
+                className="btn-motion group inline-flex items-center gap-1.5 h-9 px-4 rounded-[6px] glass-field border border-[var(--band-border-strong)] text-[13px] font-medium text-[var(--band-fg)] hover:border-[var(--band-accent)]"
+              >
+                <span>All services</span>
+                <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/ecommerce"
+                className="btn-motion inline-flex items-center gap-1.5 h-9 px-4 rounded-[6px] glass-field border border-[var(--band-border)] text-[13px] font-medium text-[var(--band-muted)] hover:text-[var(--band-fg)]"
+              >
+                <span>Shopify &amp; e-commerce</span>
+              </Link>
+            </div>
+          </div>
+        </MotionReveal>
       </div>
     </section>
   );

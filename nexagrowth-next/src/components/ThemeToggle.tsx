@@ -1,32 +1,49 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { Moon, Sun } from "lucide-react";
+import { useTheme, type Theme } from "./ThemeProvider";
+
+const MODE_OPTIONS: { id: Theme; label: string; icon: typeof Moon }[] = [
+  { id: "dark", label: "Dark", icon: Moon },
+  { id: "light", label: "Light", icon: Sun },
+];
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   return (
-    <button
-      onClick={toggleTheme}
-      className="relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 border theme-toggle-btn"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    <div
+      className="inline-flex items-center rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-elevated)] p-0.5 gap-0.5"
+      role="group"
+      aria-label="Color mode"
     >
-      <motion.div
-        key={theme}
-        initial={{ scale: 0, rotate: -90, opacity: 0 }}
-        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        exit={{ scale: 0, rotate: 90, opacity: 0 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {theme === "dark" ? (
-          <Sun size={16} className="text-amber-400" />
-        ) : (
-          <Moon size={16} className="text-slate-600" />
-        )}
-      </motion.div>
-    </button>
+      {MODE_OPTIONS.map((opt) => {
+        const Icon = opt.icon;
+        const isActive = theme === opt.id;
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => setTheme(opt.id)}
+            aria-pressed={isActive}
+            className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] text-[12px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+              isActive ? "text-foreground" : "text-text-muted hover:text-foreground"
+            }`}
+          >
+            {isActive && (
+              <motion.span
+                layoutId="active-theme-pill"
+                transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                className="absolute inset-0 rounded-[4px] bg-[var(--bg-mid)] border border-[var(--line-strong)]"
+                aria-hidden="true"
+              />
+            )}
+            <Icon size={13} strokeWidth={1.6} className="relative z-10 shrink-0" aria-hidden="true" />
+            <span className="relative z-10">{opt.label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }

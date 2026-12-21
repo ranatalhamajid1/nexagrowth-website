@@ -8,37 +8,31 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("ng-cookie-consent");
-    if (!consent) {
-      const timer = setTimeout(() => setVisible(true), 2500);
-      return () => clearTimeout(timer);
+    try {
+      const consent = localStorage.getItem("ng-cookie-consent");
+      if (!consent) {
+        const timer = setTimeout(() => setVisible(true), 2500);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Ignore storage restrictions
     }
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem("ng-cookie-consent", "accepted");
-    // Update Consent Mode V2 state
-    if (typeof window !== "undefined" && typeof (window as unknown as { gtag: (...args: unknown[]) => void }).gtag === "function") {
-      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("consent", "update", {
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
-        analytics_storage: "granted",
-      });
+    try {
+      localStorage.setItem("ng-cookie-consent", "accepted");
+    } catch {
+      // Ignore storage restrictions
     }
     setVisible(false);
   };
 
   const handleReject = () => {
-    localStorage.setItem("ng-cookie-consent", "rejected");
-    // Explicitly confirm denied state
-    if (typeof window !== "undefined" && typeof (window as unknown as { gtag: (...args: unknown[]) => void }).gtag === "function") {
-      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("consent", "update", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-      });
+    try {
+      localStorage.setItem("ng-cookie-consent", "rejected");
+    } catch {
+      // Ignore storage restrictions
     }
     setVisible(false);
   };
@@ -47,48 +41,45 @@ export default function CookieConsent() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ y: 120, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
-          transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          className="fixed bottom-0 left-0 right-0 z-[200] p-4 md:p-6"
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.97 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed bottom-[68px] sm:bottom-5 left-4 right-4 sm:right-auto z-[950] max-w-[400px]"
         >
-          <div className="max-w-[800px] mx-auto glass rounded-2xl border border-white/10 p-5 md:p-6 shadow-[0_-8px_40px_rgba(0,0,0,0.4)] flex flex-col sm:flex-row items-start sm:items-center gap-4"
-            style={{ background: "rgba(4, 20, 35, 0.92)", backdropFilter: "blur(24px) saturate(1.8)" }}
-          >
-            <div className="flex items-start gap-3 flex-1">
-              <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/25 text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Shield size={16} />
-              </div>
-              <div>
-                <p className="text-[13px] text-white/80 leading-relaxed">
-                  This website uses cookies for essential functionality and analytics to improve your experience. By clicking &ldquo;Accept All,&rdquo; you consent to the use of all cookies.{" "}
-                  <Link href="/privacy" className="text-accent hover:text-white underline underline-offset-2 transition-colors">
-                    Privacy Policy
-                  </Link>
-                </p>
-              </div>
+          <div className="rounded-[10px] border border-[var(--line-strong)] glass-overlay p-4 flex flex-col gap-3">
+            <div className="flex items-start gap-3">
+              <Shield size={16} strokeWidth={1.5} className="text-[var(--accent)] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-[12.5px] text-text-muted leading-relaxed flex-1 m-0">
+                We use essential storage and analytics cookies to measure site speed.{" "}
+                <Link href="/privacy" className="text-foreground underline underline-offset-2 hover:text-accent">
+                  Privacy policy
+                </Link>
+              </p>
+              <button
+                type="button"
+                onClick={handleReject}
+                className="text-text-subtle hover:text-foreground transition-colors p-0.5 cursor-pointer"
+                aria-label="Close cookie notice"
+              >
+                <X size={15} strokeWidth={1.5} />
+              </button>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-shrink-0 w-full sm:w-auto">
+            <div className="flex items-center justify-end gap-2">
               <button
+                type="button"
                 onClick={handleReject}
-                className="flex-1 sm:flex-none text-[12.5px] font-medium text-white/60 hover:text-white px-4 py-2.5 rounded-full border border-white/10 hover:border-white/20 transition-all duration-300"
+                className="btn-motion h-8 px-3 rounded-[4px] text-[12px] font-medium text-text-muted hover:text-foreground border border-[var(--line-strong)] bg-[var(--bg-elevated)]/80 cursor-pointer"
               >
-                Reject
+                Decline
               </button>
               <button
+                type="button"
                 onClick={handleAccept}
-                className="flex-1 sm:flex-none text-[12.5px] font-medium text-[#001f3d] bg-white hover:bg-white/90 px-5 py-2.5 rounded-full hover:scale-[1.02] transition-all duration-300 shadow-sm"
+                className="btn-motion h-8 px-3.5 rounded-[4px] text-[12px] font-medium bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] cursor-pointer"
               >
-                Accept All
-              </button>
-              <button
-                onClick={handleReject}
-                className="text-white/40 hover:text-white transition-colors p-1"
-                aria-label="Close cookie banner"
-              >
-                <X size={16} />
+                Accept
               </button>
             </div>
           </div>

@@ -213,7 +213,7 @@ export default function PortfolioPage() {
             Ready to Be Our Next Success Story?
           </h3>
           <p className="text-[15px] md:text-base text-foreground/70 leading-relaxed max-w-[600px] mx-auto mb-8">
-            Let's evaluate your metrics, build a strong organic positioning plan, and create high-yielding digital growth engines for your company.
+            Let&apos;s evaluate your metrics, build a strong organic positioning plan, and create high-yielding digital growth engines for your company.
           </p>
           <a
             href="https://wa.me/923390061165?text=Hi%20NexaGrowth,%20I'd%20like%20to%20discuss%20partnering%20with%20you!"
