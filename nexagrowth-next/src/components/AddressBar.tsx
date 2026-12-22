@@ -16,7 +16,7 @@ export default function AddressBar({ slug }: AddressBarProps) {
   const url = `${origin}/tools/${slug}`;
 
   return (
-    <div className="text-[11px] text-foreground/45 font-mono select-all bg-black/20 border border-glass-border px-4 py-0.5 rounded-md max-w-[200px] sm:max-w-none truncate">
+    <div className="text-[15.5px] text-foreground/45 font-mono select-all bg-black/20 border border-glass-border px-4 py-0.5 rounded-md max-w-[200px] sm:max-w-none truncate">
       {url}
     </div>
   );

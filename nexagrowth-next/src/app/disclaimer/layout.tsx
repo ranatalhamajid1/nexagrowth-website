@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
-import { SITE_CONFIG } from "../../lib/siteConfig";
+import { pageMeta } from "../../lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/disclaimer",
   title: "Disclaimer",
-  description:
-    "General information, third-party links, and educational project disclaimers for NexaGrowth.",
-  alternates: {
-    canonical: `${SITE_CONFIG.brand.domain}/disclaimer`,
-  },
-  openGraph: {
-    title: "Disclaimer | NexaGrowth",
-    description:
-      "General information, third-party links, and educational project disclaimers for NexaGrowth.",
-    url: `${SITE_CONFIG.brand.domain}/disclaimer`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
-  },
-};
+  description: "What the information, tools and results on nexagrowth.xyz can and cannot promise, and how outside links and ads are handled here.",
+});
 
 export default function DisclaimerLayout({ children }: { children: React.ReactNode }) {
   return children;

@@ -1,47 +1,48 @@
 # NexaGrowth
 
-> Optional machine-readable directory for compatible AI tools. NexaGrowth is an independent digital engineering, AI workflow automation, technical SEO, and motion design studio based in Pakistan, serving clients remotely across the United States, United Kingdom, Canada, United Arab Emirates, and Pakistan.
+> NexaGrowth is a digital agency based in Pakistan. It builds websites, online stores and custom software, sets up AI workflows and AI agents, improves SEO, and makes short launch films under the name NexaMotion. It works online with teams in the USA, UK, Canada, UAE and Pakistan.
 
-- Canonical Domain: https://www.nexagrowth.xyz/
-- Founder & Principal Systems Developer: Rana Muhammad Talha Majid
-- Contact Email: rtmajid.business@gmail.com
-- WhatsApp Direct: +92 339 0061165
-- Delivery Model: Remote-first direct engineering based in Pakistan (no physical overseas branch offices or walk-in retail storefront)
+- Website: https://www.nexagrowth.xyz/
+- Founder: Rana Muhammad Talha Majid
+- Email: rtmajid.business@gmail.com
+- WhatsApp: +92 339 0061165
+- Offices: one team in Pakistan, working remotely. There are no offices in other countries.
+- Prices: Starter PKR 45,000 one time, Growth PKR 95,000 a month, Business PKR 185,000 a month, Enterprise by quote.
+- Last updated: 23 December 2026
 
-## Core Divisions & Official Pages
+## Services
 
-- [Homepage](https://www.nexagrowth.xyz/): Overview of NexaGrowth web engineering, guarded AI workflows, technical SEO, verified builds, pricing, and inquiry intake.
-- [Services Overview](https://www.nexagrowth.xyz/services): Complete scope across Web & SaaS, AI Automation & AI Agents, Shopify E-commerce, Technical SEO, and Creative Production.
-- [AI Automation & Workflows](https://www.nexagrowth.xyz/services/ai-automation): Human-gated AI workflow automation, RAG assistants, CRM routing, and document processing.
-- [Custom AI Agents](https://www.nexagrowth.xyz/services/ai-agents): Role-scoped conversational and operational AI agents with approval guardrails.
-- [Next.js Web Development](https://www.nexagrowth.xyz/services/web-development): Server-rendered Next.js, React, and TypeScript websites engineered for speed and full repository ownership.
-- [SaaS & Custom Software](https://www.nexagrowth.xyz/services/software-development): Full-stack web applications, dashboards, REST APIs, and scalable databases.
-- [Shopify & E-Commerce](https://www.nexagrowth.xyz/services/ecommerce): Mobile-first Shopify storefronts, catalog UX, and clean analytics tracking.
-- [Technical SEO & Search Strategy](https://www.nexagrowth.xyz/services/seo-digital-marketing): Crawl architecture, structured data, topical authority, Core Web Vitals, and honest organic growth.
-- [Creative & Content Production](https://www.nexagrowth.xyz/services/creative-content): Commercial video editing, short-form vertical content, and brand visual systems.
+- [All services](https://www.nexagrowth.xyz/services): What the team builds and how to choose.
+- [AI automation](https://www.nexagrowth.xyz/services/ai-automation): Workflows that sort leads, documents and messages, with a person approving the risky steps.
+- [AI agents](https://www.nexagrowth.xyz/services/ai-agents): Assistants that answer from your own documents and hand over to a person.
+- [Web development](https://www.nexagrowth.xyz/services/web-development): Fast websites in Next.js and React that the client owns.
+- [Custom software](https://www.nexagrowth.xyz/services/software-development): Web apps, dashboards and internal tools.
+- [Shopify and e-commerce](https://www.nexagrowth.xyz/services/ecommerce): Online stores made for phones.
+- [SEO and digital marketing](https://www.nexagrowth.xyz/services/seo-digital-marketing): Technical SEO, content, local search and ads.
+- [Video and creative](https://www.nexagrowth.xyz/services/creative-content): Short videos, editing and brand graphics.
 
-## NEXAMOTION — Motion Studio by NexaGrowth
+## NexaMotion
 
-- [Motion Studio (NEXAMOTION)](https://www.nexagrowth.xyz/motion-studio): Specialist 2D/2.5D motion design division crafting SaaS product launch films, UI animations, and brand identity reveals.
-- [FLOWTASK — Product Motion Film (Concept)](https://www.nexagrowth.xyz/motion-studio/flowtask): Self-initiated 20-second 30 FPS SaaS product motion film concept (16:9 and 9:16 exports).
-- [PulseSync 2.0 — SaaS Launch Film (Concept)](https://www.nexagrowth.xyz/motion-studio/pulsesync): Self-initiated 20-second 30 FPS software launch film concept.
-- [NexaGrowth Brand Reveal](https://www.nexagrowth.xyz/motion-studio/brand-reveal): 15-second 30 FPS animated brand identity reveal film.
+- [NexaMotion](https://www.nexagrowth.xyz/motion-studio): Launch films, UI animation and logo reveals for software teams, with usual working times.
+- [FLOWTASK](https://www.nexagrowth.xyz/motion-studio/flowtask): 20-second concept film for a made-up task app, shot by shot.
+- [PulseSync](https://www.nexagrowth.xyz/motion-studio/pulsesync): 20-second concept film for a made-up data app, shot by shot.
+- [NexaGrowth reveal](https://www.nexagrowth.xyz/motion-studio/brand-reveal): 15-second identity film for the studio itself.
 
-## Verified Work, Pricing & Company Info
+## Company
 
-- [Verified Work & Case Studies](https://www.nexagrowth.xyz/work): Inspected software, security, and full-stack builds with honest deployment status.
-- [Industries Served](https://www.nexagrowth.xyz/industries): Healthcare, Real Estate, E-commerce, Professional Services, Construction, Hospitality, and Startups.
-- [Transparent Pricing](https://www.nexagrowth.xyz/pricing): Project scopes and monthly retainer structures.
-- [About NexaGrowth](https://www.nexagrowth.xyz/about): Founder story, engineering principles, and direct delivery ethos.
-- [Frequently Asked Questions](https://www.nexagrowth.xyz/faq): Answers on services, security guardrails, delivery regions, and free browser tools.
-- [Contact & Project Intake](https://www.nexagrowth.xyz/contact): Structured inquiry form and verified direct contact channels.
+- [Work](https://www.nexagrowth.xyz/work): Software and websites built in-house, with public code where it exists.
+- [Pricing](https://www.nexagrowth.xyz/pricing): Four plans and extra services.
+- [Industries](https://www.nexagrowth.xyz/industries): How the services fit clinics, property, shops, builders, hotels and startups.
+- [About](https://www.nexagrowth.xyz/about): The founder, the team and how they work.
+- [Questions and answers](https://www.nexagrowth.xyz/faq): Short answers on price, time, ownership and AI safety.
+- [Contact](https://www.nexagrowth.xyz/contact): Project form, email and WhatsApp.
 
-## Free Browser Tools & Engineering Journal
+## Learn
 
-- [50 Free Browser Tools Hub](https://www.nexagrowth.xyz/tools): Client-side SEO, developer, PDF, image, text, and calculator utilities running locally in the browser with zero signup.
-- [Growth & Technical SEO Journal](https://www.nexagrowth.xyz/blog): Guides on AI automation, Next.js engineering, technical SEO, and digital marketing strategy.
+- [Journal](https://www.nexagrowth.xyz/blog): Guides on SEO, ads, AI and websites, with a focus on Pakistan.
+- [Free tools](https://www.nexagrowth.xyz/tools): 50 browser tools for SEO, PDFs, images, Urdu text and code. No sign-up.
+- [Resources](https://www.nexagrowth.xyz/resources): Guides sorted by goal.
 
-## Optional Discovery Endpoints
+## Optional
 
-- [XML Sitemap](https://www.nexagrowth.xyz/sitemap.xml)
-- [Robots Policy](https://www.nexagrowth.xyz/robots.txt)
+- [Sitemap](https://www.nexagrowth.xyz/sitemap.xml)

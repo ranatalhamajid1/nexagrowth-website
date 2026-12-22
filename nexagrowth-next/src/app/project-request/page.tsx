@@ -103,7 +103,7 @@ export default function ProjectRequestPage() {
   };
 
   const inputClass =
-    "w-full bg-white/[0.03] border border-white/10 rounded-[12px] px-4 py-3 text-[14px] text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/40 transition-all";
+    "w-full bg-white/[0.03] border border-white/10 rounded-[12px] px-4 py-3 text-[15.5px] text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/40 transition-all";
 
   const progressPercent = (step / totalSteps) * 100;
 
@@ -120,7 +120,7 @@ export default function ProjectRequestPage() {
       {/* Hero */}
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[700px] px-6 py-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6">
+          <div className="inline-flex items-center gap-2 text-[15.5px] font-medium text-accent px-4 py-1.5 rounded-full glass mb-6">
             <Sparkles size={12} className="text-accent animate-pulse" />
             Free Consultation
           </div>
@@ -136,7 +136,7 @@ export default function ProjectRequestPage() {
       <main className="flex-1 w-full max-w-[640px] mx-auto px-6 pb-24 relative z-20">
         {/* Progress */}
         <div className="mb-8">
-          <div className="flex items-center justify-between text-[11px] text-foreground/40 uppercase tracking-wider font-medium mb-2">
+          <div className="flex items-center justify-between text-[15.5px] text-foreground/40 font-medium mb-2">
             <span>Step {step} of {totalSteps}</span>
             <span>{Math.round(progressPercent)}%</span>
           </div>
@@ -155,7 +155,7 @@ export default function ProjectRequestPage() {
             {step === 1 && (
               <div className="flex flex-col gap-5">
                 <h2 className="font-serif text-2xl text-foreground mb-1">Contact Information</h2>
-                <p className="text-[13px] text-foreground/50 -mt-4 mb-3">Let us know how to reach you.</p>
+                <p className="text-[15.5px] text-foreground/50 -mt-4 mb-3">Let us know how to reach you.</p>
                 <div className="flex flex-col gap-4">
                   <div className="relative">
                     <User size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/30" />
@@ -215,14 +215,14 @@ export default function ProjectRequestPage() {
             {step === 2 && (
               <div className="flex flex-col gap-5">
                 <h2 className="font-serif text-2xl text-foreground mb-1">Services Needed</h2>
-                <p className="text-[13px] text-foreground/50 -mt-4 mb-3">Select all that apply.</p>
+                <p className="text-[15.5px] text-foreground/50 -mt-4 mb-3">Select all that apply.</p>
                 <div className="grid grid-cols-2 gap-3">
                   {serviceOptions.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => toggleService(s)}
-                      className={`text-left px-4 py-3 rounded-[12px] text-[13px] border transition-all duration-200 ${
+                      className={`text-left px-4 py-3 rounded-[12px] text-[15.5px] border transition-all duration-200 ${
                         form.services.includes(s)
                           ? "bg-accent/10 border-accent/40 text-accent"
                           : "bg-white/[0.02] border-white/8 text-foreground/60 hover:border-accent/25 hover:text-foreground"
@@ -242,10 +242,10 @@ export default function ProjectRequestPage() {
             {step === 3 && (
               <div className="flex flex-col gap-6">
                 <h2 className="font-serif text-2xl text-foreground mb-1">Budget & Timeline</h2>
-                <p className="text-[13px] text-foreground/50 -mt-4 mb-1">Help us understand your scope.</p>
+                <p className="text-[15.5px] text-foreground/50 -mt-4 mb-1">Help us understand your scope.</p>
 
                 <div>
-                  <label className="text-[12px] text-foreground/50 uppercase tracking-wider font-medium mb-2 flex items-center gap-2">
+                  <label className="text-[15.5px] text-foreground/50 font-medium mb-2 flex items-center gap-2">
                     <DollarSign size={12} className="text-accent" />
                     Estimated Budget
                   </label>
@@ -255,7 +255,7 @@ export default function ProjectRequestPage() {
                         key={b}
                         type="button"
                         onClick={() => update("budget", b)}
-                        className={`px-3 py-2.5 rounded-[10px] text-[12px] border transition-all ${
+                        className={`px-3 py-2.5 rounded-[12px] text-[15.5px] border transition-all ${
                           form.budget === b
                             ? "bg-accent/10 border-accent/40 text-accent"
                             : "bg-white/[0.02] border-white/8 text-foreground/60 hover:border-accent/25"
@@ -268,7 +268,7 @@ export default function ProjectRequestPage() {
                 </div>
 
                 <div>
-                  <label className="text-[12px] text-foreground/50 uppercase tracking-wider font-medium mb-2 block">
+                  <label className="text-[15.5px] text-foreground/50 font-medium mb-2 block">
                     Expected Timeline
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -277,7 +277,7 @@ export default function ProjectRequestPage() {
                         key={t}
                         type="button"
                         onClick={() => update("timeline", t)}
-                        className={`px-3 py-2.5 rounded-[10px] text-[12px] border transition-all ${
+                        className={`px-3 py-2.5 rounded-[12px] text-[15.5px] border transition-all ${
                           form.timeline === t
                             ? "bg-accent/10 border-accent/40 text-accent"
                             : "bg-white/[0.02] border-white/8 text-foreground/60 hover:border-accent/25"
@@ -295,7 +295,7 @@ export default function ProjectRequestPage() {
             {step === 4 && (
               <div className="flex flex-col gap-5">
                 <h2 className="font-serif text-2xl text-foreground mb-1">Project Details</h2>
-                <p className="text-[13px] text-foreground/50 -mt-4 mb-3">
+                <p className="text-[15.5px] text-foreground/50 -mt-4 mb-3">
                   Share anything else we should know.
                 </p>
                 <div className="relative">
@@ -310,7 +310,7 @@ export default function ProjectRequestPage() {
                 </div>
 
                 <div>
-                  <label className="text-[12px] text-foreground/50 uppercase tracking-wider font-medium mb-2 block">
+                  <label className="text-[15.5px] text-foreground/50 font-medium mb-2 block">
                     How did you find us?
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -319,7 +319,7 @@ export default function ProjectRequestPage() {
                         key={h}
                         type="button"
                         onClick={() => update("howFound", h)}
-                        className={`px-3 py-2 rounded-[10px] text-[12px] border transition-all ${
+                        className={`px-3 py-2 rounded-[12px] text-[15.5px] border transition-all ${
                           form.howFound === h
                             ? "bg-accent/10 border-accent/40 text-accent"
                             : "bg-white/[0.02] border-white/8 text-foreground/60 hover:border-accent/25"
@@ -339,7 +339,7 @@ export default function ProjectRequestPage() {
             {step > 1 ? (
               <button
                 onClick={prevStep}
-                className="inline-flex items-center gap-1.5 text-[13px] text-foreground/50 hover:text-foreground transition-colors"
+                className="inline-flex items-center gap-1.5 text-[15.5px] text-foreground/50 hover:text-foreground transition-colors"
               >
                 <ArrowLeft size={14} />
                 Back
@@ -352,7 +352,7 @@ export default function ProjectRequestPage() {
               <button
                 onClick={nextStep}
                 disabled={!canAdvance()}
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#001f3d] bg-white px-7 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex items-center gap-2 text-[15.5px] font-medium text-[#001f3d] bg-white px-7 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 disabled:opacity-40 disabled:pointer-events-none"
               >
                 Next
                 <ArrowRight size={14} />
@@ -361,7 +361,7 @@ export default function ProjectRequestPage() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#001f3d] bg-white px-7 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 disabled:opacity-60"
+                className="inline-flex items-center gap-2 text-[15.5px] font-medium text-[#001f3d] bg-white px-7 py-3 rounded-full hover:scale-[1.03] transition-all duration-300 disabled:opacity-60"
               >
                 {submitting ? (
                   <>

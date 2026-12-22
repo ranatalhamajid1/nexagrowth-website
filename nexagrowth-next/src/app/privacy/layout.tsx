@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
-import { SITE_CONFIG } from "../../lib/siteConfig";
+import { pageMeta } from "../../lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/privacy",
   title: "Privacy Policy",
-  description:
-    "How NexaGrowth handles inquiry information, analytics, cookies, and data privacy across nexagrowth.xyz.",
-  alternates: {
-    canonical: `${SITE_CONFIG.brand.domain}/privacy`,
-  },
-  openGraph: {
-    title: "Privacy Policy | NexaGrowth",
-    description:
-      "How NexaGrowth handles inquiry information, analytics, cookies, and data privacy across nexagrowth.xyz.",
-    url: `${SITE_CONFIG.brand.domain}/privacy`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
-  },
-};
+  description: "How NexaGrowth handles the details you send us, website analytics, cookies and ads, and how to ask for your data to be deleted.",
+});
 
 export default function PrivacyLayout({ children }: { children: React.ReactNode }) {
   return children;

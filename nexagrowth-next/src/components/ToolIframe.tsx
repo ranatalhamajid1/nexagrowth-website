@@ -47,9 +47,29 @@ export default function ToolIframe({ slug, title }: ToolIframeProps) {
     syncThemeToIframe(embedTheme);
   }, [embedTheme, syncThemeToIframe]);
 
+  // The frame grows with its content, so the page has one scrollbar.
+  const [height, setHeight] = useState(560);
+  const watcher = useRef<ResizeObserver | null>(null);
+  const measure = useCallback(() => {
+    const body = iframeRef.current?.contentDocument?.body;
+    if (!body) return;
+    watcher.current?.disconnect();
+    const target = body.querySelector<HTMLElement>(".tool-page") ?? body;
+    const fit = () => setHeight(Math.max(240, Math.ceil(target.getBoundingClientRect().height) + 8));
+    watcher.current = new ResizeObserver(fit);
+    watcher.current.observe(target);
+    fit();
+  }, []);
+  useEffect(() => () => watcher.current?.disconnect(), []);
+
+  // The load event can fire before React attaches its handler.
+  useEffect(() => {
+    if (iframeRef.current?.contentDocument?.readyState === "complete") measure();
+  }, [measure]);
+
   if (!isValidSlug(slug)) {
     return (
-      <div className="flex h-[calc(100%-48px)] items-center justify-center p-6 text-sm text-[var(--muted)]">
+      <div className="lead">
         Tool unavailable.
       </div>
     );
@@ -59,13 +79,12 @@ export default function ToolIframe({ slug, title }: ToolIframeProps) {
     <iframe
       ref={iframeRef}
       src={`/tools/${slug}.html?theme=${initialTheme}&embed=true`}
-      onLoad={() => syncThemeToIframe(embedTheme)}
-      style={{ colorScheme: embedTheme }}
-      className="w-full h-[calc(100%-48px)] border-none bg-transparent"
+      onLoad={() => { syncThemeToIframe(embedTheme); measure(); }}
+      style={{ colorScheme: embedTheme, height }}
+      className="tool-frame"
       title={title}
       sandbox="allow-scripts allow-same-origin allow-downloads allow-forms"
       referrerPolicy="no-referrer"
-      aria-label={title}
     />
   );
 }

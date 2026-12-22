@@ -5,13 +5,13 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CSS Minifier — Compress CSS Code Free Online | NexaGrowth</title>
   <meta name="description" content="Minify your CSS stylesheets online. Reduce load times by removing formatting, comments, and spacing. Free developer tool.">
-  <link rel="canonical" href="https://nexagrowth.xyz/tools/css-minifier">
-  <meta property="og:title" content="CSS Minifier — NexaGrowth"><meta property="og:url" content="https://nexagrowth.xyz/tools/css-minifier"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://www.nexagrowth.xyz/tools/css-minifier">
+  <meta property="og:title" content="CSS Minifier — NexaGrowth"><meta property="og:url" content="https://www.nexagrowth.xyz/tools/css-minifier"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+  
+  
   <link rel="stylesheet" href="tools.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+  <script src="/ga.js"></script>
   <style>
     .workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .stats-row{margin-top:12px;display:flex;gap:16px}
@@ -28,11 +28,11 @@
     <div class="tool-card">
       <div class="workspace-grid">
         <div>
-          <label style="font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px">CSS Input</label>
+          <label style="font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em;display:block;margin-bottom:8px">CSS Input</label>
           <textarea class="tool-textarea" id="inputText" rows="12" placeholder="/* Custom style */\n.main-card {\n  margin: 20px;\n  padding: 15px;\n}" style="font-family:monospace;font-size:.9rem" oninput="minifyCSS()"></textarea>
         </div>
         <div>
-          <label style="font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px">Minified CSS</label>
+          <label style="font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em;display:block;margin-bottom:8px">Minified CSS</label>
           <textarea class="tool-textarea" id="outputText" rows="12" readonly placeholder="Output appears here..." style="font-family:monospace;font-size:.9rem;background:var(--glass);cursor:default"></textarea>
         </div>
       </div>

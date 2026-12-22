@@ -116,7 +116,7 @@ export default function CaseStudiesPage() {
       {/* ── Page Hero Banner ── */}
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
+          <div className="inline-flex items-center gap-2 text-[15.5px] font-medium text-accent px-4 py-1.5 rounded-full glass mb-6 fade-rise-eyebrow">
             <Sparkles size={12} className="text-accent animate-pulse" />
             Proven Results
           </div>
@@ -149,7 +149,7 @@ export default function CaseStudiesPage() {
 
               {/* Card Content Body */}
               <div className="p-8 md:p-12">
-                <span className="inline-block text-[11px] font-bold text-accent tracking-[0.12em] uppercase bg-accent/10 border border-accent/20 px-3.5 py-1.5 rounded-full mb-6">
+                <span className="inline-block text-[15.5px] font-bold text-accent bg-accent/10 border border-accent/20 px-3.5 py-1.5 rounded-full mb-6">
                   {cs.catBadge}
                 </span>
 
@@ -159,7 +159,7 @@ export default function CaseStudiesPage() {
 
                 {/* Problem */}
                 <div className="mb-8">
-                  <h3 className="text-[14px] font-medium text-foreground/90 tracking-wider uppercase mb-3 flex items-center gap-2">
+                  <h3 className="text-[15.5px] font-medium text-foreground/90 mb-3 flex items-center gap-2">
                     <Target size={14} className="text-accent" />
                     <span>The Challenge</span>
                   </h3>
@@ -170,13 +170,13 @@ export default function CaseStudiesPage() {
 
                 {/* Strategy */}
                 <div className="mb-8">
-                  <h3 className="text-[14px] font-medium text-foreground/90 tracking-wider uppercase mb-3 flex items-center gap-2">
+                  <h3 className="text-[15.5px] font-medium text-foreground/90 mb-3 flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-accent" />
                     <span>Our Strategic Approach</span>
                   </h3>
                   <ul className="flex flex-col gap-3">
                     {cs.strategy.map((strat, i) => (
-                      <li key={i} className="text-[14.5px] text-foreground/60 leading-relaxed flex items-start gap-2.5">
+                      <li key={i} className="text-[15.5px] text-foreground/60 leading-relaxed flex items-start gap-2.5">
                         <span className="text-accent font-bold mt-0.5">•</span>
                         <span>{strat}</span>
                       </li>
@@ -194,7 +194,7 @@ export default function CaseStudiesPage() {
                       <div className="text-2xl md:text-3xl font-extrabold font-serif bg-gradient-to-r from-accent to-accent-glow bg-clip-text text-transparent">
                         {stat.val}
                       </div>
-                      <div className="text-[10px] text-foreground/45 tracking-[0.08em] uppercase mt-2 leading-tight">
+                      <div className="text-[15.5px] text-foreground/45 mt-2 leading-tight">
                         {stat.lbl}
                       </div>
                     </div>
@@ -203,7 +203,7 @@ export default function CaseStudiesPage() {
 
                 {/* Timeline phases */}
                 <div className="mb-8">
-                  <h3 className="text-[14px] font-medium text-foreground/90 tracking-wider uppercase mb-4 flex items-center gap-2">
+                  <h3 className="text-[15.5px] font-medium text-foreground/90 mb-4 flex items-center gap-2">
                     <Calendar size={14} className="text-accent" />
                     <span>Campaign Implementation Timeline</span>
                   </h3>
@@ -213,10 +213,10 @@ export default function CaseStudiesPage() {
                         key={i} 
                         className="flex-1 glass p-5 rounded-[14px] text-center border border-glass-border bg-glass-bg"
                       >
-                        <strong className="block text-[13px] font-semibold text-accent mb-1 uppercase tracking-wider">
+                        <strong className="block text-[15.5px] font-semibold text-accent mb-1 ">
                           {time.title}
                         </strong>
-                        <span className="text-[13px] text-foreground/60 leading-relaxed">
+                        <span className="text-[15.5px] text-foreground/60 leading-relaxed">
                           {time.desc}
                         </span>
                       </div>
@@ -225,7 +225,7 @@ export default function CaseStudiesPage() {
                 </div>
 
                 {/* Key Takeaway box */}
-                <div className="p-5 rounded-[14px] bg-accent/5 border border-accent/15 text-[14.5px] text-foreground/75 leading-relaxed">
+                <div className="p-5 rounded-[14px] bg-accent/5 border border-accent/15 text-[15.5px] text-foreground/75 leading-relaxed">
                   {cs.takeaway}
                 </div>
               </div>
@@ -251,14 +251,14 @@ export default function CaseStudiesPage() {
               href="https://wa.me/923390061165?text=Hi%20NexaGrowth,%20I'd%20like%20to%20discuss%20partnering%20with%20you!"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-background bg-foreground px-8 py-4 rounded-full hover:scale-[1.03] hover:shadow-md transition-all duration-300"
+              className="inline-flex items-center gap-2 font-sans text-[15.5px] font-medium text-background bg-foreground px-8 py-4 rounded-full hover:scale-[1.03] hover:shadow-md transition-all duration-300"
             >
               <span>Get Free Strategy Session</span>
               <TrendingUp size={15} />
             </a>
             <Link
               href="/services"
-              className="font-sans text-[14px] font-normal text-foreground px-7 py-4 rounded-full glass border border-glass-border hover:bg-glass-hover hover:scale-[1.02] bg-glass-bg transition-all duration-300"
+              className="font-sans text-[15.5px] font-normal text-foreground px-7 py-4 rounded-full glass border border-glass-border hover:bg-glass-hover hover:scale-[1.02] bg-glass-bg transition-all duration-300"
             >
               Explore Our Services
             </Link>

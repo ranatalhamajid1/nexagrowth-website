@@ -5,13 +5,13 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Text to Binary — Convert Text & Binary Online | NexaGrowth</title>
   <meta name="description" content="Convert plain text strings into binary code, or decode binary data back to text. Free, instant, local conversion.">
-  <link rel="canonical" href="https://nexagrowth.xyz/tools/text-to-binary">
-  <meta property="og:title" content="Text to Binary — NexaGrowth"><meta property="og:url" content="https://nexagrowth.xyz/tools/text-to-binary"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://www.nexagrowth.xyz/tools/text-to-binary">
+  <meta property="og:title" content="Text to Binary — NexaGrowth"><meta property="og:url" content="https://www.nexagrowth.xyz/tools/text-to-binary"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+  
+  
   <link rel="stylesheet" href="tools.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+  <script src="/ga.js"></script>
   <style>
     .workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .options-bar{display:flex;gap:16px;margin-bottom:16px}
@@ -32,11 +32,11 @@
       </div>
       <div class="workspace-grid">
         <div>
-          <label id="inputLabel" style="font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px">Text Input</label>
+          <label id="inputLabel" style="font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em;display:block;margin-bottom:8px">Text Input</label>
           <textarea class="tool-textarea" id="inputText" rows="10" placeholder="Type here..." oninput="process()">Nexa</textarea>
         </div>
         <div>
-          <label id="outputLabel" style="font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px">Binary Output</label>
+          <label id="outputLabel" style="font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em;display:block;margin-bottom:8px">Binary Output</label>
           <textarea class="tool-textarea" id="outputText" rows="10" readonly placeholder="Output appears here..." style="font-family:monospace;background:var(--glass);cursor:default"></textarea>
         </div>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Phone, MapPin, Send, CheckCircle, ArrowRight, Shield, Mail, Copy, Check } from "lucide-react";
-import { MotionReveal, MagneticAction } from "./MotionPrimitives";
+import { SITE_CONFIG } from "../lib/siteConfig";
 
 const SERVICES = [
   "Search Engine Optimization (SEO)",
@@ -10,7 +9,8 @@ const SERVICES = [
   "AI Automation & Chatbots",
   "Custom Software Development",
   "Performance Paid Campaigns",
-  "High-Retention Video Editing",
+  "NexaMotion Launch Film",
+  "Video Editing",
   "Branding & Interface Design",
 ];
 
@@ -22,12 +22,40 @@ const BUDGETS = [
   "PKR 50,000 – 300,000+ (Pakistan Local)",
 ];
 
-export default function ContactForm() {
+// WebMCP hints: let a visitor's own AI agent understand the form. The visitor still sends it.
+const AGENT_FORM = {
+  toolname: "request_project_scope",
+  tooldescription: "Prepare a project enquiry for NexaGrowth: website, AI workflow, SEO, store or launch film.",
+} as Record<string, string>;
+
+/** Links from service pages carry the service name; match it to an option in the list. */
+const matchService = (q: string) => {
+  const t = q.toLowerCase();
+  if (!t) return "";
+  if (t.includes("ai ")) return SERVICES[3];
+  if (t.includes("seo")) return SERVICES[0];
+  if (t.includes("commerce")) return SERVICES[2];
+  if (t.includes("motion") || t.includes("film")) return SERVICES[6];
+  if (t.includes("creative") || t.includes("video")) return SERVICES[7];
+  if (t.includes("web")) return SERVICES[1];
+  return "";
+};
+
+interface ContactFormProps {
+  asPage?: boolean;
+  defaultService?: string;
+  top?: React.ReactNode;
+  /** True once the server can store enquiries. Until then the visitor sends the message by WhatsApp or email. */
+  stored?: boolean;
+}
+
+export default function ContactForm({ asPage = false, defaultService = "", top, stored = false }: ContactFormProps) {
+  const Heading = asPage ? "h1" : "h2";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     website: "",
-    service: "",
+    service: matchService(defaultService),
     budget: "",
     message: "",
     _gotcha: "",
@@ -40,6 +68,7 @@ export default function ContactForm() {
   const [recordedRef, setRecordedRef] = useState<string | null>(null);
   const [preparedBrief, setPreparedBrief] = useState("");
   const [copied, setCopied] = useState(false);
+  const [sentBy, setSentBy] = useState<"whatsapp" | "email" | null>(null);
 
   const validate = () => {
     const tempErrors: { [key: string]: string } = {};
@@ -56,25 +85,24 @@ export default function ContactForm() {
       tempErrors.website = "Enter a valid website URL or leave blank";
     }
     if (!formData.service) {
-      tempErrors.service = "Select a primary service";
+      tempErrors.service = "Choose the service you need";
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      tempErrors.message = "Describe your current goals or bottlenecks (at least 10 characters)";
+      tempErrors.message = "Write at least 10 characters about your project";
     }
 
     setErrors(tempErrors);
+    const first = ["name", "email", "service", "budget", "website", "message"].find((k) => tempErrors[k]);
+    if (first) document.getElementById(first)?.focus();
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting || !validate()) return;
 
-    setSubmitError(null);
-    setIsSubmitting(true);
-
     const briefLines = [
-      "NexaGrowth Diagnostic Audit Request",
+      "NexaGrowth project enquiry",
       `Name: ${formData.name.trim()}`,
       `Email: ${formData.email.trim()}`,
       `Website: ${formData.website.trim() || "Not provided"}`,
@@ -82,6 +110,23 @@ export default function ContactForm() {
       `Budget: ${formData.budget || "Not provided"}`,
       `Challenge: ${formData.message.trim()}`,
     ];
+
+    if (!stored) {
+      const brief = briefLines.join("\n");
+      const button = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+      const by = button?.value === "email" ? "email" : "whatsapp";
+      setPreparedBrief(brief);
+      setSentBy(by);
+      setCopied(false);
+      setIsSuccess(true);
+      // Same click, so the browser allows the new window.
+      if (by === "email") window.location.assign(mailLink(brief));
+      else window.open(whatsappLink(brief), "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    setSubmitError(null);
+    setIsSubmitting(true);
 
     try {
       const response = await fetch("/api/confirm-lead", {
@@ -141,10 +186,12 @@ export default function ContactForm() {
     }
   };
 
-  const whatsappHref = `https://wa.me/923390061165?text=${encodeURIComponent(preparedBrief)}`;
-  const mailtoHref = `mailto:rtmajid.business@gmail.com?subject=${encodeURIComponent(
-    `Diagnostic Audit Request — ${formData.name.trim() || "New Lead"}`
-  )}&body=${encodeURIComponent(preparedBrief)}`;
+  const whatsappLink = (text: string) => `${SITE_CONFIG.contact.whatsapp.href}?text=${encodeURIComponent(text)}`;
+  // Mail apps expect CRLF line breaks in the body.
+  const mailLink = (text: string) =>
+    `${SITE_CONFIG.contact.email.href}?subject=${encodeURIComponent(
+      `Project enquiry from ${formData.name.trim() || "a new client"}`
+    )}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -156,317 +203,107 @@ export default function ContactForm() {
     }
   };
 
+  const { whatsapp, email } = SITE_CONFIG.contact;
+  const err = (k: string) => (errors[k] ? <span id={`${k}-err`} role="alert" className="err">{errors[k]}</span> : null);
+  const bind = (k: "name" | "email" | "website" | "service" | "budget" | "message") => ({
+    id: k,
+    name: k,
+    value: formData[k],
+    onChange: handleChange,
+    "aria-invalid": errors[k] ? true : undefined,
+    "aria-describedby": errors[k] ? `${k}-err` : undefined,
+  });
+
   return (
-    <section
-      id="contact"
-      className="band-avionics w-full py-20 md:py-28 border-t border-[var(--band-border)]"
-      aria-labelledby="contact-heading"
-    >
-      <div className="w-full max-w-[1320px] mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Direct Engineering Intake Info */}
-          <MotionReveal className="lg:col-span-5 flex flex-col justify-between gap-10">
-            <div>
-              <div className="font-mono text-[12px] text-[var(--band-subtle)] mb-3">
-                08 · Direct intake desk
-              </div>
-              <h2
-                id="contact-heading"
-                className="font-sans text-[32px] sm:text-[42px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--band-fg)] mb-5"
-              >
-                Request a 15-minute diagnostic audit
-              </h2>
-              <p className="text-[15px] text-[var(--band-muted)] leading-relaxed mb-8">
-                Share your website, software goal, or workflow bottleneck. We review Core Web Vitals, technical SEO structure, and delivery scope before proposing next steps.
-              </p>
-
-              <dl className="border-t border-[var(--band-border)] m-0">
-                <div className="flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-[4px] border-b border-[var(--band-border)] hover:bg-[var(--band-raised)]/50 transition-colors">
-                  <dt className="flex items-center gap-2.5 text-[13px] text-[var(--band-muted)]">
-                    <Phone size={15} strokeWidth={1.5} className="text-[var(--band-subtle)]" aria-hidden="true" />
-                    <span>WhatsApp direct</span>
-                  </dt>
-                  <dd className="m-0">
-                    <a
-                      href="https://wa.me/923390061165?text=Hi%20NexaGrowth,%20I'd%20like%20to%20request%20a%20diagnostic%20audit."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[13px] text-[var(--band-fg)] hover:text-[var(--band-accent)] transition-colors"
-                    >
-                      +92 339 0061165
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-[4px] border-b border-[var(--band-border)] hover:bg-[var(--band-raised)]/50 transition-colors">
-                  <dt className="flex items-center gap-2.5 text-[13px] text-[var(--band-muted)]">
-                    <Mail size={15} strokeWidth={1.5} className="text-[var(--band-subtle)]" aria-hidden="true" />
-                    <span>Direct email</span>
-                  </dt>
-                  <dd className="m-0">
-                    <a
-                      href="mailto:rtmajid.business@gmail.com"
-                      className="font-mono text-[13px] text-[var(--band-fg)] hover:text-[var(--band-accent)] transition-colors"
-                    >
-                      rtmajid.business@gmail.com
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-[4px] border-b border-[var(--band-border)] hover:bg-[var(--band-raised)]/50 transition-colors">
-                  <dt className="flex items-center gap-2.5 text-[13px] text-[var(--band-muted)]">
-                    <MapPin size={15} strokeWidth={1.5} className="text-[var(--band-subtle)]" aria-hidden="true" />
-                    <span>Delivery coverage</span>
-                  </dt>
-                  <dd className="m-0 font-mono text-[12.5px] text-[var(--band-fg)]">
-                    USA · UK · CA · UAE · PK
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <div className="avionics-ticks" aria-hidden="true" />
-              <div className="text-[12px] text-[var(--band-subtle)] flex items-center gap-2">
-                <Shield size={14} strokeWidth={1.5} className="text-[var(--band-accent)] shrink-0" aria-hidden="true" />
-                <span>Confidential intake. Zero automated spam sequences.</span>
-              </div>
-            </div>
-          </MotionReveal>
-
-          {/* Right Column: Frosted Smoked-Glass Instrument Form Panel */}
-          <MotionReveal delay={0.08} className="lg:col-span-7">
-            <div className="p-6 md:p-8 rounded-[8px] glass-avionics border border-[var(--band-border-strong)] hover:border-[var(--band-accent)]/40 transition-colors">
-              {isSuccess ? (
-                <div className="py-8 flex flex-col items-start gap-5" role="status" aria-live="polite">
-                  <div className="inline-flex items-center gap-2 font-mono text-[12px] text-[#4CC38A]">
-                    <CheckCircle size={16} strokeWidth={1.5} />
-                    <span>{recordedRef ? `Brief logged · Ref ${recordedRef}` : "Brief prepared"}</span>
-                  </div>
-                  <h3 className="font-sans text-[24px] font-medium text-[var(--band-fg)] m-0">
-                    {recordedRef ? "Diagnostic brief received" : "Your diagnostic brief is ready"}
-                  </h3>
-                  <p className="text-[14px] text-[var(--band-muted)] leading-relaxed m-0 max-w-lg">
-                    {recordedRef
-                      ? "Your request is logged for engineering review. You can also send a copy directly over WhatsApp or email below."
-                      : "Send your prepared brief directly over WhatsApp or email so our engineering team receives it immediately."}
-                  </p>
-                  <div className="flex flex-wrap gap-2.5 pt-2">
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-motion inline-flex items-center gap-2 h-10 px-4 rounded-[4px] bg-[var(--band-btn-bg)] text-[var(--band-btn-fg)] text-[13px] font-semibold"
-                    >
-                      <Phone size={14} strokeWidth={1.5} />
-                      <span>Send via WhatsApp</span>
-                    </a>
-                    <a
-                      href={mailtoHref}
-                      className="btn-motion inline-flex items-center gap-2 h-10 px-4 rounded-[4px] bg-[var(--band-raised)] border border-[var(--band-border-strong)] text-[var(--band-fg)] text-[13px] font-medium"
-                    >
-                      <Mail size={14} strokeWidth={1.5} />
-                      <span>Send via email</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="btn-motion inline-flex items-center gap-2 h-10 px-4 rounded-[4px] bg-[var(--band-raised)] border border-[var(--band-border)] text-[var(--band-muted)] hover:text-[var(--band-fg)] text-[13px] font-medium cursor-pointer"
-                    >
-                      {copied ? <Check size={14} strokeWidth={1.5} className="text-[#4CC38A]" /> : <Copy size={14} strokeWidth={1.5} />}
-                      <span>{copied ? "Copied" : "Copy brief"}</span>
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsSuccess(false)}
-                    className="text-[13px] font-medium text-[var(--band-accent)] inline-flex items-center gap-1.5 cursor-pointer pt-2"
-                  >
-                    <span>Edit or submit another brief</span>
-                    <ArrowRight size={13} strokeWidth={1.5} />
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="cf-gotcha">Leave this field blank</label>
-                    <input
-                      id="cf-gotcha"
-                      name="_gotcha"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={formData._gotcha}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  {submitError && (
-                    <div
-                      role="alert"
-                      className="text-[13px] text-[#EB5E62] border border-[#EB5E62]/30 bg-[#EB5E62]/10 rounded-[4px] px-4 py-3"
-                    >
-                      {submitError}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="name" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                        Full name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        autoComplete="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className={`w-full h-10 bg-[var(--band-bg)] border ${
-                          errors.name ? "border-[#EB5E62]" : "border-[var(--band-border-strong)] focus:border-[var(--band-accent)]"
-                        } rounded-[4px] px-3.5 text-[13.5px] text-[var(--band-fg)] placeholder:text-[var(--band-subtle)] outline-none transition-colors`}
-                        placeholder="Your name"
-                      />
-                      {errors.name && (
-                        <span role="alert" className="block text-[12px] text-[#EB5E62] mt-1">
-                          {errors.name}
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="email" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                        Work email
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        autoComplete="email"
-                        spellCheck={false}
-                        value={formData.email}
-                        onChange={handleChange}
-                        className={`w-full h-10 bg-[var(--band-bg)] border ${
-                          errors.email ? "border-[#EB5E62]" : "border-[var(--band-border-strong)] focus:border-[var(--band-accent)]"
-                        } rounded-[4px] px-3.5 text-[13.5px] text-[var(--band-fg)] placeholder:text-[var(--band-subtle)] outline-none transition-colors`}
-                        placeholder="name@company.com"
-                      />
-                      {errors.email && (
-                        <span role="alert" className="block text-[12px] text-[#EB5E62] mt-1">
-                          {errors.email}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="website" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                      Website URL (optional)
-                    </label>
-                    <input
-                      type="url"
-                      id="website"
-                      name="website"
-                      autoComplete="url"
-                      spellCheck={false}
-                      value={formData.website}
-                      onChange={handleChange}
-                      className={`w-full h-10 bg-[var(--band-bg)] border ${
-                        errors.website ? "border-[#EB5E62]" : "border-[var(--band-border-strong)] focus:border-[var(--band-accent)]"
-                      } rounded-[4px] px-3.5 text-[13.5px] text-[var(--band-fg)] placeholder:text-[var(--band-subtle)] outline-none transition-colors`}
-                      placeholder="https://example.com"
-                    />
-                    {errors.website && (
-                      <span role="alert" className="block text-[12px] text-[#EB5E62] mt-1">
-                        {errors.website}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="service" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                        Primary service
-                      </label>
-                      <select
-                        id="service"
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="w-full h-10 bg-[var(--band-bg)] border border-[var(--band-border-strong)] focus:border-[var(--band-accent)] rounded-[4px] px-3 text-[13.5px] text-[var(--band-fg)] outline-none transition-colors cursor-pointer"
-                      >
-                        <option value="">Select service</option>
-                        {SERVICES.map((s) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.service && (
-                        <span role="alert" className="block text-[12px] text-[#EB5E62] mt-1">
-                          {errors.service}
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="budget" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                        Estimated budget (optional)
-                      </label>
-                      <select
-                        id="budget"
-                        name="budget"
-                        value={formData.budget}
-                        onChange={handleChange}
-                        className="w-full h-10 bg-[var(--band-bg)] border border-[var(--band-border-strong)] focus:border-[var(--band-accent)] rounded-[4px] px-3 text-[13.5px] text-[var(--band-fg)] outline-none transition-colors cursor-pointer"
-                      >
-                        <option value="">Select budget range</option>
-                        {BUDGETS.map((b) => (
-                          <option key={b} value={b}>
-                            {b}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-[13px] text-[var(--band-muted)] mb-1.5">
-                      Project scope or current bottleneck
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      value={formData.message}
-                      onChange={handleChange}
-                      className={`w-full bg-[var(--band-bg)] border ${
-                        errors.message ? "border-[#EB5E62]" : "border-[var(--band-border-strong)] focus:border-[var(--band-accent)]"
-                      } rounded-[4px] p-3.5 text-[13.5px] text-[var(--band-fg)] placeholder:text-[var(--band-subtle)] outline-none transition-colors resize-y`}
-                      placeholder="Describe what you need engineered, automated, or audited"
-                    />
-                    {errors.message && (
-                      <span role="alert" className="block text-[12px] text-[#EB5E62] mt-1">
-                        {errors.message}
-                      </span>
-                    )}
-                  </div>
-
-                  <MagneticAction strength={0.08} className="w-full block mt-1">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="btn-motion group w-full h-11 rounded-[4px] bg-[var(--band-btn-bg)] text-[var(--band-btn-fg)] text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                    >
-                      <span>{isSubmitting ? "Submitting brief" : "Submit diagnostic brief"}</span>
-                      <Send size={14} strokeWidth={1.5} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </button>
-                  </MagneticAction>
-                </form>
-              )}
-            </div>
-          </MotionReveal>
+    <section id="contact" className={asPage ? "contact-page" : "sec answer"} aria-labelledby="contact-heading">
+      {top && <div className="wrap !block">{top}</div>}
+      <div className="wrap start !grid">
+        <div className="grid content-start gap-6">
+          <Heading id="contact-heading" className={asPage ? "d1" : "d2"}>Tell us what you want to build</Heading>
+          <p className="lead speak">
+            Send a few lines about your site, your workflow or your launch. We look at it first, then reply with a clear scope and the next step.
+          </p>
+          <p className="body">
+            Prefer to talk now? Message us on{" "}
+            <a className="link text-[var(--fg)]" href={whatsapp.href} target="_blank" rel="noopener noreferrer">WhatsApp</a> or write to{" "}
+            <a className="link text-[var(--fg)]" href={email.href}>{email.label}</a>.
+          </p>
         </div>
+
+        {isSuccess ? (
+          <div className="grid content-start gap-5" role="status" aria-live="polite">
+            <h3 className="d3">{recordedRef ? "We have your enquiry" : sentBy ? "One last tap: press send" : "Your message is ready to send"}</h3>
+            <p className="body">
+              {recordedRef
+                ? `Your reference is ${recordedRef}. Send a copy by WhatsApp or email so we can read your full message.`
+                : sentBy
+                  ? `Your message is written out for you in ${sentBy === "email" ? "your email app" : "WhatsApp"}. It reaches us when you press send there. Nothing opened? Use a button below.`
+                  : "Our form could not save it just now. Send it by WhatsApp or email and it will reach us directly."}
+            </p>
+            <div className="row">
+              <a href={whatsappLink(preparedBrief)} target="_blank" rel="noopener noreferrer" className="btn">Send on WhatsApp</a>
+              <a href={mailLink(preparedBrief)} className="btn line">Send by email</a>
+              <button type="button" onClick={handleCopyBrief} className="btn line">{copied ? "Copied" : "Copy text"}</button>
+            </div>
+            <button type="button" onClick={() => setIsSuccess(false)} className="link cursor-pointer justify-self-start">Edit my message</button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="form" {...AGENT_FORM}>
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="cf-gotcha">Leave this field blank</label>
+              <input id="cf-gotcha" name="_gotcha" type="text" autoComplete="off" value={formData._gotcha} onChange={handleChange} />
+            </div>
+            {submitError && <p role="alert" className="full m-0 text-[var(--error)]">{submitError}</p>}
+            <div className="field">
+              <label htmlFor="name">Your name</label>
+              <input type="text" autoComplete="name" {...bind("name")} />
+              {err("name")}
+            </div>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input type="email" autoComplete="email" spellCheck={false} {...bind("email")} />
+              {err("email")}
+            </div>
+            <div className="field">
+              <label htmlFor="service">What do you need?</label>
+              <select {...bind("service")}>
+                <option value="">Choose a service</option>
+                {SERVICES.map((o) => <option key={o} value={o}>{o}</option>)}
+              </select>
+              {err("service")}
+            </div>
+            <div className="field">
+              <label htmlFor="budget">Budget (optional)</label>
+              <select {...bind("budget")}>
+                <option value="">Choose a range</option>
+                {BUDGETS.map((o) => <option key={o} value={o}>{o}</option>)}
+              </select>
+            </div>
+            <div className="field full">
+              <label htmlFor="website">Website (optional)</label>
+              <input type="url" autoComplete="url" spellCheck={false} placeholder="https://" {...bind("website")} />
+              {err("website")}
+            </div>
+            <div className="field full">
+              <label htmlFor="message">What should change for your business?</label>
+              <textarea rows={5} {...bind("message")} />
+              {err("message")}
+            </div>
+            {stored ? (
+              <button type="submit" disabled={isSubmitting} className="btn full disabled:opacity-60">
+                {isSubmitting ? "Sending your message" : "Send message"}
+              </button>
+            ) : (
+              <div className="full grid gap-3">
+                <div className="row">
+                  <button type="submit" value="whatsapp" className="btn">Send on WhatsApp</button>
+                  <button type="submit" value="email" className="btn line">Send by email</button>
+                </div>
+                <p className="body m-0">We write the message for you. You press send in your own app.</p>
+              </div>
+            )}
+          </form>
+        )}
       </div>
     </section>
   );

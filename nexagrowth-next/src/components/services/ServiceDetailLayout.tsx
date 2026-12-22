@@ -81,7 +81,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
           <div className="relative mx-auto w-full max-w-[1360px] px-5 pb-16 pt-10 sm:px-10 sm:pb-24 sm:pt-14">
             <nav
               aria-label="Breadcrumb"
-              className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--st-rule)] pb-4 font-mono text-[12px] text-[var(--st-ink-subtle)]"
+              className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--st-rule)] pb-4 font-mono text-[15.5px] text-[var(--st-ink-subtle)]"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <Link href="/" className="transition-colors hover:text-[var(--st-ink)]">
@@ -120,7 +120,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         href={`/contact?service=${encodeURIComponent(config.contactServiceParam)}`}
-                        className="inline-flex items-center gap-2 bg-[var(--st-accent)] px-5 py-3 text-[14px] font-medium text-[var(--st-accent-ink)] transition-opacity hover:opacity-90"
+                        className="inline-flex items-center gap-2 bg-[var(--st-accent)] px-5 py-3 text-[15.5px] font-medium text-[var(--st-accent-ink)] transition-opacity hover:opacity-90"
                       >
                         <span>{config.primaryCtaLabel}</span>
                         <ArrowRight size={15} aria-hidden="true" />
@@ -128,7 +128,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                       {config.secondaryCtaLabel && config.secondaryCtaHref && (
                         <Link
                           href={config.secondaryCtaHref}
-                          className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-surface)] px-5 py-3 text-[14px] font-medium text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)]"
+                          className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-surface)] px-5 py-3 text-[15.5px] font-medium text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)]"
                         >
                           <span>{config.secondaryCtaLabel}</span>
                         </Link>
@@ -137,14 +137,14 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                   </div>
 
                   <div className="border border-[var(--st-rule)] bg-[var(--st-surface)] p-6 sm:p-8 lg:col-span-6">
-                    <p className="border-b border-[var(--st-rule)] pb-3.5 font-mono text-[11.5px] text-[var(--st-accent)]">
+                    <p className="border-b border-[var(--st-rule)] pb-3.5 font-mono text-[15.5px] text-[var(--st-accent)]">
                       {config.principlesTitle}
                     </p>
                     <ul className="mt-5 flex list-none flex-col gap-3">
                       {config.principles.map((p) => (
                         <li
                           key={p}
-                          className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-[var(--st-ink)]"
+                          className="flex items-start gap-2.5 text-[15.5px] leading-[1.6] text-[var(--st-ink)]"
                         >
                           <Check
                             size={14}
@@ -156,7 +156,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                       ))}
                     </ul>
                     {config.honestNote && (
-                      <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[var(--st-warn)] bg-[var(--st-elevated)] p-3.5 text-[12.5px] leading-relaxed text-[var(--st-ink-muted)]">
+                      <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[var(--st-warn)] bg-[var(--st-elevated)] p-3.5 text-[15.5px] leading-relaxed text-[var(--st-ink-muted)]">
                         <ShieldAlert
                           size={14}
                           className="mt-0.5 shrink-0 text-[var(--st-warn)]"
@@ -187,7 +187,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link
                       href={`/contact?service=${encodeURIComponent(config.contactServiceParam)}`}
-                      className="inline-flex items-center gap-2 bg-[var(--st-accent)] px-5 py-3 text-[14px] font-medium text-[var(--st-accent-ink)] transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-2 bg-[var(--st-accent)] px-5 py-3 text-[15.5px] font-medium text-[var(--st-accent-ink)] transition-opacity hover:opacity-90"
                     >
                       <span>{config.primaryCtaLabel}</span>
                       <ArrowRight size={15} aria-hidden="true" />
@@ -195,7 +195,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     {config.secondaryCtaLabel && config.secondaryCtaHref && (
                       <Link
                         href={config.secondaryCtaHref}
-                        className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-surface)] px-5 py-3 text-[14px] font-medium text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)]"
+                        className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-surface)] px-5 py-3 text-[15.5px] font-medium text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)]"
                       >
                         <span>{config.secondaryCtaLabel}</span>
                       </Link>
@@ -204,16 +204,16 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                 </div>
 
                 <div className="border border-[var(--st-rule)] bg-[var(--st-surface)] p-6 sm:p-7 lg:col-span-5">
-                  <p className="border-b border-[var(--st-rule)] pb-3.5 font-mono text-[11.5px] text-[var(--st-accent)]">
+                  <p className="border-b border-[var(--st-rule)] pb-3.5 font-mono text-[15.5px] text-[var(--st-accent)]">
                     {config.principlesTitle}
                   </p>
                   <ul className="mt-5 flex list-none flex-col gap-3">
                     {config.principles.map((p, idx) => (
                       <li
                         key={p}
-                        className="flex items-start gap-3 text-[14px] leading-[1.6] text-[var(--st-ink)]"
+                        className="flex items-start gap-3 text-[15.5px] leading-[1.6] text-[var(--st-ink)]"
                       >
-                        <span className="mt-0.5 font-mono text-[11px] text-[var(--st-ink-subtle)]">
+                        <span className="mt-0.5 font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                           0{idx + 1}
                         </span>
                         <span>{p}</span>
@@ -221,7 +221,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     ))}
                   </ul>
                   {config.honestNote && (
-                    <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[var(--st-warn)] bg-[var(--st-elevated)] p-3.5 text-[12.5px] leading-relaxed text-[var(--st-ink-muted)]">
+                    <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[var(--st-warn)] bg-[var(--st-elevated)] p-3.5 text-[15.5px] leading-relaxed text-[var(--st-ink-muted)]">
                       <ShieldAlert
                         size={14}
                         className="mt-0.5 shrink-0 text-[var(--st-warn)]"
@@ -251,7 +251,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
           <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10">
             <div className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="mb-2 font-mono text-[12px] text-[var(--st-accent)]">
+                <p className="mb-2 font-mono text-[15.5px] text-[var(--st-accent)]">
                   Core capabilities
                 </p>
                 <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--st-ink)]">
@@ -259,7 +259,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-[14.5px] leading-[1.7] text-[var(--st-ink-muted)]">
+                <p className="text-[15.5px] leading-[1.7] text-[var(--st-ink-muted)]">
                   {config.capabilitiesSubtitle}
                 </p>
               </div>
@@ -272,13 +272,13 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     key={cap.title}
                     className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6"
                   >
-                    <span className="font-mono text-[12px] text-[var(--st-accent)] sm:col-span-1">
+                    <span className="font-mono text-[15.5px] text-[var(--st-accent)] sm:col-span-1">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-serif text-[24px] leading-[1.16] text-[var(--st-ink)] sm:col-span-4">
                       {cap.title}
                     </h3>
-                    <p className="text-[14.5px] leading-[1.68] text-[var(--st-ink-muted)] sm:col-span-7">
+                    <p className="text-[15.5px] leading-[1.68] text-[var(--st-ink-muted)] sm:col-span-7">
                       {cap.description}
                     </p>
                   </div>
@@ -295,13 +295,13 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     key={cap.title}
                     className="flex flex-col gap-2.5 border-b border-r border-[var(--st-rule)] bg-[var(--st-ground)]/45 p-6 transition-colors hover:bg-[var(--st-elevated)] sm:p-7"
                   >
-                    <span className="font-mono text-[11.5px] tabular-nums text-[var(--st-accent)]">
+                    <span className="font-mono text-[15.5px] tabular-nums text-[var(--st-accent)]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-serif text-[23px] leading-[1.18] text-[var(--st-ink)]">
                       {cap.title}
                     </h3>
-                    <p className="text-[14px] leading-[1.68] text-[var(--st-ink-muted)]">
+                    <p className="text-[15.5px] leading-[1.68] text-[var(--st-ink-muted)]">
                       {cap.description}
                     </p>
                   </div>
@@ -315,7 +315,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
         <section className="w-full border-t border-[var(--st-rule)] py-20 sm:py-28">
           <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10">
             <div className="mb-14 max-w-[680px]">
-              <p className="mb-2 font-mono text-[12px] text-[var(--st-ink-subtle)]">
+              <p className="mb-2 font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                 Practical scope
               </p>
               <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--st-ink)]">
@@ -333,13 +333,13 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                   className="flex flex-col justify-between gap-6 border border-[var(--st-rule)] bg-[var(--st-surface)] p-6 sm:p-7"
                 >
                   <div>
-                    <span className="font-mono text-[11px] text-[var(--st-accent)]">
+                    <span className="font-mono text-[15.5px] text-[var(--st-accent)]">
                       Layer 0{idx + 1}
                     </span>
                     <h3 className="mt-2 font-serif text-[25px] leading-[1.15] text-[var(--st-ink)]">
                       {sec.title}
                     </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.68] text-[var(--st-ink-muted)]">
+                    <p className="mt-2.5 text-[15.5px] leading-[1.68] text-[var(--st-ink-muted)]">
                       {sec.summary}
                     </p>
                   </div>
@@ -347,7 +347,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                     {sec.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2 text-[13.5px] text-[var(--st-ink)]"
+                        className="flex items-start gap-2 text-[15.5px] text-[var(--st-ink)]"
                       >
                         <span
                           className="mt-2 h-[1.5px] w-2.5 shrink-0 bg-[var(--st-accent)]"
@@ -369,7 +369,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
             <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10">
               <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="mb-2 font-mono text-[12px] text-[var(--st-accent)]">
+                  <p className="mb-2 font-mono text-[15.5px] text-[var(--st-accent)]">
                     Verified archive
                   </p>
                   <h2 className="text-[clamp(1.85rem,3.4vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[var(--st-ink)]">
@@ -378,7 +378,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                 </div>
                 <Link
                   href="/work"
-                  className="ng-studio-link font-mono text-[12.5px] text-[var(--st-accent)]"
+                  className="ng-studio-link font-mono text-[15.5px] text-[var(--st-accent)]"
                 >
                   <span>View all projects</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -407,7 +407,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                         className="border-0 border-b border-[var(--st-rule)]"
                       />
                     ) : (
-                      <div className="border-b border-[var(--st-rule)] bg-[var(--st-surface)] px-5 py-6 font-mono text-[11px] text-[var(--st-brass)]">
+                      <div className="border-b border-[var(--st-rule)] bg-[var(--st-surface)] px-5 py-6 font-mono text-[15.5px] text-[var(--st-brass)]">
                         {project.projectType} · Live web platform
                       </div>
                     )}
@@ -432,11 +432,11 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                         <h3 className="font-serif text-[24px] leading-[1.15] text-[var(--st-ink)]">
                           {project.name}
                         </h3>
-                        <p className="text-[13.5px] leading-[1.65] text-[var(--st-ink-muted)]">
+                        <p className="text-[15.5px] leading-[1.65] text-[var(--st-ink-muted)]">
                           {project.shortDescription}
                         </p>
                       </div>
-                      <div className="flex items-center justify-between gap-3 border-t border-[var(--st-rule)] pt-4 text-[13px] font-medium">
+                      <div className="flex items-center justify-between gap-3 border-t border-[var(--st-rule)] pt-4 text-[15.5px] font-medium">
                         {project.hasCaseStudy ? (
                           <Link
                             href={`/work/${project.slug}`}
@@ -490,10 +490,10 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                   key={cat.label}
                   className="border-b border-r border-[var(--st-rule)] bg-[var(--st-surface)] p-6"
                 >
-                  <h3 className="mb-3.5 font-mono text-[12px] text-[var(--st-accent)]">
+                  <h3 className="mb-3.5 font-mono text-[15.5px] text-[var(--st-accent)]">
                     {cat.label}
                   </h3>
-                  <ul className="flex list-none flex-col gap-2 text-[14px] text-[var(--st-ink)]">
+                  <ul className="flex list-none flex-col gap-2 text-[15.5px] text-[var(--st-ink)]">
                     {cat.items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <span
@@ -515,13 +515,13 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
           <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10">
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
               <div className="lg:sticky lg:top-24 lg:col-span-4">
-                <p className="mb-2 font-mono text-[12px] text-[var(--st-accent)]">FAQ</p>
+                <p className="mb-2 font-mono text-[15.5px] text-[var(--st-accent)]">FAQ</p>
                 <h2 className="text-[clamp(1.8rem,3vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--st-ink)]">
                   Common questions.
                 </h2>
                 {config.relatedLinks && config.relatedLinks.length > 0 && (
-                  <div className="mt-6 flex flex-col gap-2.5 border-t border-[var(--st-rule)] pt-6 text-[13.5px]">
-                    <span className="font-mono text-[11px] text-[var(--st-ink-subtle)]">
+                  <div className="mt-6 flex flex-col gap-2.5 border-t border-[var(--st-rule)] pt-6 text-[15.5px]">
+                    <span className="font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                       Related reading
                     </span>
                     {config.relatedLinks.map((rl) => (

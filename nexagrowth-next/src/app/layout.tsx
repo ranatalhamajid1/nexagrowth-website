@@ -1,42 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import ThemeProvider from "../components/ThemeProvider";
-import ScrollProgress from "../components/ScrollProgress";
 import CookieConsent from "../components/CookieConsent";
-import FloatingContactWidget from "../components/FloatingContactWidget";
+import ChatLauncher from "../components/ChatLauncher";
 import { SERVICES, SITE_CONFIG } from "../lib/siteConfig";
 import { safeJsonLd } from "../lib/security";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["wdth"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#111417" },
+    { media: "(prefers-color-scheme: light)", color: "#EEEBE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#141210" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -45,23 +29,23 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.brand.domain),
   title: {
-    default: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
+    default: "NexaGrowth | Web Development, AI Automation & SEO Agency",
     template: "%s | NexaGrowth",
   },
   description:
-    "Custom Next.js web development, SaaS software engineering, guarded AI automation, Shopify storefronts, and technical SEO for global and Pakistan teams.",
+      "We build fast websites, AI workflows, online stores and launch films, and help people find you on Google and in AI answers.",
   alternates: {
     canonical: `${SITE_CONFIG.brand.domain}/`,
   },
+  other: { "google-adsense-account": "ca-pub-6061397831292993" },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+    apple: { url: "/apple-icon-180.png", sizes: "180x180" },
   },
   openGraph: {
-    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
+    title: "NexaGrowth | Web Development, AI Automation & SEO Agency",
     description:
-      "Production Next.js websites, custom SaaS applications, guarded AI agents, Shopify storefronts, technical SEO, and Motion Studio product films.",
+      "We build fast websites, AI workflows, online stores and launch films, and help people find you on Google and in AI answers.",
     url: `${SITE_CONFIG.brand.domain}/`,
     siteName: "NexaGrowth",
     locale: "en_US",
@@ -71,15 +55,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "NexaGrowth — Web Engineering, AI Automation, Technical SEO & Motion Studio",
+        alt: "NexaGrowth: websites, AI automation, SEO and launch films",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexaGrowth — Web Engineering, AI Automation & Technical SEO",
+    title: "NexaGrowth | Web Development, AI Automation & SEO Agency",
     description:
-      "Production Next.js websites, custom SaaS platforms, AI workflow automation, Shopify storefronts, technical SEO, and Motion Studio films.",
+      "We build fast websites, AI workflows, online stores and launch films, and help people find you on Google and in AI answers.",
     images: ["/opengraph-image"],
   },
   robots:
@@ -110,6 +94,7 @@ const schemaMarkup = {
       name: SITE_CONFIG.brand.name,
       url: `${SITE_CONFIG.brand.domain}/`,
       description: SITE_CONFIG.brand.supportingText,
+      address: { "@type": "PostalAddress", addressCountry: "PK" },
       email: SITE_CONFIG.contact.email.label,
       telephone: "+923390061165",
       logo: {
@@ -123,6 +108,8 @@ const schemaMarkup = {
         name: SITE_CONFIG.founder.name,
         jobTitle: SITE_CONFIG.founder.role,
         url: SITE_CONFIG.founder.website,
+        image: `${SITE_CONFIG.brand.domain}${SITE_CONFIG.founder.photo}`,
+        worksFor: { "@id": `${SITE_CONFIG.brand.domain}/#organization` },
         sameAs: [SITE_CONFIG.founder.linkedin, SITE_CONFIG.founder.website],
       },
       contactPoint: {
@@ -189,7 +176,7 @@ const schemaMarkup = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "NEXAMOTION — Motion Studio (SaaS Launch Films & UI Animation)",
+              name: "NexaMotion launch films and UI animation",
               description:
                 "Bespoke 2D/2.5D SaaS product launch videos, UI motion design, brand identity reveals, and vertical 9:16 social video adaptations.",
               url: `${SITE_CONFIG.brand.domain}/motion-studio`,
@@ -203,6 +190,12 @@ const schemaMarkup = {
       "@id": `${SITE_CONFIG.brand.domain}/#website`,
       url: `${SITE_CONFIG.brand.domain}/`,
       name: SITE_CONFIG.brand.name,
+      description: "Websites, AI automation, SEO, online stores and launch films by NexaGrowth.",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_CONFIG.brand.domain}/tools?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
       publisher: { "@id": `${SITE_CONFIG.brand.domain}/#organization` },
       inLanguage: "en",
     },
@@ -219,10 +212,11 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${mona.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -233,37 +227,28 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent/25 selection:text-foreground overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-[6px] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--st-accent-ink)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-[12px] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--st-accent-ink)]"
         >
           Skip to main content
         </a>
 
         {/* Google Analytics (gtag.js) */}
+        <Script src="/ga.js" strategy="lazyOnload" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-FVCXYCKEVN');
-          `}
-        </Script>
 
         {/* Google AdSense */}
         <Script
-          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
         <ThemeProvider>
-          <ScrollProgress />
           {children}
-          <FloatingContactWidget />
+          <ChatLauncher />
           <CookieConsent />
         </ThemeProvider>
         <Analytics />

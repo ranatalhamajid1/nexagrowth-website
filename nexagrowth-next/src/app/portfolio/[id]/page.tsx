@@ -53,7 +53,7 @@ export default function PortfolioDetailPage({
       {/* ── Hero ── */}
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[900px] px-6 py-16 text-center flex flex-col items-center">
-          <nav className="flex items-center gap-1.5 text-[11px] text-foreground/40 tracking-wider uppercase mb-6 font-semibold select-none">
+          <nav className="flex items-center gap-1.5 text-[15.5px] text-foreground/40 mb-6 font-semibold select-none">
             <Link href="/" className="hover:text-accent transition-colors">Home</Link>
             <span className="text-foreground/20">›</span>
             <Link href="/portfolio" className="hover:text-accent transition-colors">Portfolio</Link>
@@ -62,11 +62,11 @@ export default function PortfolioDetailPage({
           </nav>
 
           <div className="flex items-center gap-2 mb-5">
-            <span className="text-[10px] font-bold text-accent tracking-wider uppercase bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">
+            <span className="text-[15.5px] font-bold text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">
               {project.categoryLabel}
             </span>
             {project.concept && (
-              <span className="text-[10px] font-bold text-amber-400 tracking-wider uppercase bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full">
+              <span className="text-[15.5px] font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full">
                 Concept Project
               </span>
             )}
@@ -75,7 +75,7 @@ export default function PortfolioDetailPage({
           <h1 className="font-serif text-[36px] sm:text-[48px] md:text-[56px] font-normal leading-[1.1] tracking-[-1.5px] text-foreground mb-4">
             {project.title}
           </h1>
-          <p className="text-[14.5px] text-foreground/60 leading-relaxed max-w-[580px]">
+          <p className="text-[15.5px] text-foreground/60 leading-relaxed max-w-[580px]">
             {project.desc}
           </p>
         </div>
@@ -92,7 +92,7 @@ export default function PortfolioDetailPage({
               <div className="text-2xl md:text-3xl font-bold font-serif bg-gradient-to-r from-accent to-accent-glow bg-clip-text text-transparent">
                 {stat.val}
               </div>
-              <div className="text-[10px] text-foreground/40 tracking-wider uppercase mt-2">
+              <div className="text-[15.5px] text-foreground/40 mt-2">
                 {stat.lbl}
               </div>
             </div>
@@ -117,17 +117,17 @@ export default function PortfolioDetailPage({
                 { lbl: "Duration", val: project.detail.duration },
               ].map((m, i) => (
                 <div key={i}>
-                  <div className="text-[10px] font-bold text-foreground/40 tracking-wider uppercase mb-1">
+                  <div className="text-[15.5px] font-bold text-foreground/40 mb-1">
                     {m.lbl}
                   </div>
-                  <div className="text-[14px] text-foreground/80">{m.val}</div>
+                  <div className="text-[15.5px] text-foreground/80">{m.val}</div>
                 </div>
               ))}
             </div>
 
             {/* Challenge */}
             <div className="mb-8">
-              <h3 className="text-[14px] font-medium text-foreground/90 tracking-wider uppercase mb-3 flex items-center gap-2">
+              <h3 className="text-[15.5px] font-medium text-foreground/90 mb-3 flex items-center gap-2">
                 <Target size={14} className="text-accent" />
                 <span>The Challenge</span>
               </h3>
@@ -138,7 +138,7 @@ export default function PortfolioDetailPage({
 
             {/* Solution */}
             <div className="mb-8">
-              <h3 className="text-[14px] font-medium text-foreground/90 tracking-wider uppercase mb-3 flex items-center gap-2">
+              <h3 className="text-[15.5px] font-medium text-foreground/90 mb-3 flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-accent" />
                 <span>Our Solution</span>
               </h3>
@@ -152,7 +152,7 @@ export default function PortfolioDetailPage({
               {project.tags.map((tag, i) => (
                 <span
                   key={i}
-                  className="text-[10px] font-medium text-accent bg-accent/5 border border-accent/15 px-2.5 py-1 rounded-[6px]"
+                  className="text-[15.5px] font-medium text-accent bg-accent/5 border border-accent/15 px-2.5 py-1 rounded-[12px]"
                 >
                   {tag}
                 </span>
@@ -165,14 +165,14 @@ export default function PortfolioDetailPage({
         <div className="flex items-center justify-between">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground/40 hover:text-accent transition-colors"
+            className="inline-flex items-center gap-1.5 text-[15.5px] font-medium text-foreground/40 hover:text-accent transition-colors"
           >
             <ArrowLeft size={13} />
             <span>Back to Portfolio</span>
           </Link>
           <Link
             href="/project-request"
-            className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#001f3d] bg-white px-7 py-3.5 rounded-full hover:scale-[1.03] transition-all duration-300"
+            className="inline-flex items-center gap-2 font-sans text-[15.5px] font-medium text-[#001f3d] bg-white px-7 py-3.5 rounded-full hover:scale-[1.03] transition-all duration-300"
           >
             <span>Start Your Project</span>
             <ArrowRight size={14} />

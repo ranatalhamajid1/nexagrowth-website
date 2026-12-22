@@ -5,18 +5,18 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Text to PDF Converter — Free Online | NexaGrowth</title>
   <meta name="description" content="Convert plain text or notes into a clean PDF document instantly. Free online tool, no registration.">
-  <link rel="canonical" href="https://nexagrowth.xyz/tools/text-to-pdf">
-  <meta property="og:title" content="Text to PDF Converter — NexaGrowth"><meta property="og:url" content="https://nexagrowth.xyz/tools/text-to-pdf"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://www.nexagrowth.xyz/tools/text-to-pdf">
+  <meta property="og:title" content="Text to PDF Converter — NexaGrowth"><meta property="og:url" content="https://www.nexagrowth.xyz/tools/text-to-pdf"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+  
+  
   <link rel="stylesheet" href="tools.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+  <script src="/ga.js"></script>
   <style>
     .options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px}
     .option-item{display:flex;flex-direction:column;gap:8px}
-    .option-item label{font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em}
+    .option-item label{font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em}
     .select-field{padding:10px;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r);color:var(--tx);font-family:inherit;font-size:.95rem;transition:.2s}
     .select-field:focus{outline:none;border-color:var(--a)}
   </style>
@@ -54,7 +54,7 @@
           </select>
         </div>
       </div>
-      <label style="font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px">Input Text</label>
+      <label style="font-size:.85rem;font-weight:600;color:var(--tx2);letter-spacing:.05em;display:block;margin-bottom:8px">Input Text</label>
       <textarea class="tool-textarea" id="inputText" rows="12" placeholder="Type or paste your text here..." spellcheck="false"></textarea>
       <div class="tool-actions" style="margin-top:16px">
         <button class="btn-primary" onclick="generatePDF()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Convert & Download</button>
