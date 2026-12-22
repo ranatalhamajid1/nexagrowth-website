@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { SITE_CONFIG } from "../lib/siteConfig";
 
 const SERVICES = [
@@ -41,6 +41,8 @@ const matchService = (q: string) => {
   return "";
 };
 
+const noSubscribe = () => () => {};
+
 interface ContactFormProps {
   asPage?: boolean;
   defaultService?: string;
@@ -51,6 +53,8 @@ interface ContactFormProps {
 
 export default function ContactForm({ asPage = false, defaultService = "", top, stored = false }: ContactFormProps) {
   const Heading = asPage ? "h1" : "h2";
+  // Until the script is ready, the browser would submit the form itself and put the answers in the page address.
+  const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -290,14 +294,14 @@ export default function ContactForm({ asPage = false, defaultService = "", top, 
               {err("message")}
             </div>
             {stored ? (
-              <button type="submit" disabled={isSubmitting} className="btn full disabled:opacity-60">
+              <button type="submit" disabled={!ready || isSubmitting} className="btn full disabled:opacity-60">
                 {isSubmitting ? "Sending your message" : "Send message"}
               </button>
             ) : (
               <div className="full grid gap-3">
                 <div className="row">
-                  <button type="submit" value="whatsapp" className="btn">Send on WhatsApp</button>
-                  <button type="submit" value="email" className="btn line">Send by email</button>
+                  <button type="submit" value="whatsapp" disabled={!ready} className="btn">Send on WhatsApp</button>
+                  <button type="submit" value="email" disabled={!ready} className="btn line">Send by email</button>
                 </div>
                 <p className="body m-0">We write the message for you. You press send in your own app.</p>
               </div>
