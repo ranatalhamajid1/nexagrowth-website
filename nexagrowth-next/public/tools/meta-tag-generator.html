@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Meta Tag Generator — Create SEO Meta Tags, OG &amp; Twitter Cards | NexaGrowth</title>
   <meta name="description" content="Free meta tag generator tool. Create complete HTML meta tags including Open Graph, Twitter Cards, and SEO tags for your website — just fill in the form and copy the code.">
-  <link rel="canonical" href="https://nexagrowth.xyz/tools/meta-tag-generator.html">
+  <link rel="canonical" href="https://www.nexagrowth.xyz/tools/meta-tag-generator">
 
   <!-- OG -->
   <meta property="og:title" content="Meta Tag Generator — Create SEO Meta Tags, OG & Twitter Cards | NexaGrowth">
   <meta property="og:description" content="Generate complete HTML meta tags including Open Graph and Twitter Cards for your web pages.">
-  <meta property="og:url" content="https://nexagrowth.xyz/tools/meta-tag-generator.html">
+  <meta property="og:url" content="https://www.nexagrowth.xyz/tools/meta-tag-generator">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nexagrowth.xyz/og/meta-tag-generator.png">
   <meta property="og:site_name" content="NexaGrowth">
@@ -23,9 +23,9 @@
   <meta name="twitter:image" content="https://nexagrowth.xyz/og/meta-tag-generator.png">
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
 
   <link rel="stylesheet" href="tools.css">
 
@@ -83,11 +83,11 @@
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+  <script src="/ga.js"></script>
 
   <style>
     .input-group{margin-bottom:18px;position:relative;z-index:1}
-    .input-group label{display:block;font-size:.78rem;font-weight:700;color:var(--tx2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+    .input-group label{display:block;font-size:.78rem;font-weight:700;color:var(--tx2);letter-spacing:.04em;margin-bottom:6px}
     .input-group small{display:block;color:var(--tx3);font-size:.75rem;margin-top:4px}
     .meta-output{background:var(--bg1);border:1.5px solid var(--brd);border-radius:var(--r);padding:20px;font-family:'Courier New',Courier,monospace;font-size:.82rem;color:#a78bfa;line-height:1.8;white-space:pre-wrap;word-break:break-all;min-height:200px;max-height:500px;overflow-y:auto;position:relative;z-index:1}
     .meta-output .tag-name{color:#06b6d4}
@@ -97,7 +97,7 @@
     .preview-card-img{width:100%;height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--tx3);font-size:.85rem}
     .preview-card-img img{width:100%;height:100%;object-fit:cover}
     .preview-card-body{padding:16px}
-    .preview-card-body .pc-url{font-size:.72rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+    .preview-card-body .pc-url{font-size:.72rem;color:var(--tx3);letter-spacing:.04em;margin-bottom:4px}
     .preview-card-body .pc-title{font-size:.95rem;font-weight:700;color:var(--a);margin-bottom:6px;line-height:1.3}
     .preview-card-body .pc-desc{font-size:.82rem;color:var(--tx2);line-height:1.5}
   </style>
@@ -379,12 +379,12 @@
       if (d) lines.push('<meta name="description" content="' + escAttr(d) + '">');
       if (k) lines.push('<meta name="keywords" content="' + escAttr(k) + '">');
       if (a) lines.push('<meta name="author" content="' + escAttr(a) + '">');
-      if (c) lines.push('<link rel="canonical" href="' + escAttr(c) + '">');
+      if (c) lines.push('<link rel="canonical" href="https://www.nexagrowth.xyz/tools/meta-tag-generator">');
 
       lines.push('');
       lines.push('<!-- Open Graph / Facebook -->');
       lines.push('<meta property="og:type" content="website">');
-      if (c) lines.push('<meta property="og:url" content="' + escAttr(c) + '">');
+      if (c) lines.push('<meta property="og:url" content="https://www.nexagrowth.xyz/tools/meta-tag-generator">');
       if (t) lines.push('<meta property="og:title" content="' + escAttr(t) + '">');
       if (d) lines.push('<meta property="og:description" content="' + escAttr(d) + '">');
       if (img) lines.push('<meta property="og:image" content="' + escAttr(img) + '">');

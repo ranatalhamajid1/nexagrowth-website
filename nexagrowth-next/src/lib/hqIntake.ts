@@ -31,6 +31,10 @@ export type HqSubmitResult =
   | { kind: "client_error"; status: 400 | 409; error: string }
   | { kind: "upstream_error"; status: 502; error: string };
 
+/** Server only: true when the website can hand enquiries to NexaGrowth HQ. */
+export const hqConfigured = () =>
+  Boolean(process.env.NEXAGROWTH_HQ_URL?.trim() && process.env.NEXAGROWTH_HQ_INTAKE_SECRET?.trim());
+
 const IDEMPOTENCY_KEY_REGEX = /^[A-Za-z0-9_-]{8,80}$/;
 
 export function parseBudgetSelection(rawBudget: string): {

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export type GlassSurfaceVariant = "subtle" | "panel" | "elevated";
 
@@ -73,9 +73,9 @@ const BTN_VARIANT: Record<GlassButtonVariant, string> = {
 };
 
 const BTN_SIZE: Record<GlassButtonSize, string> = {
-  sm: "px-4 py-2 text-[13px]",
-  md: "px-5 py-2.5 text-[14px]",
-  lg: "px-6 py-3.5 text-[14.5px]",
+  sm: "px-4 py-2 text-[15.5px]",
+  md: "px-5 py-2.5 text-[15.5px]",
+  lg: "px-6 py-3.5 text-[15.5px]",
 };
 
 export function GlassButton({
@@ -141,18 +141,18 @@ export function GlassInfoSurface({
       className={`rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-4 ${className}`}
     >
       <div>
-        <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--accent)] mb-2.5">
+        <span className="block font-mono text-[15.5px] text-[var(--accent)] mb-2.5">
           {label}
         </span>
         <h3 className="font-serif text-[24px] leading-[1.15] tracking-[-0.02em] text-[var(--fg)]">
           {title}
         </h3>
-        <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[var(--fg-secondary)]">
+        <p className="mt-2.5 text-[15.5px] leading-[1.68] text-[var(--fg-secondary)]">
           {description}
         </p>
       </div>
       {meta && (
-        <p className="pt-3 border-t border-[var(--line)] font-mono text-[11.5px] text-[var(--muted)]">
+        <p className="pt-3 border-t border-[var(--line)] font-mono text-[15.5px] text-[var(--muted)]">
           {meta}
         </p>
       )}
@@ -189,9 +189,9 @@ export function GlassServicePanel({
     >
       <div>
         <div className="flex items-center justify-between gap-3 mb-5">
-          <span className="font-mono text-[12px] text-[var(--muted)]">{number}</span>
+          <span className="font-mono text-[15.5px] text-[var(--muted)]">{number}</span>
           {flagship && (
-            <span className="inline-flex items-center rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
+            <span className="inline-flex items-center rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[15.5px] font-medium text-[var(--accent)]">
               Flagship Practice
             </span>
           )}
@@ -199,10 +199,10 @@ export function GlassServicePanel({
         <h3 className="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.02em] text-[var(--fg)]">
           {title}
         </h3>
-        <p className="mt-3 text-[14.5px] leading-[1.68] text-[var(--fg-secondary)]">{summary}</p>
+        <p className="mt-3 text-[15.5px] leading-[1.68] text-[var(--fg-secondary)]">{summary}</p>
         <ul className="mt-5 pt-5 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-2 gap-2.5 list-none">
           {capabilities.map((cap) => (
-            <li key={cap} className="flex items-start gap-2 text-[13.5px] text-[var(--fg-secondary)]">
+            <li key={cap} className="flex items-start gap-2 text-[15.5px] text-[var(--fg-secondary)]">
               <span
                 className="mt-2 h-[1.5px] w-2.5 shrink-0 bg-[var(--accent)]"
                 aria-hidden="true"
@@ -216,7 +216,7 @@ export function GlassServicePanel({
       <div className="pt-2">
         <Link
           href={href}
-          className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--accent)] hover:text-[var(--fg)] transition-colors"
+          className="group inline-flex items-center gap-1.5 text-[15.5px] font-medium text-[var(--accent)] hover:text-[var(--fg)] transition-colors"
         >
           <span>{ctaLabel}</span>
           <ArrowUpRight
@@ -264,18 +264,18 @@ export function GlassPortfolioPanel({
       {media && <div className="relative w-full border-b border-[var(--line)]">{media}</div>}
       <div className="p-6 sm:p-7 flex flex-1 flex-col justify-between gap-5">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--muted)] mb-3">
-            <span className="font-mono uppercase tracking-[0.06em] text-[var(--accent)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[15.5px] text-[var(--muted)] mb-3">
+            <span className="font-mono text-[var(--accent)]">
               {category}
             </span>
-            <span className="rounded-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--fg-secondary)]">
+            <span className="rounded-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[15.5px] text-[var(--fg-secondary)]">
               {projectType}
             </span>
           </div>
           <h3 className="font-serif text-[26px] sm:text-[30px] leading-[1.12] tracking-[-0.02em] text-[var(--fg)]">
             {title}
           </h3>
-          <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[var(--fg-secondary)]">
+          <p className="mt-2.5 text-[15.5px] leading-[1.68] text-[var(--fg-secondary)]">
             {description}
           </p>
         </div>
@@ -285,7 +285,7 @@ export function GlassPortfolioPanel({
             {technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11.5px] text-[var(--fg-secondary)]"
+                className="rounded-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[15.5px] text-[var(--fg-secondary)]"
               >
                 {tech}
               </span>
@@ -298,7 +298,7 @@ export function GlassPortfolioPanel({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--accent)] hover:text-[var(--fg)] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-[15.5px] font-medium text-[var(--accent)] hover:text-[var(--fg)] transition-colors"
               >
                 <span>
                   {liveStatus === "offline"
@@ -337,35 +337,17 @@ export function GlassCtaSection({
   secondaryHref,
 }: GlassCtaSectionProps) {
   return (
-    <section className="w-full border-t border-[var(--st-rule)] py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10">
-        <div className="ng-obsidian-hero-glow grid grid-cols-1 items-end gap-8 rounded-2xl border border-[var(--st-rule-strong)] bg-[var(--st-surface)] px-7 py-12 shadow-[var(--glass-shadow)] sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <p className="mb-4 font-mono text-[12px] text-[var(--st-accent)]">
-              Start a conversation
-            </p>
-            <h2 className="max-w-[18ch] font-serif text-[clamp(2.1rem,4.2vw,3.5rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[var(--st-ink)]">
-              {title}
-            </h2>
-            <p className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.68] text-[var(--st-ink-muted)] sm:text-[16.5px]">
-              {description}
-            </p>
-          </div>
-          <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
-            <GlassButton href={primaryHref} variant="primary" size="lg" className="w-full">
-              <span>{primaryLabel}</span>
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </GlassButton>
-            {secondaryLabel && secondaryHref && (
-              <GlassButton href={secondaryHref} variant="glass" size="lg" className="w-full">
-                {secondaryLabel}
-              </GlassButton>
-            )}
-          </div>
+    <section className="cta">
+      <div className="wrap">
+        <div className="grid gap-5">
+          <h2 className="d2">{title}</h2>
+          <p className="lead">{description}</p>
+        </div>
+        <div className="row">
+          <Link href={primaryHref} className="btn">{primaryLabel}</Link>
+          {secondaryLabel && secondaryHref && (
+            <Link href={secondaryHref} className="btn line">{secondaryLabel}</Link>
+          )}
         </div>
       </div>
     </section>

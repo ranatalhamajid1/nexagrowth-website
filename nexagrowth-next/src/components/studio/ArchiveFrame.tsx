@@ -48,7 +48,7 @@ export function ArchiveFrame({
             className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.028] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
-        <figcaption className="flex items-center justify-between gap-4 border-t border-[var(--st-rule)] bg-[var(--st-surface)] px-4 py-3 font-mono text-[11px] text-[var(--st-ink-subtle)]">
+        <figcaption className="flex items-center justify-between gap-4 border-t border-[var(--st-rule)] bg-[var(--st-surface)] px-4 py-3 font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
           <span className="truncate">{captionLeft}</span>
           <span className="shrink-0 text-[var(--st-ink-muted)]">{captionRight}</span>
         </figcaption>

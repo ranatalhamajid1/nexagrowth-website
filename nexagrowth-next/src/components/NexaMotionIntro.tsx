@@ -512,7 +512,7 @@ export default function NexaMotionIntro({ onComplete }: NexaMotionIntroProps) {
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
 
       <div className="relative z-20 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#A19D93]">
+        <div className="flex items-center gap-2.5 font-mono text-[15.5px] text-[#A19D93]">
           <span className="w-2 h-2 bg-[#E63B19] inline-block" aria-hidden="true" />
           <span>NEXAGROWTH // DIVISION 03</span>
         </div>
@@ -520,7 +520,7 @@ export default function NexaMotionIntro({ onComplete }: NexaMotionIntroProps) {
         <button
           type="button"
           onClick={finishIntro}
-          className="px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase border border-white/25 text-[#F2EFE9] bg-[#0B0B0A]/70 backdrop-blur-sm hover:border-[#E63B19] hover:text-[#E63B19] transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 font-mono text-[15.5px] border border-white/25 text-[#F2EFE9] bg-[#0B0B0A]/70 backdrop-blur-sm hover:border-[#E63B19] hover:text-[#E63B19] transition-colors cursor-pointer"
           aria-label="Skip NEXAMOTION 3D intro"
         >
           Skip Intro &rarr;
@@ -535,19 +535,19 @@ export default function NexaMotionIntro({ onComplete }: NexaMotionIntroProps) {
         >
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="w-8 h-[1px] bg-[#E63B19]" aria-hidden="true" />
-            <p className="font-mono text-[11.5px] sm:text-[13px] tracking-[0.26em] uppercase text-[#F2EFE9]">
+            <p className="font-mono text-[15.5px] sm:text-[15.5px] text-[#F2EFE9]">
               MOTION STUDIO BY NEXAGROWTH
             </p>
             <span className="w-8 h-[1px] bg-[#E63B19]" aria-hidden="true" />
           </div>
-          <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#8A857C]">
+          <p className="font-mono text-[15.5px] text-[#8A857C]">
             SAAS LAUNCH FILMS · UI MOTION · BRAND IDENTITY
           </p>
         </div>
       </div>
 
       <div className="pointer-events-none absolute inset-x-6 sm:inset-x-10 bottom-6 z-20 flex items-center gap-4">
-        <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#8A857C] shrink-0">
+        <span className="font-mono text-[15.5px] text-[#8A857C] shrink-0">
           NEXAMOTION 3D
         </span>
         <div className="h-[2px] flex-1 bg-white/12 overflow-hidden">
@@ -556,7 +556,7 @@ export default function NexaMotionIntro({ onComplete }: NexaMotionIntroProps) {
             style={{ width: `${progressPct}%` }}
           />
         </div>
-        <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#8A857C] tabular-nums shrink-0">
+        <span className="font-mono text-[15.5px] text-[#8A857C] tabular-nums shrink-0">
           {Math.round(progressPct)}%
         </span>
       </div>

@@ -153,7 +153,7 @@ export default function AiArchitectureDiagram() {
       {/* Diagram Header */}
       <div className="flex flex-col gap-5 border-b border-[var(--st-rule)] p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[660px]">
-          <p className="font-mono text-[12px] text-[var(--st-accent)]">
+          <p className="font-mono text-[15.5px] text-[var(--st-accent)]">
             Interactive reference architecture
           </p>
           <h2 className="mt-2 font-serif text-[clamp(1.85rem,3.2vw,2.75rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[var(--st-ink)]">
@@ -175,7 +175,7 @@ export default function AiArchitectureDiagram() {
         aria-labelledby={`studio-tab-${scenario.id}`}
         className="p-6 sm:p-8 lg:p-10"
       >
-        <p className="mb-8 max-w-[74ch] text-[14.5px] leading-[1.68] text-[var(--st-ink-muted)]">
+        <p className="mb-8 max-w-[74ch] text-[15.5px] leading-[1.68] text-[var(--st-ink-muted)]">
           {scenario.summary}
         </p>
 
@@ -215,15 +215,15 @@ export default function AiArchitectureDiagram() {
             ref={nodeTriggerRef}
             className="relative z-10 flex flex-col justify-between border border-[var(--st-rule)] bg-[var(--st-elevated)] p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] text-[var(--st-ink-subtle)]">
+            <div className="flex items-center justify-between font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
               <span>01</span>
               <Webhook size={14} aria-hidden="true" />
             </div>
             <div className="mt-5">
-              <h3 className="text-[14.5px] font-semibold text-[var(--st-ink)]">
+              <h3 className="text-[15.5px] font-semibold text-[var(--st-ink)]">
                 {scenario.stages.trigger.title}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.52] text-[var(--st-ink-muted)]">
+              <p className="mt-1.5 text-[15.5px] leading-[1.52] text-[var(--st-ink-muted)]">
                 {scenario.stages.trigger.detail}
               </p>
             </div>
@@ -233,15 +233,15 @@ export default function AiArchitectureDiagram() {
             ref={nodeGuardRef}
             className="relative z-10 flex flex-col justify-between border border-[var(--st-rule)] bg-[var(--st-elevated)] p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] text-[var(--st-ink-subtle)]">
+            <div className="flex items-center justify-between font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
               <span>02</span>
               <ShieldCheck size={14} aria-hidden="true" />
             </div>
             <div className="mt-5">
-              <h3 className="text-[14.5px] font-semibold text-[var(--st-ink)]">
+              <h3 className="text-[15.5px] font-semibold text-[var(--st-ink)]">
                 {scenario.stages.guard.title}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.52] text-[var(--st-ink-muted)]">
+              <p className="mt-1.5 text-[15.5px] leading-[1.52] text-[var(--st-ink-muted)]">
                 {scenario.stages.guard.detail}
               </p>
             </div>
@@ -251,15 +251,15 @@ export default function AiArchitectureDiagram() {
             ref={nodeAgentRef}
             className="relative z-10 flex flex-col justify-between border border-[var(--st-rule-strong)] bg-[var(--st-elevated)] p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] text-[var(--st-brass)]">
+            <div className="flex items-center justify-between font-mono text-[15.5px] text-[var(--st-brass)]">
               <span>03 · LLM</span>
               <Cpu size={14} aria-hidden="true" />
             </div>
             <div className="mt-5">
-              <h3 className="text-[14.5px] font-semibold text-[var(--st-ink)]">
+              <h3 className="text-[15.5px] font-semibold text-[var(--st-ink)]">
                 {scenario.stages.agent.title}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.52] text-[var(--st-ink-muted)]">
+              <p className="mt-1.5 text-[15.5px] leading-[1.52] text-[var(--st-ink-muted)]">
                 {scenario.stages.agent.detail}
               </p>
             </div>
@@ -269,15 +269,15 @@ export default function AiArchitectureDiagram() {
             ref={nodeApprovalRef}
             className="relative z-10 flex flex-col justify-between border border-[var(--st-accent)] bg-[var(--st-ground)] p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] text-[var(--st-accent)]">
+            <div className="flex items-center justify-between font-mono text-[15.5px] text-[var(--st-accent)]">
               <span>04 · Gate</span>
               <UserCheck size={14} aria-hidden="true" />
             </div>
             <div className="mt-5">
-              <h3 className="text-[14.5px] font-semibold text-[var(--st-ink)]">
+              <h3 className="text-[15.5px] font-semibold text-[var(--st-ink)]">
                 {scenario.stages.approval.title}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.52] text-[var(--st-ink-muted)]">
+              <p className="mt-1.5 text-[15.5px] leading-[1.52] text-[var(--st-ink-muted)]">
                 {scenario.stages.approval.detail}
               </p>
             </div>
@@ -287,15 +287,15 @@ export default function AiArchitectureDiagram() {
             ref={nodeOutputRef}
             className="relative z-10 flex flex-col justify-between border border-[var(--st-rule)] bg-[var(--st-elevated)] p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] text-[var(--st-ok)]">
+            <div className="flex items-center justify-between font-mono text-[15.5px] text-[var(--st-ok)]">
               <span>05 · Out</span>
               <Database size={14} aria-hidden="true" />
             </div>
             <div className="mt-5">
-              <h3 className="text-[14.5px] font-semibold text-[var(--st-ink)]">
+              <h3 className="text-[15.5px] font-semibold text-[var(--st-ink)]">
                 {scenario.stages.output.title}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.52] text-[var(--st-ink-muted)]">
+              <p className="mt-1.5 text-[15.5px] leading-[1.52] text-[var(--st-ink-muted)]">
                 {scenario.stages.output.detail}
               </p>
             </div>
@@ -305,24 +305,24 @@ export default function AiArchitectureDiagram() {
         {/* Dynamic Engineering Spec Strip */}
         <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[var(--st-rule)] pt-7 md:grid-cols-3">
           <div>
-            <h4 className="font-mono text-[11px] text-[var(--st-accent)]">Human approval stage</h4>
-            <p className="mt-2 text-[13.5px] leading-[1.65] text-[var(--st-ink-muted)]">
+            <h4 className="font-mono text-[15.5px] text-[var(--st-accent)]">Human approval stage</h4>
+            <p className="mt-2 text-[15.5px] leading-[1.65] text-[var(--st-ink-muted)]">
               {scenario.specs.approvalRule}
             </p>
           </div>
           <div>
-            <h4 className="font-mono text-[11px] text-[var(--st-brass)]">
+            <h4 className="font-mono text-[15.5px] text-[var(--st-brass)]">
               Security &amp; boundary controls
             </h4>
-            <p className="mt-2 text-[13.5px] leading-[1.65] text-[var(--st-ink-muted)]">
+            <p className="mt-2 text-[15.5px] leading-[1.65] text-[var(--st-ink-muted)]">
               {scenario.specs.securityControl}
             </p>
           </div>
           <div>
-            <h4 className="font-mono text-[11px] text-[var(--st-ink-subtle)]">
+            <h4 className="font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
               Deterministic fallback
             </h4>
-            <p className="mt-2 text-[13.5px] leading-[1.65] text-[var(--st-ink-muted)]">
+            <p className="mt-2 text-[15.5px] leading-[1.65] text-[var(--st-ink-muted)]">
               {scenario.specs.reliabilityFallback}
             </p>
           </div>

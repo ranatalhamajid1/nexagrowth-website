@@ -59,7 +59,7 @@ export const SITE_CONFIG = {
     positioning: "AI, Technology & Digital Growth Agency",
     coreMessage: "We Build Digital Experiences That Drive Growth.",
     supportingText:
-      "From intelligent AI automation and custom software to high-performance websites and digital growth strategies, we help businesses turn complex ideas into practical digital solutions.",
+      "NexaGrowth is a digital agency based in Pakistan. It builds websites, online stores, custom software and AI workflows, improves SEO, and makes launch films through its NexaMotion studio.",
     domain: "https://www.nexagrowth.xyz",
     baseNote: "Pakistan-based digital technology partner delivering remotely worldwide",
     regions: ["United States", "United Kingdom", "Canada", "Pakistan"],

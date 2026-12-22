@@ -221,7 +221,7 @@ export default function ContactSection({
   const HeadingTag = headingLevel;
 
   const inputBase =
-    "w-full rounded-xl border bg-[var(--st-ground)] px-4 py-3 text-[14.5px] text-[var(--st-ink)] placeholder:text-[var(--st-ink-subtle)] transition-colors duration-150 focus:outline-none focus:border-[var(--st-accent)]";
+    "w-full rounded-xl border bg-[var(--st-ground)] px-4 py-3 text-[15.5px] text-[var(--st-ink)] placeholder:text-[var(--st-ink-subtle)] transition-colors duration-150 focus:outline-none focus:border-[var(--st-accent)]";
 
   const socialProfiles = [
     { label: "LinkedIn Company", href: SITE_CONFIG.contact.linkedin.companyHref },
@@ -239,7 +239,7 @@ export default function ContactSection({
           {/* Left Column: Direct Contact & Verified Official Social Profiles */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div>
-              <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--st-accent)]">
+              <span className="font-mono text-[15.5px] text-[var(--st-accent)]">
                 01 // DIRECT COMMUNICATION
               </span>
               <HeadingTag className="mt-2 font-sans font-semibold text-[32px] sm:text-[42px] leading-[1.06] tracking-[-0.035em] text-[var(--st-ink)]">
@@ -260,10 +260,10 @@ export default function ContactSection({
                       <Mail size={16} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--st-ink-subtle)]">
+                      <span className="block font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                         Email
                       </span>
-                      <span className="block text-[14.5px] font-medium text-[var(--st-ink)] truncate">
+                      <span className="block text-[15.5px] font-medium text-[var(--st-ink)] truncate">
                         {SITE_CONFIG.contact.email.label}
                       </span>
                     </div>
@@ -286,10 +286,10 @@ export default function ContactSection({
                       <MessageCircle size={16} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--st-ink-subtle)]">
+                      <span className="block font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                         WhatsApp
                       </span>
-                      <span className="block text-[14.5px] font-medium text-[var(--st-ink)] truncate">
+                      <span className="block text-[15.5px] font-medium text-[var(--st-ink)] truncate">
                         {SITE_CONFIG.contact.whatsapp.label}
                       </span>
                     </div>
@@ -310,10 +310,10 @@ export default function ContactSection({
                       <Globe size={16} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--st-ink-subtle)]">
+                      <span className="block font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                         Official Website
                       </span>
-                      <span className="block text-[14.5px] font-medium text-[var(--st-ink)] truncate">
+                      <span className="block text-[15.5px] font-medium text-[var(--st-ink)] truncate">
                         {SITE_CONFIG.contact.website.label}
                       </span>
                     </div>
@@ -329,7 +329,7 @@ export default function ContactSection({
 
             {/* Official Social Profiles */}
             <div className="border border-[var(--st-rule)] bg-[var(--st-surface)] p-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--st-ink-subtle)] mb-4">
+              <p className="font-mono text-[15.5px] text-[var(--st-ink-subtle)] mb-4">
                 OFFICIAL NEXAGROWTH PROFILES
               </p>
               <div className="flex flex-wrap gap-2">
@@ -339,7 +339,7 @@ export default function ContactSection({
                     href={sp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--st-rule-strong)] bg-[var(--st-ground)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--st-ink-muted)] hover:border-[var(--st-accent)] hover:text-[var(--st-ink)] transition-colors"
+                    className="inline-flex items-center gap-1.5 border border-[var(--st-rule-strong)] bg-[var(--st-ground)] px-3.5 py-2 text-[15.5px] font-medium text-[var(--st-ink-muted)] hover:border-[var(--st-accent)] hover:text-[var(--st-ink)] transition-colors"
                   >
                     <span>{sp.label}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
@@ -353,16 +353,16 @@ export default function ContactSection({
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-[var(--st-rule-strong)] bg-[var(--st-surface)] p-6 shadow-[var(--glass-shadow)] sm:p-8 lg:p-10">
               <div className="mb-6 pb-5 border-b border-[var(--st-rule)] flex items-center justify-between gap-4">
-                <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--st-accent)]">
+                <span className="font-mono text-[15.5px] text-[var(--st-accent)]">
                   02 // STRUCTURED PROJECT BRIEF
                 </span>
-                <span className="font-mono text-[11px] text-[var(--st-ink-subtle)]">
+                <span className="font-mono text-[15.5px] text-[var(--st-ink-subtle)]">
                   CLIENT-SIDE VALIDATED
                 </span>
               </div>
 
               {/* Honest Backend Integration Status Banner */}
-              <div className="mb-6 border border-[var(--st-rule)] border-l-2 border-l-[var(--st-accent)] bg-[var(--st-ground)] p-4 flex items-start gap-3 text-[13px] leading-relaxed text-[var(--st-ink-muted)]">
+              <div className="mb-6 border border-[var(--st-rule)] border-l-2 border-l-[var(--st-accent)] bg-[var(--st-ground)] p-4 flex items-start gap-3 text-[15.5px] leading-relaxed text-[var(--st-ink-muted)]">
                 <Info
                   size={16}
                   className="mt-0.5 shrink-0 text-[var(--st-accent)]"
@@ -382,7 +382,7 @@ export default function ContactSection({
               {formErrorSummary && (
                 <div
                   role="alert"
-                  className="mb-6 border border-red-500/50 bg-red-500/10 px-4 py-3.5 flex items-start gap-2.5 text-[13.5px] text-red-500 dark:text-red-300"
+                  className="mb-6 border border-red-500/50 bg-red-500/10 px-4 py-3.5 flex items-start gap-2.5 text-[15.5px] text-red-500 dark:text-red-300"
                 >
                   <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{formErrorSummary}</span>
@@ -407,7 +407,7 @@ export default function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                        className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                       >
                         Full Name <span className="text-[var(--st-accent)]">*</span>
                       </label>
@@ -430,7 +430,7 @@ export default function ContactSection({
                         <p
                           id="contact-name-error"
                           role="alert"
-                          className="mt-1.5 text-[12.5px] text-red-500"
+                          className="mt-1.5 text-[15.5px] text-red-500"
                         >
                           {errors.name}
                         </p>
@@ -440,7 +440,7 @@ export default function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                        className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                       >
                         Work Email <span className="text-[var(--st-accent)]">*</span>
                       </label>
@@ -464,7 +464,7 @@ export default function ContactSection({
                         <p
                           id="contact-email-error"
                           role="alert"
-                          className="mt-1.5 text-[12.5px] text-red-500"
+                          className="mt-1.5 text-[15.5px] text-red-500"
                         >
                           {errors.email}
                         </p>
@@ -476,7 +476,7 @@ export default function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-company"
-                        className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                        className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                       >
                         Company / Organization{" "}
                         <span className="text-[var(--st-ink-subtle)] normal-case">(optional)</span>
@@ -496,7 +496,7 @@ export default function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-budget"
-                        className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                        className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                       >
                         Budget Range{" "}
                         <span className="text-[var(--st-ink-subtle)] normal-case">(optional)</span>
@@ -521,7 +521,7 @@ export default function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                      className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                     >
                       Service Needed <span className="text-[var(--st-accent)]">*</span>
                     </label>
@@ -548,7 +548,7 @@ export default function ContactSection({
                       <p
                         id="contact-service-error"
                         role="alert"
-                        className="mt-1.5 text-[12.5px] text-red-500"
+                        className="mt-1.5 text-[15.5px] text-red-500"
                       >
                         {errors.service}
                       </p>
@@ -558,7 +558,7 @@ export default function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-details"
-                      className="block font-mono text-[11.5px] uppercase tracking-[0.08em] text-[var(--st-ink)] mb-2"
+                      className="block font-mono text-[15.5px] text-[var(--st-ink)] mb-2"
                     >
                       Project Details <span className="text-[var(--st-accent)]">*</span>
                     </label>
@@ -580,7 +580,7 @@ export default function ContactSection({
                       <p
                         id="contact-details-error"
                         role="alert"
-                        className="mt-1.5 text-[12.5px] text-red-500"
+                        className="mt-1.5 text-[15.5px] text-red-500"
                       >
                         {errors.details}
                       </p>
@@ -591,7 +591,7 @@ export default function ContactSection({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="ng-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 text-[14px] font-medium cursor-pointer disabled:opacity-60"
+                      className="ng-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 text-[15.5px] font-medium cursor-pointer disabled:opacity-60"
                     >
                       <span>{isSubmitting ? "Submitting Brief..." : "Submit Project Brief"}</span>
                       <Send size={15} aria-hidden="true" />
@@ -612,11 +612,11 @@ export default function ContactSection({
                           ? "Brief Received & Queued for Review"
                           : "Brief Validated & Ready to Deliver"}
                       </h3>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--st-ink-muted)]">
+                      <p className="mt-1.5 text-[15.5px] leading-relaxed text-[var(--st-ink-muted)]">
                         {submissionStatus?.note ||
                           "Choose your preferred handoff below to send your structured brief right now."}
                         {submissionStatus?.enquiryRef ? (
-                          <span className="block mt-1 font-mono text-[12px] text-[var(--st-ink)]">
+                          <span className="block mt-1 font-mono text-[15.5px] text-[var(--st-ink)]">
                             Reference: {submissionStatus.enquiryRef}
                           </span>
                         ) : null}
@@ -624,7 +624,7 @@ export default function ContactSection({
                     </div>
                   </div>
 
-                  <pre className="whitespace-pre-wrap border border-[var(--st-rule)] bg-[var(--st-ground)] p-5 font-mono text-[12.5px] leading-relaxed text-[var(--st-ink-muted)]">
+                  <pre className="whitespace-pre-wrap border border-[var(--st-rule)] bg-[var(--st-ground)] p-5 font-mono text-[15.5px] leading-relaxed text-[var(--st-ink-muted)]">
                     {formatBriefText(submittedBrief)}
                   </pre>
 
@@ -633,7 +633,7 @@ export default function ContactSection({
                       href={`mailto:${SITE_CONFIG.contact.email.label}?subject=${encodeURIComponent(
                         `Project Inquiry: ${submittedBrief.service} — ${submittedBrief.name.trim()}`
                       )}&body=${encodeURIComponent(formatBriefText(submittedBrief))}`}
-                      className="ng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-medium"
+                      className="ng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[15.5px] font-medium"
                     >
                       <Mail size={15} aria-hidden="true" />
                       <span>Send via Email</span>
@@ -645,7 +645,7 @@ export default function ContactSection({
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-ground)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--st-ink)] hover:border-[var(--st-accent)] transition-colors"
+                      className="inline-flex items-center gap-2 border border-[var(--st-rule-strong)] bg-[var(--st-ground)] px-5 py-2.5 text-[15.5px] font-medium text-[var(--st-ink)] hover:border-[var(--st-accent)] transition-colors"
                     >
                       <MessageCircle size={15} aria-hidden="true" />
                       <span>Send via WhatsApp</span>
@@ -654,7 +654,7 @@ export default function ContactSection({
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-2 border border-[var(--st-rule)] bg-[var(--st-elevated)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--st-ink)] hover:border-[var(--st-rule-strong)] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 border border-[var(--st-rule)] bg-[var(--st-elevated)] px-4 py-2.5 text-[15.5px] font-medium text-[var(--st-ink)] hover:border-[var(--st-rule-strong)] transition-colors cursor-pointer"
                     >
                       {copied ? (
                         <Check size={15} aria-hidden="true" />
@@ -669,7 +669,7 @@ export default function ContactSection({
                     <button
                       type="button"
                       onClick={() => setSubmittedBrief(null)}
-                      className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--st-ink-muted)] hover:text-[var(--st-accent)] underline underline-offset-4 cursor-pointer"
+                      className="font-mono text-[15.5px] text-[var(--st-ink-muted)] hover:text-[var(--st-accent)] underline underline-offset-4 cursor-pointer"
                     >
                       Edit brief details
                     </button>

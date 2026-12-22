@@ -32,7 +32,7 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6061397831292993" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+  <script src="/ga.js"></script>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Free QR Code Generator — Create &amp; Download QR Codes | NexaGrowth</title>
   <meta name="description" content="Generate QR codes for URLs, text, Wi-Fi, or any data. Download as PNG instantly. Free, no signup, works on mobile."/>
@@ -50,22 +50,22 @@
     /* Scoped Liquid Glass 2.0 Dark & Light Theme System for QR Code Generator */
     html[data-theme="dark"] {
       color-scheme: dark;
-      --qr-surface: #0b1221;
-      --qr-panel: rgba(15, 24, 42, 0.86);
-      --qr-input-bg: #0f192e;
-      --qr-input-hover: #14213b;
-      --qr-border: rgba(206, 222, 245, 0.18);
-      --qr-border-strong: rgba(206, 222, 245, 0.28);
-      --qr-text: #f2f5fa;
-      --qr-text-secondary: #c5d0e0;
-      --qr-muted: #8e9db5;
-      --qr-placeholder: #7a8ca8;
-      --qr-accent: #4d8ff7;
-      --qr-accent-hover: #3b82f6;
-      --qr-focus-ring: rgba(77, 143, 247, 0.28);
-      --qr-btn-sec-bg: rgba(255, 255, 255, 0.08);
-      --qr-btn-sec-hover: rgba(255, 255, 255, 0.14);
-      --qr-stage-bg: rgba(15, 24, 42, 0.92);
+      --qr-surface: transparent;
+      --qr-panel: #0d3329;
+      --qr-input-bg: #08281f;
+      --qr-input-hover: #0a2d23;
+      --qr-border: rgba(242,248,239,.24);
+      --qr-border-strong: rgba(242,248,239,.4);
+      --qr-text: #f2f8ef;
+      --qr-text-secondary: #cfe3d4;
+      --qr-muted: #a9c7b4;
+      --qr-placeholder: #8fae9d;
+      --qr-accent: #ffb52e;
+      --qr-accent-hover: #ffc65c;
+      --qr-focus-ring: rgba(255,181,46,.35);
+      --qr-btn-sec-bg: transparent;
+      --qr-btn-sec-hover: rgba(242,248,239,.08);
+      --qr-stage-bg: #08281f;
       --qr-error-bg: rgba(239, 68, 68, 0.14);
       --qr-error-border: rgba(248, 113, 113, 0.45);
       --qr-error-text: #fca5a5;
@@ -73,22 +73,22 @@
 
     html[data-theme="light"] {
       color-scheme: light;
-      --qr-surface: #f5f8fd;
-      --qr-panel: rgba(255, 255, 255, 0.94);
+      --qr-surface: transparent;
+      --qr-panel: #ffffff;
       --qr-input-bg: #ffffff;
-      --qr-input-hover: #f8fbff;
-      --qr-border: rgba(15, 35, 70, 0.16);
-      --qr-border-strong: rgba(15, 35, 70, 0.26);
-      --qr-text: #0a1324;
-      --qr-text-secondary: #2f405b;
-      --qr-muted: #526480;
-      --qr-placeholder: #6b7d99;
-      --qr-accent: #1b5ee3;
-      --qr-accent-hover: #154ec2;
-      --qr-focus-ring: rgba(27, 94, 227, 0.2);
-      --qr-btn-sec-bg: #ffffff;
-      --qr-btn-sec-hover: #eef4fc;
-      --qr-stage-bg: #eef4fc;
+      --qr-input-hover: #f8fbf6;
+      --qr-border: rgba(8,40,31,.26);
+      --qr-border-strong: rgba(8,40,31,.44);
+      --qr-text: #08281f;
+      --qr-text-secondary: #27493d;
+      --qr-muted: #456557;
+      --qr-placeholder: #5b796b;
+      --qr-accent: #0b6a4c;
+      --qr-accent-hover: #08513a;
+      --qr-focus-ring: rgba(11,106,76,.3);
+      --qr-btn-sec-bg: transparent;
+      --qr-btn-sec-hover: rgba(8,40,31,.06);
+      --qr-stage-bg: #dcead9;
       --qr-error-bg: rgba(220, 38, 38, 0.08);
       --qr-error-border: rgba(220, 38, 38, 0.35);
       --qr-error-text: #b91c1c;
@@ -107,7 +107,7 @@
     }
 
     html.is-embedded .tool-main {
-      padding: 24px 0 28px !important;
+      padding: 0 !important;
     }
 
     html.is-embedded .tool-card {
@@ -116,7 +116,7 @@
     }
 
     html.is-embedded .container {
-      padding: 0 24px !important;
+      padding: 0 !important;
     }
 
     .qr-tool-layout {
@@ -130,10 +130,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      
       color: var(--qr-text-secondary) !important;
       margin-bottom: 10px;
     }
@@ -225,7 +224,6 @@
       font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--qr-text-secondary);
-      text-transform: uppercase;
     }
 
     .qr-error-msg {
@@ -277,7 +275,7 @@
     }
 
     .qr-btn-primary {
-      background: linear-gradient(180deg, #3b82f6 0%, #1d5ee0 100%) !important;
+      background: var(--ag) !important;
       color: #ffffff !important;
       border: 1px solid rgba(255, 255, 255, 0.22) !important;
       box-shadow: 0 8px 22px -8px rgba(29, 94, 224, 0.55);
@@ -420,7 +418,7 @@
 
           <div class="qr-options-row">
             <div class="qr-option-group">
-              <label for="qr-size">QR Size</label>
+              <label for="qr-size">Size</label>
               <select id="qr-size" class="qr-select" onchange="generateQR()">
                 <option value="200">Small (200px)</option>
                 <option value="300" selected>Medium (300px)</option>
@@ -429,7 +427,7 @@
               </select>
             </div>
             <div class="qr-option-group">
-              <label for="qr-fg">QR Modules</label>
+              <label for="qr-fg">Code colour</label>
               <div class="qr-color-wrap">
                 <input type="color" id="qr-fg" class="qr-color-input" value="#0b1324" aria-label="QR module color" onchange="onColorChange()"/>
                 <span id="qr-fg-hex" class="qr-color-hex">#0B1324</span>
@@ -465,7 +463,7 @@
               <canvas id="qr-canvas" role="img" aria-label="Generated QR code preview"></canvas>
             </div>
           </div>
-          <p id="qr-status" class="qr-status" aria-live="polite">Ready to scan — dark modules on white quiet zone</p>
+          <p id="qr-status" class="qr-status" aria-live="polite">Ready to scan</p>
           <p class="qr-hint">Scan with any smartphone camera or QR reader app. Keep dark modules on a light background for highest scan reliability.</p>
         </div>
       </div>
@@ -506,6 +504,7 @@
   <footer class="tool-footer"><div class="container"><p>© 2026 NexaGrowth. All rights reserved.</p><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">Tools</a><a href="../blog/index.html">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div></div></footer>
 </div>
 <script src="tools.js"></script>
+<script src="qr.js"></script>
 <script>
 // Live Same-Origin Theme Sync Listener (zero reload when parent switches Dark <-> Light)
 (function syncThemeListener() {
@@ -527,139 +526,6 @@
       applyTheme(event.newValue);
     }
   });
-})();
-
-// Minimal QR Code generator — Byte mode encoding, version 1-10 with Reed-Solomon error correction
-(function(){
-  const GF256={
-    exp:new Uint8Array(512),
-    log:new Uint8Array(256),
-    init(){
-      let x=1;
-      for(let i=0;i<255;i++){this.exp[i]=x;this.log[x]=i;x<<=1;if(x&256)x^=285;}
-      for(let i=255;i<512;i++)this.exp[i]=this.exp[i-255];
-    },
-    mul(a,b){return a&&b?this.exp[this.log[a]+this.log[b]]:0},
-    poly_mul(p,q){
-      const r=new Uint8Array(p.length+q.length-1);
-      for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]^=this.mul(p[i],q[j]);
-      return r;
-    },
-    poly_rest(data,gen){
-      const result=new Uint8Array(data.length+gen.length-1);
-      result.set(data);
-      for(let i=0;i<data.length;i++){
-        if(!result[i])continue;
-        for(let j=0;j<gen.length;j++)result[i+j]^=this.mul(gen[j],result[i]);
-      }
-      return result.slice(data.length);
-    }
-  };
-  GF256.init();
-
-  function makeQR(text){
-    const data=[];
-    for(let i=0;i<text.length;i++){
-      const c=text.charCodeAt(i);
-      if(c<128)data.push(c);
-      else if(c<2048){data.push(192|(c>>6));data.push(128|(c&63));}
-      else{data.push(224|(c>>12));data.push(128|((c>>6)&63));data.push(128|(c&63));}
-    }
-    const caps=[17,32,53,78,106,134,154,192,230,271];
-    let ver=1;
-    for(let i=0;i<caps.length;i++){if(data.length<=caps[i]-2){ver=i+1;break;}if(i===caps.length-1)ver=caps.length;}
-    const size=17+ver*4;
-    const modules=Array.from({length:size},()=>new Uint8Array(size));
-    const reserved=Array.from({length:size},()=>new Uint8Array(size));
-
-    function placeFinder(row,col){
-      for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){
-        const rr=row+r,cc=col+c;
-        if(rr<0||rr>=size||cc<0||cc>=size)continue;
-        modules[rr][cc]=((r>=0&&r<=6&&(c===0||c===6))||(c>=0&&c<=6&&(r===0||r===6))||(r>=2&&r<=4&&c>=2&&c<=4))?1:0;
-        reserved[rr][cc]=1;
-      }
-    }
-    placeFinder(0,0);placeFinder(0,size-7);placeFinder(size-7,0);
-
-    for(let i=8;i<size-8;i++){
-      if(!reserved[6][i]){modules[6][i]=i%2===0?1:0;reserved[6][i]=1;}
-      if(!reserved[i][6]){modules[i][6]=i%2===0?1:0;reserved[i][6]=1;}
-    }
-
-    modules[size-8][8]=1;reserved[size-8][8]=1;
-
-    for(let i=0;i<9;i++){if(!reserved[8][i]){reserved[8][i]=1;}if(!reserved[i][8]){reserved[i][8]=1;}}
-    for(let i=0;i<8;i++){if(!reserved[8][size-1-i]){reserved[8][size-1-i]=1;}if(!reserved[size-1-i][8]){reserved[size-1-i][8]=1;}}
-
-    if(ver>=2){
-      const pos=[6,size-7];
-      for(let ri=0;ri<pos.length;ri++)for(let ci=0;ci<pos.length;ci++){
-        if(reserved[pos[ri]][pos[ci]])continue;
-        for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++){
-          const rr=pos[ri]+r,cc=pos[ci]+c;
-          if(rr<0||rr>=size||cc<0||cc>=size)continue;
-          modules[rr][cc]=(Math.abs(r)===2||Math.abs(c)===2||(!r&&!c))?1:0;
-          reserved[rr][cc]=1;
-        }
-      }
-    }
-
-    const totalBytes=caps[ver-1];
-    const ecBytes=[7,10,13,16,22,28,22,28,36,36][ver-1]||10;
-    const dataBytes=totalBytes-ecBytes;
-    const bits=[];
-    bits.push(0,1,0,0);
-    if(ver<=9){for(let i=7;i>=0;i--)bits.push((data.length>>i)&1);}
-    else{for(let i=15;i>=0;i--)bits.push((data.length>>i)&1);}
-    for(const b of data)for(let i=7;i>=0;i--)bits.push((b>>i)&1);
-    for(let i=0;i<4&&bits.length<dataBytes*8;i++)bits.push(0);
-    while(bits.length%8)bits.push(0);
-    while(bits.length<dataBytes*8){bits.push(1,1,1,0,1,1,0,0);if(bits.length<dataBytes*8)bits.push(0,0,0,1,0,0,0,1);}
-    bits.length=dataBytes*8;
-
-    const codewords=[];
-    for(let i=0;i<bits.length;i+=8)codewords.push((bits[i]<<7)|(bits[i+1]<<6)|(bits[i+2]<<5)|(bits[i+3]<<4)|(bits[i+4]<<3)|(bits[i+5]<<2)|(bits[i+6]<<1)|bits[i+7]);
-
-    let gen=[1];
-    for(let i=0;i<ecBytes;i++)gen=GF256.poly_mul(gen,[1,GF256.exp[i]]);
-    const ec=GF256.poly_rest(new Uint8Array(codewords),gen);
-    const allBytes=[...codewords,...ec];
-
-    let bitIdx=0;
-    const allBits=[];
-    for(const b of allBytes)for(let i=7;i>=0;i--)allBits.push((b>>i)&1);
-
-    let upward=true;
-    for(let col=size-1;col>=1;col-=2){
-      if(col===6)col--;
-      const rows=upward?Array.from({length:size},(_,i)=>size-1-i):Array.from({length:size},(_,i)=>i);
-      for(const row of rows){
-        for(let c=0;c<2;c++){
-          const cc=col-c;
-          if(cc<0||reserved[row][cc])continue;
-          modules[row][cc]=bitIdx<allBits.length?allBits[bitIdx]:0;
-          bitIdx++;
-        }
-      }
-      upward=!upward;
-    }
-
-    for(let r=0;r<size;r++)for(let c=0;c<size;c++){
-      if(!reserved[r][c])modules[r][c]^=((r+c)%2===0)?1:0;
-    }
-
-    const fmtBits=[1,0,1,0,1,0,0,0,0,0,1,0,0,1,0];
-    for(let i=0;i<6;i++)modules[8][i]=fmtBits[i];
-    modules[8][7]=fmtBits[6];modules[8][8]=fmtBits[7];modules[7][8]=fmtBits[8];
-    for(let i=0;i<6;i++)modules[5-i][8]=fmtBits[9+i];
-    for(let i=0;i<7;i++)modules[size-1-i][8]=fmtBits[i];
-    for(let i=0;i<8;i++)modules[8][size-8+i]=fmtBits[7+i];
-
-    return modules;
-  }
-
-  window._makeQR=makeQR;
 })();
 
 function setError(msg) {
@@ -712,8 +578,8 @@ function generateQR(){
     const modules = window._makeQR(text);
     const canvas = document.getElementById('qr-canvas');
     const qrSize = modules.length;
-    const cellSize = Math.max(2, Math.floor(size / qrSize));
-    const quietZone = cellSize * 2;
+    const cellSize = Math.max(2, Math.floor(size / (qrSize + 8)));
+    const quietZone = cellSize * 4;
     const totalSize = cellSize * qrSize + quietZone * 2;
     canvas.width = totalSize;
     canvas.height = totalSize;
@@ -727,7 +593,7 @@ function generateQR(){
     const status = document.getElementById('qr-status');
     if (status) status.textContent = 'QR code ready (' + totalSize + '×' + totalSize + 'px PNG)';
   }catch(e){
-    setError('Input is too long for QR version 10 (max ~230 bytes). Try a shorter URL or text.');
+    setError('This text is too long for one QR code. Try a shorter link or message.');
     console.error(e);
   }
 }

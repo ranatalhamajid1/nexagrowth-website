@@ -75,7 +75,7 @@ export default function PortfolioPage() {
       {/* ── Page Hero Banner ── */}
       <header className="page-hero w-full">
         <div className="mx-auto max-w-[1100px] px-6 py-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent px-4 py-1.5 rounded-full glass tracking-[0.06em] uppercase mb-6 fade-rise-eyebrow">
+          <div className="inline-flex items-center gap-2 text-[15.5px] font-medium text-accent px-4 py-1.5 rounded-full glass mb-6 fade-rise-eyebrow">
             <Sparkles size={12} className="text-accent animate-pulse" />
             Our Work
           </div>
@@ -95,7 +95,7 @@ export default function PortfolioPage() {
             <button
               key={cat.id}
               onClick={() => setFilter(cat.id)}
-              className={`px-6 py-2.5 rounded-full text-[13px] font-medium transition-all duration-300 cursor-pointer ${
+              className={`px-6 py-2.5 rounded-full text-[15.5px] font-medium transition-all duration-300 cursor-pointer ${
                 filter === cat.id
                   ? "bg-foreground text-background shadow-[0_4px_12px_rgba(0,0,0,0.1)] font-semibold scale-102"
                   : "text-foreground/70 hover:text-foreground"
@@ -154,7 +154,7 @@ export default function PortfolioPage() {
 
                   {/* Concept badge */}
                   {p.concept && (
-                    <span className="absolute top-3 right-3 text-[9px] font-bold text-amber-400 tracking-wider uppercase bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-full z-30">
+                    <span className="absolute top-3 right-3 text-[15.5px] font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-full z-30">
                       Concept
                     </span>
                   )}
@@ -165,12 +165,12 @@ export default function PortfolioPage() {
 
                   {/* Absolute hover glass link overlay */}
                   <div className="absolute inset-0 bg-[#041423]/60 backdrop-blur-[6px] flex flex-col items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400 z-20">
-                    <span className="text-[11px] font-bold text-accent tracking-[0.12em] uppercase bg-accent/20 border border-accent/30 px-3.5 py-1.5 rounded-full">
+                    <span className="text-[15.5px] font-bold text-accent bg-accent/20 border border-accent/30 px-3.5 py-1.5 rounded-full">
                       {p.categoryLabel}
                     </span>
                     <Link
                       href={`/portfolio/${p.id}`}
-                      className="bg-foreground text-background font-semibold text-[13px] px-6 py-2.5 rounded-full flex items-center gap-2 hover:scale-[1.05] transition-transform duration-300"
+                      className="bg-foreground text-background font-semibold text-[15.5px] px-6 py-2.5 rounded-full flex items-center gap-2 hover:scale-[1.05] transition-transform duration-300"
                     >
                       <Eye size={14} />
                       <span>View Details</span>
@@ -183,14 +183,14 @@ export default function PortfolioPage() {
                   <h3 className="text-[17px] font-normal font-serif text-foreground tracking-tight mb-2 group-hover:text-accent transition-colors">
                     {p.title}
                   </h3>
-                  <p className="text-[13px] text-foreground/60 leading-relaxed flex-1 mb-6">
+                  <p className="text-[15.5px] text-foreground/60 leading-relaxed flex-1 mb-6">
                     {p.desc}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {p.tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="text-[10px] font-medium text-accent bg-accent/5 border border-accent/15 px-2.5 py-1 rounded-[6px]"
+                        className="text-[15.5px] font-medium text-accent bg-accent/5 border border-accent/15 px-2.5 py-1 rounded-[12px]"
                       >
                         {tag}
                       </span>
@@ -219,7 +219,7 @@ export default function PortfolioPage() {
             href="https://wa.me/923390061165?text=Hi%20NexaGrowth,%20I'd%20like%20to%20discuss%20partnering%20with%20you!"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-background bg-foreground px-8 py-4 rounded-full hover:scale-[1.03] hover:shadow-md transition-all duration-300"
+            className="inline-flex items-center gap-2 font-sans text-[15.5px] font-medium text-background bg-foreground px-8 py-4 rounded-full hover:scale-[1.03] hover:shadow-md transition-all duration-300"
           >
             <span>Start Free Consultation</span>
             <ArrowRight size={15} />

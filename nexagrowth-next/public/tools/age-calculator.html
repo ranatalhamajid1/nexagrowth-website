@@ -7,22 +7,22 @@
 <title>Age Calculator – Calculate Your Exact Age Online | NexaGrowth</title>
 <meta name="description" content="Free online Age Calculator. Find your exact age in years, months, and days. Discover your zodiac sign, day of birth, total days lived, and countdown to your next birthday.">
 <meta name="keywords" content="age calculator, birthday calculator, how old am I, date of birth calculator, zodiac sign calculator, days until birthday">
-<link rel="canonical" href="https://nexagrowth.xyz/tools/age-calculator.html">
+<link rel="canonical" href="https://www.nexagrowth.xyz/tools/age-calculator">
 <meta property="og:title" content="Age Calculator – Calculate Your Exact Age Online | NexaGrowth">
 <meta property="og:description" content="Find your exact age in years, months, and days. Discover your zodiac sign and days until your next birthday.">
-<meta property="og:url" content="https://nexagrowth.xyz/tools/age-calculator.html">
+<meta property="og:url" content="https://www.nexagrowth.xyz/tools/age-calculator">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://nexagrowth.xyz/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Age Calculator – NexaGrowth">
 <meta name="twitter:description" content="Calculate your exact age in years, months, and days with zodiac sign and birthday countdown.">
 <link rel="icon" href="../logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="tools.css">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVCXYCKEVN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FVCXYCKEVN');</script>
+<script src="/ga.js"></script>
 
 <!-- Schema Markup -->
 <script type="application/ld+json">
@@ -56,22 +56,22 @@
 .age-calculator{position:relative;z-index:1}
 .dob-input-wrap{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px}
 .dob-group{display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px}
-.dob-group label{font-size:.82rem;font-weight:600;color:var(--tx2);letter-spacing:.03em;text-transform:uppercase}
+.dob-group label{font-size:.82rem;font-weight:600;color:var(--tx2);letter-spacing:.03em;}
 input[type="date"].tool-input{color-scheme:dark}
 .age-results{display:none;margin-top:32px;border-top:1px solid var(--brd);padding-top:32px;position:relative;z-index:1}
 .age-primary{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px}
 .age-block{text-align:center;background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);padding:28px 36px;min-width:120px;transition:border-color .3s,transform .3s}
 .age-block:hover{border-color:var(--brd2);transform:translateY(-4px)}
 .age-block .age-num{font-family:var(--fh);font-size:3rem;font-weight:800;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
-.age-block .age-unit{font-size:.82rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.age-block .age-unit{font-size:.82rem;font-weight:600;color:var(--tx2);letter-spacing:.08em;margin-top:6px}
 .age-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}
 .age-detail-card{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:20px;display:flex;align-items:center;gap:14px;transition:border-color .3s}
 .age-detail-card:hover{border-color:var(--brd2)}
 .age-detail-card .adc-icon{font-size:1.6rem;flex-shrink:0}
 .age-detail-card .adc-info{display:flex;flex-direction:column;gap:4px}
-.age-detail-card .adc-label{font-size:.72rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em}
+.age-detail-card .adc-label{font-size:.72rem;font-weight:600;color:var(--tx3);letter-spacing:.06em}
 .age-detail-card .adc-value{font-family:var(--fh);font-size:1.05rem;font-weight:700;color:var(--tx)}
-.zodiac-card{background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(6,182,212,.06));border:1px solid rgba(139,92,246,.25);border-radius:var(--r2);padding:24px;text-align:center;margin-top:16px}
+.zodiac-card{background:linear-gradient(135deg,rgba(240,100,42,.1),rgba(6,182,212,.06));border:1px solid rgba(240,100,42,.25);border-radius:var(--r2);padding:24px;text-align:center;margin-top:16px}
 .zodiac-symbol{font-size:3rem;margin-bottom:8px}
 .zodiac-name{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--tx);margin-bottom:4px}
 .zodiac-dates{font-size:.85rem;color:var(--tx2)}

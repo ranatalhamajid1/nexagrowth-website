@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
-import { SITE_CONFIG } from "../../lib/siteConfig";
+import { pageMeta } from "../../lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/terms",
   title: "Terms of Service",
-  description:
-    "Terms governing the use of NexaGrowth's website, free web tools, and service inquiry channels.",
-  alternates: {
-    canonical: `${SITE_CONFIG.brand.domain}/terms`,
-  },
-  openGraph: {
-    title: "Terms of Service | NexaGrowth",
-    description:
-      "Terms governing the use of NexaGrowth's website, free web tools, and service inquiry channels.",
-    url: `${SITE_CONFIG.brand.domain}/terms`,
-    images: [{ url: "/logo.png", width: 800, height: 800, alt: "NexaGrowth Logo" }],
-  },
-};
+  description: "The terms for using nexagrowth.xyz and working with NexaGrowth: services, payment, ownership of work, revisions and ending a project.",
+});
 
 export default function TermsLayout({ children }: { children: React.ReactNode }) {
   return children;

@@ -1,59 +1,43 @@
 import React from "react";
-import type { Metadata } from "next";
-import Navigation from "../../components/Navigation";
-import Footer from "../../components/Footer";
+import Link from "next/link";
+import PageShell from "../../components/PageShell";
 import PageHeader from "../../components/PageHeader";
-import WorkGallery from "../../components/work/WorkGallery";
-import CtaBanner from "../../components/CtaBanner";
-import { JsonLd, buildBreadcrumbSchema } from "../../components/seo/JsonLd";
-import { SITE_CONFIG } from "../../lib/siteConfig";
+import { Answer, Cta, WorkList } from "../../components/Blocks";
+import { workItems } from "../../data/workSummaries";
+import { pageMeta } from "../../lib/pageMeta";
+import { getProjectBySlug } from "../../lib/portfolioProjects";
 
-export const metadata: Metadata = {
-  title: "Work & Portfolio — Verified Software, AI & Web Builds",
-  description:
-    "Explore verified web platforms, full-stack software applications, security labs, and concept builds engineered by NexaGrowth and its founder.",
-  alternates: {
-    canonical: `${SITE_CONFIG.brand.domain}/work`,
-  },
-  openGraph: {
-    title: "Work & Portfolio — Verified Software, AI & Web Builds | NexaGrowth",
-    description:
-      "Real full-stack builds, concept websites, and technical architecture breakdowns—clearly labelled with verified stacks and repositories.",
-    url: `${SITE_CONFIG.brand.domain}/work`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexaGrowth — Web Engineering, AI Automation & Technical SEO" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Work & Portfolio — Verified Software, AI & Web Builds | NexaGrowth",
-    description:
-      "Real full-stack builds, concept websites, and technical architecture breakdowns—clearly labelled with verified stacks and repositories.",
-    images: ["/opengraph-image"],
-  },
+const META = {
+  title: "Our Work: Software, Websites and Security Labs",
+  description: "Software and websites built by NexaGrowth and its founder. Each project has an honest label, and most have live demos or public code.",
+};
+export const metadata = pageMeta({ path: "/work", ...META });
+
+const WHAT = {
+  question: "Are these client projects?",
+  answer:
+    "No. These are projects that NexaGrowth and its founder built to learn, test and show skills. Each one has a clear label, such as internal project, concept website or academic project. You can open the live versions or read the code on GitHub, and decide for yourself. We do not show invented client results.",
 };
 
 export default function WorkPage() {
+  const site = getProjectBySlug("personal-portfolio");
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--st-ground)] text-[var(--st-ink)]">
-      <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
-        ])}
-      />
-      <Navigation activeRoute="work" />
-
-      <main id="main-content" className="flex-1 w-full">
-        <PageHeader
-          breadcrumb="Work"
-          title="Verified Engineering Builds & Technical Architecture."
-          description="Inspect real full-stack applications, concept sites, educational security labs, and live deployments—with honest project labels and verified repositories."
-        />
-
-        <WorkGallery />
-        <CtaBanner ctaHref="/contact" />
-      </main>
-
-      <Footer />
-    </div>
+    <PageShell path="/work" crumb="Work" {...META} published="2026-12-22" active="work" type="CollectionPage" faqs={[WHAT]}>
+      <PageHeader breadcrumb="Work" title="Open it, click it, read the code" description="Five builds with honest labels. No made-up numbers and no borrowed logos." />
+      <section className="pb-[clamp(68px,9vw,128px)]">
+        <div className="wrap">
+          <WorkList as="h2" eager items={workItems(["spotter-ai-route-planner", "secure-banking-lab", "spectraops", "ai-devsecops-security-hub", "university-management-system"])} />
+          {site?.liveUrl && (
+            <p className="body mt-16">
+              The founder’s personal site is built in Next.js too:{" "}
+              <a className="link text-[var(--fg)]" href={site.liveUrl} target="_blank" rel="noopener noreferrer">talhamajid.me</a>. For animated films, see{" "}
+              <Link className="link text-[var(--fg)]" href="/motion-studio">NexaMotion</Link>.
+            </p>
+          )}
+        </div>
+      </section>
+      <Answer question={WHAT.question} answer={WHAT.answer} />
+      <Cta title="Want something like this?" text="Tell us which project is closest to your idea." href="/contact" label="Start a project" second={{ href: "/services", label: "See services" }} />
+    </PageShell>
   );
 }

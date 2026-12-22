@@ -1,9 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  MessageSquare,
   X,
   ArrowRight,
   Phone,
@@ -140,8 +138,8 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
-export default function FloatingContactWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+/** Loaded on demand by ChatLauncher. */
+export default function ChatPanel({ onClose }: { onClose: () => void }) {
   const [activeTab, setActiveTab] = useState<"ai" | "contact">("ai");
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
@@ -149,19 +147,18 @@ export default function FloatingContactWidget() {
   const idCounterRef = useRef(0);
 
   useEffect(() => {
-    if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  }, [onClose]);
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, activeTab, isOpen]);
+  }, [messages, activeTab]);
 
   const sendQuestion = (question: string) => {
     const trimmed = question.trim();
@@ -182,41 +179,34 @@ export default function FloatingContactWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[1000] flex flex-col items-end gap-2.5">
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          <div
             role="dialog"
             aria-label="NexaGrowth assistant and direct contact"
-            className="w-[340px] sm:w-[376px] max-w-[calc(100vw-2rem)] rounded-[10px] border border-[var(--line-strong)] glass-overlay overflow-hidden flex flex-col origin-bottom-right"
+            className="chat-in w-[340px] sm:w-[376px] max-w-[calc(100vw-2rem)] rounded-[12px] border border-[var(--line-strong)] glass-overlay overflow-hidden flex flex-col origin-bottom-right"
           >
             <div className="px-4 py-3 border-b border-[var(--line)] bg-[var(--bg-elevated)]/70 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="text-[13px] font-medium text-foreground leading-tight">
+                  <div className="text-[15.5px] font-medium text-foreground leading-tight">
                     NexaGrowth Assistant
                   </div>
-                  <div className="text-[11px] font-mono text-text-muted">
+                  <div className="text-[15.5px] font-mono text-text-muted">
                     Automated guide &amp; direct team
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
-                className="text-text-muted hover:text-foreground transition-colors p-1 rounded-[4px] cursor-pointer"
+                onClick={onClose}
+                className="text-text-muted hover:text-foreground transition-colors p-1 rounded-[12px] cursor-pointer"
                 aria-label="Close assistant"
               >
                 <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="p-1 mx-3 mt-3 rounded-[6px] bg-[var(--bg-elevated)]/80 border border-[var(--line)] grid grid-cols-2 gap-1">
+            <div className="p-1 mx-3 mt-3 rounded-[12px] bg-[var(--bg-elevated)]/80 border border-[var(--line)] grid grid-cols-2 gap-1">
               {(["ai", "contact"] as const).map((tab) => {
                 const active = activeTab === tab;
                 return (
@@ -224,15 +214,13 @@ export default function FloatingContactWidget() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`relative py-1.5 px-3 rounded-[4px] text-[12px] font-medium transition-colors cursor-pointer ${
+                    className={`relative py-1.5 px-3 rounded-[12px] text-[15.5px] font-medium transition-colors cursor-pointer ${
                       active ? "text-foreground" : "text-text-muted hover:text-foreground"
                     }`}
                   >
                     {active && (
-                      <motion.span
-                        layoutId="assistant-tab-pill"
-                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-[4px] bg-[var(--bg-mid)] border border-[var(--line-strong)]"
+                      <span
+                        className="absolute inset-0 rounded-[12px] bg-[var(--bg-mid)] border border-[var(--line-strong)]"
                       />
                     )}
                     <span className="relative z-10">
@@ -257,7 +245,7 @@ export default function FloatingContactWidget() {
                     }`}
                   >
                     <div
-                      className={`max-w-[90%] rounded-[6px] px-3 py-2 text-[12.5px] leading-relaxed whitespace-pre-line ${
+                      className={`max-w-[90%] rounded-[12px] px-3 py-2 text-[15.5px] leading-relaxed whitespace-pre-line ${
                         msg.role === "user"
                           ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium"
                           : "bg-[var(--bg-elevated)] border border-[var(--line)] text-foreground"
@@ -275,7 +263,7 @@ export default function FloatingContactWidget() {
                               href={act.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11.5px] font-medium text-accent border border-[var(--accent-border)] hover:bg-[var(--accent-soft)] px-2.5 py-1 rounded-[4px] transition-colors"
+                              className="inline-flex items-center gap-1 text-[15.5px] font-medium text-accent border border-[var(--accent-border)] hover:bg-[var(--accent-soft)] px-2.5 py-1 rounded-[12px] transition-colors"
                             >
                               <span>{act.label}</span>
                               <ExternalLink size={11} strokeWidth={1.5} />
@@ -284,8 +272,8 @@ export default function FloatingContactWidget() {
                             <Link
                               key={act.label}
                               href={act.href}
-                              onClick={() => setIsOpen(false)}
-                              className="inline-flex items-center gap-1 text-[11.5px] font-medium text-accent border border-[var(--accent-border)] hover:bg-[var(--accent-soft)] px-2.5 py-1 rounded-[4px] transition-colors"
+                              onClick={onClose}
+                              className="inline-flex items-center gap-1 text-[15.5px] font-medium text-accent border border-[var(--accent-border)] hover:bg-[var(--accent-soft)] px-2.5 py-1 rounded-[12px] transition-colors"
                             >
                               <span>{act.label}</span>
                               <ArrowRight size={11} strokeWidth={1.5} />
@@ -304,7 +292,7 @@ export default function FloatingContactWidget() {
                     key={prompt}
                     type="button"
                     onClick={() => sendQuestion(prompt)}
-                    className="text-[11px] font-medium text-text-muted hover:text-foreground bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer"
+                    className="text-[15.5px] font-medium text-text-muted hover:text-foreground bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] px-2.5 py-1 rounded-[12px] transition-colors cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -321,12 +309,12 @@ export default function FloatingContactWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question"
                   aria-label="Ask NexaGrowth a question"
-                  className="flex-1 h-9 bg-[var(--bg-mid)] border border-[var(--line-strong)] focus:border-[var(--accent)] rounded-[6px] px-3 text-[12.5px] text-foreground placeholder:text-text-subtle outline-none transition-colors"
+                  className="flex-1 h-9 bg-[var(--bg-mid)] border border-[var(--line-strong)] focus:border-[var(--accent)] rounded-[12px] px-3 text-[15.5px] text-foreground placeholder:text-text-subtle outline-none transition-colors"
                 />
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="w-9 h-9 rounded-[6px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] flex items-center justify-center shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-[12px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <Send size={14} strokeWidth={1.5} />
                 </button>
@@ -338,58 +326,38 @@ export default function FloatingContactWidget() {
                 href="https://wa.me/923390061165?text=Hi%20NexaGrowth,%20I'd%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3 rounded-[6px] bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] text-foreground text-[13px] transition-colors"
+                className="flex items-center gap-3 p-3 rounded-[12px] bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] text-foreground text-[15.5px] transition-colors"
               >
                 <Phone size={16} strokeWidth={1.5} className="text-text-muted shrink-0" />
                 <div className="flex-1">
-                  <div className="font-medium text-[13px]">WhatsApp direct</div>
-                  <div className="text-[11.5px] font-mono text-text-muted">+92 339 0061165</div>
+                  <div className="font-medium text-[15.5px]">WhatsApp direct</div>
+                  <div className="text-[15.5px] font-mono text-text-muted">+92 339 0061165</div>
                 </div>
                 <ArrowRight size={14} strokeWidth={1.5} className="text-text-subtle" />
               </a>
 
               <a
                 href="mailto:rtmajid.business@gmail.com"
-                className="flex items-center gap-3 p-3 rounded-[6px] bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] text-foreground text-[13px] transition-colors"
+                className="flex items-center gap-3 p-3 rounded-[12px] bg-[var(--bg-elevated)] border border-[var(--line)] hover:border-[var(--line-strong)] text-foreground text-[15.5px] transition-colors"
               >
                 <Mail size={16} strokeWidth={1.5} className="text-text-muted shrink-0" />
                 <div className="flex-1">
-                  <div className="font-medium text-[13px]">Direct email</div>
-                  <div className="text-[11.5px] font-mono text-text-muted">rtmajid.business@gmail.com</div>
+                  <div className="font-medium text-[15.5px]">Direct email</div>
+                  <div className="text-[15.5px] font-mono text-text-muted">rtmajid.business@gmail.com</div>
                 </div>
                 <ArrowRight size={14} strokeWidth={1.5} className="text-text-subtle" />
               </a>
 
               <Link
                 href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="btn-motion mt-1 h-10 flex items-center justify-center gap-2 rounded-[6px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] text-[13px] font-medium"
+                onClick={onClose}
+                className="btn-motion mt-1 h-10 flex items-center justify-center gap-2 rounded-[12px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] text-[15.5px] font-medium"
               >
                 <span>Request diagnostic audit</span>
                 <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
             </div>
           )}
-        </motion.div>
-        )}
-      </AnimatePresence>
-
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="btn-motion glass-overlay h-10 rounded-[6px] flex items-center justify-center gap-2 px-3.5 border border-[var(--line-strong)] text-foreground hover:border-[var(--accent)] cursor-pointer"
-        aria-label={isOpen ? "Close assistant" : "Open NexaGrowth assistant and contact"}
-        aria-expanded={isOpen}
-      >
-        {isOpen ? (
-          <X size={16} strokeWidth={1.5} />
-        ) : (
-          <>
-            <MessageSquare size={15} strokeWidth={1.5} className="text-[var(--accent)]" />
-            <span className="text-[12.5px] font-medium">Ask NexaGrowth</span>
-          </>
-        )}
-      </button>
-    </div>
+          </div>
   );
 }

@@ -79,7 +79,7 @@ export function StudioTabs({
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              "relative cursor-pointer rounded-full px-4 py-2 text-left text-[13px] font-medium transition-colors duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--st-accent)]",
+              "relative cursor-pointer rounded-full px-4 py-2 text-left text-[15.5px] font-medium transition-colors duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--st-accent)]",
               selected
                 ? "text-[var(--st-ink)]"
                 : "text-[var(--st-ink-muted)] hover:text-[var(--st-ink)]"
@@ -99,7 +99,7 @@ export function StudioTabs({
             <span className="relative z-10 inline-flex items-center">
               <span>{item.label}</span>
               {item.meta && (
-                <span className="ml-2 font-mono text-[11px] tabular-nums text-[var(--st-accent)]">
+                <span className="ml-2 font-mono text-[15.5px] tabular-nums text-[var(--st-accent)]">
                   {item.meta}
                 </span>
               )}
@@ -128,7 +128,7 @@ export function StudioStatusPill({ tone, label, className }: StudioStatusPillPro
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-[var(--st-rule)] bg-[var(--st-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--st-ink-muted)]",
+        "inline-flex items-center gap-2 rounded-full border border-[var(--st-rule)] bg-[var(--st-elevated)] px-3 py-1 font-mono text-[15.5px] text-[var(--st-ink-muted)]",
         className
       )}
     >
@@ -148,7 +148,7 @@ interface ProvenanceTagProps {
 export function ProvenanceTag({ visible, repo, component, license }: ProvenanceTagProps) {
   if (!visible) return null;
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--st-accent)] bg-[var(--st-accent-tint)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--st-accent)]">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--st-accent)] bg-[var(--st-accent-tint)] px-2.5 py-0.5 font-mono text-[15.5px] text-[var(--st-accent)]">
       <span>{repo}</span>
       <span aria-hidden="true">/</span>
       <span>{component}</span>
