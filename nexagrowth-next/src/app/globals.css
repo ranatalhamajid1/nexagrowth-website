@@ -475,7 +475,13 @@ main h1 { font-stretch: 106%; }
 .welcome-film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
 .welcome-film video { opacity: 0; } .welcome-film video.on { opacity: 1; }
 /* An empty stage covers the settled still until the welcome has played */
-.welcome-film .intro { background: var(--bg); }
+/* The film's own first frame shows at once, so a slow connection never sees an empty stage while it loads. */
+.welcome-film .intro { background: var(--bg) var(--first) 50% 0 / cover no-repeat; --first: url("/scenes/night/welcome-tall-start.avif"); }
+[data-theme="light"] .welcome-film .intro { --first: url("/scenes/day/welcome-tall-start.avif"); }
+@media (min-aspect-ratio: 1/1) {
+  .welcome-film .intro { --first: url("/scenes/night/welcome-wide-start.avif"); }
+  [data-theme="light"] .welcome-film .intro { --first: url("/scenes/day/welcome-wide-start.avif"); }
+}
 @media (prefers-reduced-motion: reduce) { .welcome-film .intro { display: none; } }
 .welcome .wrap { display: grid; grid-template-rows: auto 1fr auto; padding-top: 92px; padding-bottom: clamp(24px, 3.4vw, 48px); }
 .welcome-copy { grid-row: 3; display: grid; gap: 20px 56px; align-items: end; }
