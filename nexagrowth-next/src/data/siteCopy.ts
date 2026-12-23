@@ -11,7 +11,7 @@ export const FAQ_GROUPS = [
       {
         question: "What makes NexaGrowth different from other agencies?",
         answer:
-          "The people who plan your marketing also understand the code behind your website. That means a slow page, a broken form or a missing tracking tag gets fixed, not only reported. You speak directly with the team doing the work, you own everything we make, and there is no long lock-in contract.",
+          "The person who plans your marketing also writes the code behind your website. That means a slow page, a broken form or a missing tracking tag gets fixed, not only reported. You speak directly with the developer doing the work, you own everything we make, and there is no long lock-in contract.",
       },
       {
         question: "Is the first call free?",
@@ -26,7 +26,7 @@ export const FAQ_GROUPS = [
       {
         question: "Do you work with clients outside Pakistan?",
         answer:
-          "Yes. Our team is in Pakistan and we work online with clients in other countries, including the USA, UK, Canada and the UAE. We use email, WhatsApp and video calls, agree on times that suit you, and write down decisions so nothing gets lost between time zones.",
+          "Yes. NexaGrowth is in Pakistan and we work online with clients in other countries, including the USA, UK, Canada and the UAE. We use email, WhatsApp and video calls, agree on times that suit you, and write down decisions so nothing gets lost between time zones.",
       },
     ],
   },
@@ -86,7 +86,7 @@ export const FAQ_GROUPS = [
       {
         question: "Who will be my contact person?",
         answer:
-          "You get one main contact who knows your project and your goals. You can reach them by WhatsApp, email or a call. When a question is technical, you can speak with the developer directly. We keep decisions in writing, so you do not have to explain the same thing twice.",
+          "Your contact is Talha, the founder and lead developer. There is no account manager in between, so the person who answers you also knows the code. You can reach Talha by WhatsApp, email or a call. We keep decisions in writing, so you do not have to explain the same thing twice.",
       },
     ],
   },
@@ -106,12 +106,12 @@ export const PRICE_PLANS = [
   {
     name: "Business", price: "PKR 185,000", period: "a month", color: "var(--s2)",
     text: "For software brands, stores and service companies that are growing.",
-    items: ["Web app or Shopify store build", "SEO content plan and topic pages", "AI chat assistant, set up and connected", "CRM and email automation", "Meta, Google and TikTok ads", "A senior developer and a growth manager"],
+    items: ["Web app or Shopify store build", "SEO content plan and topic pages", "AI chat assistant, set up and connected", "CRM and email automation", "Meta, Google and TikTok ads", "Direct contact with the founder"],
   },
   {
     name: "Enterprise", price: "Custom quote", period: "flexible", color: "var(--s4)",
     text: "For large teams or companies working in several countries.",
-    items: ["Custom software and databases", "AI automation across teams", "International SEO", "Full brand refresh and style guide", "Priority support and server care, 24/7", "Developer team with unlimited revisions"],
+    items: ["Custom software and databases", "AI automation across teams", "International SEO", "Full brand refresh and style guide", "Priority support and server care, 24/7", "Unlimited revisions"],
   },
 ];
 
@@ -162,15 +162,8 @@ export const ABOUT_FAQS = [
 
 export const VALUES = [
   { title: "You own it", text: "The code, domain, store and accounts are in your name. There are no hidden fees and no locked doors." },
-  { title: "You talk to the makers", text: "The people on the call are the people who write the code and plan the search work." },
+  { title: "You talk to the maker", text: "The person on the call is the person who writes the code and plans the search work." },
   { title: "We show the numbers", text: "Reports cover speed, enquiries and search clicks, in words you can understand." },
-];
-
-export const TEAM = [
-  { name: "Rana Talha Majid", role: "Founder and lead developer", skills: "Next.js, AI workflows, technical SEO", color: "var(--s1)" },
-  { name: "Zain Shabbir", role: "Lead full-stack engineer", skills: "React, cloud, APIs", color: "var(--s2)" },
-  { name: "Ayesha Noor", role: "AI automation architect", skills: "AI models, workflows, safety rules", color: "var(--s3)" },
-  { name: "Hamza Khan", role: "Senior search specialist", skills: "Technical SEO, local search, content plans", color: "var(--s4)" },
 ];
 
 export const INDUSTRIES_COPY = [

@@ -26,6 +26,9 @@ const MENU_ONLY = [
   { label: "Contact", href: "/contact", key: "contact" },
 ] as const;
 
+const navLabel = (l: { label: string; key: string }) =>
+  l.key === "motion-studio" ? <span className="nav-motion"><i aria-hidden="true" />{l.label}</span> : l.label;
+
 export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="NexaGrowth home">
@@ -48,13 +51,13 @@ export default function Navigation({ activeRoute = "other" }: NavigationProps) {
 
   return (
     <>
-      <header className={active === "motion-studio" ? "site-head night deep" : active === "home" ? "site-head dim" : "site-head"}>
+      <header className={active === "motion-studio" ? "site-head night deep" : "site-head"}>
         <nav className="wrap" aria-label="Main">
           <Brand />
           <ul className="nav-links">
             {LINKS.map((l) => (
               <li key={l.key}>
-                <Link href={l.href} aria-current={current(l.key)}>{l.label}</Link>
+                <Link href={l.href} aria-current={current(l.key)}>{navLabel(l)}</Link>
               </li>
             ))}
           </ul>
@@ -80,7 +83,7 @@ export default function Navigation({ activeRoute = "other" }: NavigationProps) {
           <ul>
             {[...LINKS, ...MENU_ONLY].map((l) => (
               <li key={l.key}>
-                <Link href={l.href} onClick={close} aria-current={current(l.key)}>{l.label}</Link>
+                <Link href={l.href} onClick={close} aria-current={current(l.key)}>{navLabel(l)}</Link>
               </li>
             ))}
           </ul>

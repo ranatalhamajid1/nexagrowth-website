@@ -18,10 +18,7 @@ const mona = Mona_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EEEBE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#141210" },
-  ],
+  themeColor: "#141210",
   width: "device-width",
   initialScale: 1,
 };
@@ -39,8 +36,11 @@ export const metadata: Metadata = {
   },
   other: { "google-adsense-account": "ca-pub-6061397831292993" },
   icons: {
-    icon: { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
-    apple: { url: "/apple-icon-180.png", sizes: "180x180" },
+    icon: [
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/icon-96.png?v=2", type: "image/png", sizes: "96x96" },
+    ],
+    apple: { url: "/apple-icon-180.png?v=2", sizes: "180x180" },
   },
   openGraph: {
     title: "NexaGrowth | Web Development, AI Automation & SEO Agency",
@@ -211,6 +211,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${mona.variable} h-full`}
     >

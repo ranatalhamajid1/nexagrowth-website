@@ -25,8 +25,19 @@ const BUDGETS = [
 // WebMCP hints: let a visitor's own AI agent understand the form. The visitor still sends it.
 const AGENT_FORM = {
   toolname: "request_project_scope",
-  tooldescription: "Prepare a project enquiry for NexaGrowth: website, AI workflow, SEO, store or launch film.",
+  tooldescription: "Prepares a project enquiry for NexaGrowth (website, AI workflow, SEO, online store or launch film) and opens it as a ready message in WhatsApp or email. The visitor presses send there, so nothing is sent without them.",
 } as Record<string, string>;
+
+/** One line per field, so an AI assistant can fill the form in for a visitor. */
+const AGENT_FIELD = {
+  name: "Full name of the person making the enquiry.",
+  email: "Email address where NexaGrowth should reply.",
+  website: "Current website address, starting with https://. Optional.",
+  service: "The NexaGrowth service that fits the goal. Use one of the listed options.",
+  budget: "Budget range for the project. Optional; use one of the listed options.",
+  message: "What the visitor wants to change for their business, in a few plain sentences.",
+} as const;
+const agentParam = (text: string) => ({ toolparamdescription: text }) as Record<string, string>;
 
 /** Links from service pages carry the service name; match it to an option in the list. */
 const matchService = (q: string) => {
@@ -214,6 +225,7 @@ export default function ContactForm({ asPage = false, defaultService = "", top, 
     name: k,
     value: formData[k],
     onChange: handleChange,
+    ...agentParam(AGENT_FIELD[k]),
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${k}-err` : undefined,
   });
@@ -255,7 +267,7 @@ export default function ContactForm({ asPage = false, defaultService = "", top, 
           <form onSubmit={handleSubmit} noValidate className="form" {...AGENT_FORM}>
             <div className="hidden" aria-hidden="true">
               <label htmlFor="cf-gotcha">Leave this field blank</label>
-              <input id="cf-gotcha" name="_gotcha" type="text" autoComplete="off" value={formData._gotcha} onChange={handleChange} />
+              <input id="cf-gotcha" name="_gotcha" type="text" autoComplete="off" value={formData._gotcha} onChange={handleChange} {...agentParam("Spam check. Always leave this empty.")} />
             </div>
             {submitError && <p role="alert" className="full m-0 text-[var(--error)]">{submitError}</p>}
             <div className="field">

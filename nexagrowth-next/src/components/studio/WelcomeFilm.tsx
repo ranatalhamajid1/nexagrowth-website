@@ -1,24 +1,27 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { FilmSources, FilmStill } from "../FilmParts";
+import { useTheme } from "../ThemeProvider";
 import { wantsStill } from "../../lib/motionPrefs";
 
-const SEEN = "ng-motion-welcome";
+const WIDE = "(min-aspect-ratio: 1/1)";
 /** The page copy rises 3.5 seconds in (see .welcome-copy in globals.css). */
 const COPY_AT = 3.2;
 type Stage = "wait" | "intro" | "loop";
 
 /**
  * NexaMotion opens with a five-second 3D welcome, then settles into a quiet loop.
- * It plays once per visit. The page copy is always in the HTML, so search engines
+ * It starts by itself every time the page opens. The page copy is always in the HTML, so search engines
  * and visitors without JavaScript never depend on the film.
  */
 export default function WelcomeFilm({ children }: { children: React.ReactNode }) {
+  const { theme } = useTheme();
   const intro = useRef<HTMLVideoElement>(null);
   const loop = useRef<HTMLVideoElement>(null);
   const root = useRef<HTMLElement>(null);
   const drift = useRef<HTMLDivElement>(null);
-  const stopped = useRef(false);
+  const stopped = useRef<boolean | null>(null);
   const stage = useRef<Stage>("wait");
   const [view, setView] = useState<Stage>("wait");
   // Set only when the film is cut short, so finished copy is never painted twice.
@@ -31,7 +34,6 @@ export default function WelcomeFilm({ children }: { children: React.ReactNode })
     if ((intro.current?.currentTime ?? 0) < COPY_AT) setSkipped(true);
     intro.current?.pause();
     if (loop.current && !stopped.current) loop.current.play().catch(() => {});
-    try { sessionStorage.setItem(SEEN, "1"); } catch { /* private mode */ }
   }, [show]);
   const replay = () => {
     const v = intro.current;
@@ -46,16 +48,16 @@ export default function WelcomeFilm({ children }: { children: React.ReactNode })
   useEffect(() => {
     const first = intro.current, second = loop.current, el = root.current;
     if (!first || !second || !el) return;
-    let seen = false;
-    try { seen = sessionStorage.getItem(SEEN) === "1"; } catch { /* private mode */ }
-    stopped.current = wantsStill();
+    stopped.current ??= wantsStill();
     let slow = 0;
-    if (seen || stopped.current) settle();
+    // A theme switch after the welcome swaps the loop only; it does not replay the welcome.
+    if (stage.current === "loop" || stopped.current) settle();
     else {
       show("intro");
-      first.play().catch(settle);
-      // Never keep anyone waiting on a slow connection.
-      slow = window.setTimeout(() => { if (stage.current === "intro" && first.currentTime < 0.1) settle(); }, 3000);
+      // An interrupted play() is not a failure: the page was hidden or the theme changed.
+      first.play().catch((e: DOMException) => { if (e.name !== "AbortError") settle(); });
+      // The copy arrives on its own timer, so a slow connection still has a page to read while the film loads.
+      slow = window.setTimeout(() => { if (stage.current === "intro" && first.currentTime < 0.1) settle(); }, 12000);
     }
     const io = new IntersectionObserver(([e]) => {
       const v = stage.current === "intro" ? first : second;
@@ -78,7 +80,7 @@ export default function WelcomeFilm({ children }: { children: React.ReactNode })
     const lean = !stopped.current && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (lean) el.addEventListener("pointermove", move, { passive: true });
     return () => { window.clearTimeout(slow); io.disconnect(); cancelAnimationFrame(raf); el.removeEventListener("pointermove", move); };
-  }, [settle, show]);
+  }, [settle, show, theme]);
 
   const toggle = () => {
     const v = loop.current;
@@ -91,19 +93,14 @@ export default function WelcomeFilm({ children }: { children: React.ReactNode })
     <section ref={root} className="welcome night deep" data-intro={skipped ? "skip" : undefined}>
       <div className="welcome-film" aria-hidden="true">
         <div ref={drift}>
-          <picture>
-            <source media="(min-aspect-ratio: 1/1)" srcSet="/scenes/welcome-wide.avif" width={1600} height={900} />
-            <img src="/scenes/welcome-tall.avif" alt="" width={720} height={1280} fetchPriority="high" />
-          </picture>
-          <video ref={loop} className={view === "loop" ? "on" : ""} muted loop playsInline preload={view === "intro" ? "auto" : "none"} tabIndex={-1}
+          <FilmStill name="welcome-tall" wide="welcome-wide" media={WIDE} alt="" width={864} height={1536} eager />
+          <video key={`loop-${theme}`} ref={loop} className={view === "loop" ? "on" : ""} muted loop playsInline preload={view === "intro" ? "auto" : "none"} tabIndex={-1}
             onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-            <source src="/scenes/welcome-wide-loop.mp4" type="video/mp4" media="(min-aspect-ratio: 1/1)" />
-            <source src="/scenes/welcome-tall-loop.mp4" type="video/mp4" />
+            <FilmSources theme={theme} name="welcome-tall-loop" wide="welcome-wide-loop" media={WIDE} />
           </video>
           <noscript><style>{".welcome .intro{display:none}"}</style></noscript>
-          <video ref={intro} className={view === "loop" ? "intro" : "intro on"} muted playsInline preload="auto" tabIndex={-1} onEnded={settle} onError={settle}>
-            <source src="/scenes/welcome-wide.mp4" type="video/mp4" media="(min-aspect-ratio: 1/1)" />
-            <source src="/scenes/welcome-tall.mp4" type="video/mp4" />
+          <video key={`intro-${theme}`} ref={intro} className={view === "loop" ? "intro" : "intro on"} muted playsInline preload="none" tabIndex={-1} onEnded={settle} onError={settle}>
+            <FilmSources theme={theme} name="welcome-tall" wide="welcome-wide" media={WIDE} />
           </video>
         </div>
       </div>

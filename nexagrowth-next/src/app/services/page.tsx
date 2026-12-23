@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import PageHeader from "../../components/PageHeader";
-import Image from "next/image";
+import { FilmStill } from "../../components/FilmParts";
 import { SCENES } from "../../components/scenes";
 import { Answer, Cta, DataTable, Head } from "../../components/Blocks";
 import { JsonLd, buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from "../../components/seo/JsonLd";
@@ -15,7 +15,7 @@ import { SERVICES_META } from "./meta";
 const WHAT = {
   question: "Which services does NexaGrowth offer?",
   answer:
-    "NexaGrowth offers seven services: web development, custom software, AI automation, AI agents, SEO, online stores, and video. Our NexaMotion studio also makes animated launch films. You can order one service or join several into one plan. The same team handles the work, so your site, search and automation fit together.",
+    "NexaGrowth offers seven services: web development, custom software, AI automation, AI agents, SEO, online stores, and video. Our NexaMotion studio also makes animated launch films. You can order one service or join several into one plan. One studio handles the work, so your site, search and automation fit together.",
 };
 
 export default function ServicesPage() {
@@ -36,7 +36,7 @@ export default function ServicesPage() {
       />
       <Navigation activeRoute="services" />
       <main id="main-content">
-        <PageHeader breadcrumb="Services" title="Pick the job, we bring the team"
+        <PageHeader breadcrumb="Services" title="Pick the job, we bring the skills"
           description="Websites, software, AI, search, stores and video. Start with the one that hurts most and add the rest when you need them." />
 
         <section className="pb-[clamp(68px,9vw,128px)]">
@@ -44,12 +44,12 @@ export default function ServicesPage() {
             {SERVICE_ORDER.map((slug, i) => {
               const s = SERVICE_PAGES[slug];
               return (
-                <Link key={slug} href={`/services/${slug}`} className={`tile pic dim${i > 3 ? " third" : ""}`}>
+                <Link key={slug} href={`/services/${slug}`} className={`tile pic${i > 3 ? " third" : ""}`}>
                   <div>
                     <h2 id={slug} className="d3">{s.name}</h2>
                     <p>{s.intro}</p>
                   </div>
-                  <div className="scene-film"><Image unoptimized src={`/scenes/${s.scene}.avif`} alt={SCENES[s.scene].alt} width={1000} height={800} loading={i < 2 ? "eager" : "lazy"} /></div>
+                  <div className="scene-film"><FilmStill name={s.scene} alt={SCENES[s.scene].alt} width={1200} height={960} eager={i < 2} /></div>
                 </Link>
               );
             })}

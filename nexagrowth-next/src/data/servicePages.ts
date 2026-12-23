@@ -175,7 +175,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       {
         question: "Do you build both the screens and the server side?",
         answer:
-          "Yes. One team builds the whole application. We make the screens in React or Next.js, the server in Node.js or Django, and the database in PostgreSQL or MongoDB. This keeps the parts in step, and it gives you one point of contact for questions and changes.",
+          "Yes. We build the whole application. We make the screens in React or Next.js, the server in Node.js or Django, and the database in PostgreSQL or MongoDB. This keeps the parts in step, and it gives you one point of contact for questions and changes.",
       },
       {
         question: "Can AI features be added to my software later?",

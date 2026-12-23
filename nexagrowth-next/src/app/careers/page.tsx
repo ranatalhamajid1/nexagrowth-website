@@ -28,7 +28,7 @@ export default function CareersPage() {
   const mail = (subject: string) => `${SITE_CONFIG.contact.email.href}?subject=${encodeURIComponent(subject)}`;
   return (
     <PageShell path="/careers" crumb="Careers" {...META} published="2026-06-03">
-      <PageHeader breadcrumb="Careers" title="Good work, from wherever you are" description="We are a small remote team that builds websites, software and films. We care about your work more than your degree." />
+      <PageHeader breadcrumb="Careers" title="Good work, from wherever you are" description="NexaGrowth is a small remote studio that builds websites, software and films. We care about your work more than your degree." />
       <section className="pb-[clamp(68px,9vw,128px)]">
         <div className="wrap">
           <Head title="Open roles" />

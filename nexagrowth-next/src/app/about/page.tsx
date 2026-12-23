@@ -3,15 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import PageShell from "../../components/PageShell";
 import PageHeader from "../../components/PageHeader";
-import { Answer, Cta, Head, Questions, toId } from "../../components/Blocks";
+import { Answer, Cta, Head, Questions } from "../../components/Blocks";
 import { DEFINITION } from "../../data/homeContent";
-import { ABOUT_FAQS, TEAM, VALUES } from "../../data/siteCopy";
+import { ABOUT_FAQS, VALUES } from "../../data/siteCopy";
 import { SITE_CONFIG } from "../../lib/siteConfig";
 import { pageMeta } from "../../lib/pageMeta";
 
 const META = {
-  title: "About NexaGrowth: Founder, Team and How We Work",
-  description: "Meet Rana Muhammad Talha Majid and the NexaGrowth team. We build websites, software and AI workflows, and we make them easy to find.",
+  title: "About NexaGrowth: The Founder and How We Work",
+  description: "Meet Rana Muhammad Talha Majid, founder and lead developer of NexaGrowth. We build websites, software and AI workflows, and make them easy to find.",
 };
 export const metadata = pageMeta({ path: "/about", ...META });
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
   const { founder } = SITE_CONFIG;
   return (
     <PageShell path="/about" crumb="About" {...META} published="2026-06-02" active="about" type="AboutPage" faqs={ABOUT_FAQS}>
-      <PageHeader breadcrumb="About" title="One team for the build and the search"
+      <PageHeader breadcrumb="About" title="One studio for the build and the search"
         description="Many sites look good and stay hidden. Others get visits but load slowly. We started NexaGrowth to fix both in the same place." />
 
       <section className="pb-[clamp(68px,9vw,128px)]">
@@ -50,20 +50,6 @@ export default function AboutPage() {
           <dl className="defs !grid-cols-1">
             {VALUES.map((v) => <div key={v.title}><dt>{v.title}</dt><dd>{v.text}</dd></div>)}
           </dl>
-        </div>
-      </section>
-
-      <section className="answer sec">
-        <div className="wrap !grid-cols-1">
-          <Head title="The people on your project" />
-          <ul className="team">
-            {TEAM.map((m) => (
-              <li key={m.name} style={{ "--c": m.color } as React.CSSProperties}>
-                <h3 id={toId(m.name)} className="d3">{m.name}</h3>
-                <div><p>{m.role}</p><p>{m.skills}</p></div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
