@@ -99,8 +99,8 @@ export const SITE_CONFIG = {
     },
     instagram: {
       label: "Instagram",
-      handle: "@nexa_growthagency",
-      href: "https://www.instagram.com/nexa_growthagency/",
+      handle: "@nexagrowth.xyz",
+      href: "https://www.instagram.com/nexagrowth.xyz/",
       placeholder: "",
       configured: true,
     },
