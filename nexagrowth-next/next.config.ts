@@ -67,6 +67,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Security-Policy", value: TOOLS_EMBED_CSP }],
       },
       {
+        // 3D films: a second visit plays from the browser cache. Give a changed film a new file name.
+        source: "/scenes/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+      {
         source: "/api/(.*)",
         headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }],
       },
