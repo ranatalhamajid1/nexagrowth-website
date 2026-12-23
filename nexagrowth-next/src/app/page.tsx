@@ -14,7 +14,7 @@ import { JsonLd, buildFaqSchema, buildWebPageSchema } from "../components/seo/Js
 import { SITE_CONFIG } from "../lib/siteConfig";
 import { workItems } from "../data/workSummaries";
 import {
-  DEFINITION, HOME_FAQS, HOME_SERVICES, JOURNAL, NEEDS, PLANS, SITE_PUBLISHED, SITE_UPDATED, START_STEPS, TOOL_LINKS,
+  DEFINITION, HOME_ANSWERS, HOME_FAQS, HOME_SERVICES, JOURNAL, NEEDS, PLANS, SITE_PUBLISHED, SITE_UPDATED, START_STEPS, TOOL_LINKS,
 } from "../data/homeContent";
 
 const TITLE = "NexaGrowth | Web Development, AI Automation & SEO Agency";
@@ -44,18 +44,18 @@ export default function HomePage() {
       <Navigation activeRoute="home" />
 
       <main id="main-content">
-        <section className="hero dim">
+        <section className="hero">
           <div className="wrap">
             <div className="hero-copy">
               <h1 id="top" className="d1">
-                {["One studio for", "your website, AI", "automation, SEO", "and launch film"].map((line, i) => (
+                {["Fast websites, AI", "automation, SEO", "and launch films", "from one studio"].map((line, i) => (
                   <React.Fragment key={line}>
                     <span className="ln" style={{ "--l": i } as React.CSSProperties}><span>{line}</span></span>{" "}
                   </React.Fragment>
                 ))}
               </h1>
               <p className="lead">
-                Four jobs, one team, the same building blocks. We plan it, build it and hand you the keys.
+                Four jobs, one studio, the same building blocks. We plan it, build it and hand you the keys.
               </p>
               <div className="row">
                 <Link href="/contact" className="btn">Start a project</Link>
@@ -79,15 +79,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="shelf sec">
           <div className="wrap">
             <div className="head">
               <h2 id="services" className="d2">What we build for you</h2>
-              <p className="lead">Pick one, or let them work together. A good site needs search, and good search needs a good site.</p>
+              <p className="lead speak">{HOME_ANSWERS.services}</p>
             </div>
             <div className="stack">
               {HOME_SERVICES.map((s, i) => (
-                <article key={s.href} className="panel dim" style={{ "--i": i } as React.CSSProperties}>
+                <article key={s.href} className="panel" style={{ "--i": i } as React.CSSProperties}>
                   <div className="copy">
                     <h3 id={`build-${s.scene}`} className="d2">{s.title}</h3>
                     <p>{s.text}</p>
@@ -135,6 +135,7 @@ export default function HomePage() {
           <div className="wrap !grid-cols-1">
             <div className="head">
               <h2 id="how-to-start" className="d2">How to start a project with NexaGrowth</h2>
+              <p className="lead speak">{HOME_ANSWERS.start}</p>
             </div>
             <Steps items={START_STEPS} />
           </div>
@@ -143,12 +144,12 @@ export default function HomePage() {
         <section className="sec">
           <div className="wrap grid gap-[clamp(64px,8vw,120px)]">
             <div>
-              <div className="head"><h2 id="which-service" className="d2">Which service do you need?</h2></div>
+              <div className="head"><h2 id="which-service" className="d2">Which service do you need?</h2><p className="lead speak">{HOME_ANSWERS.which}</p></div>
               <DataTable caption="Match your goal to the right service." head={["Your goal", "Service", "What you get"]}
                 rows={NEEDS.map((n) => [n.need, <Link key={n.href} className="link" href={n.href}>{n.service}</Link>, n.get])} />
             </div>
             <div>
-              <div className="head"><h2 id="prices" className="d2">What does it cost?</h2></div>
+              <div className="head"><h2 id="prices" className="d2">What does it cost?</h2><p className="lead speak">{HOME_ANSWERS.cost}</p></div>
               <DataTable caption="Plans in Pakistani rupees. We quote in US dollars for clients abroad." head={["Plan", "Price", "Best for", "What you get"]}
                 rows={PLANS.map((p) => [p.name, p.price, p.best, p.get])} />
               <p className="mt-8"><Link href="/pricing" className="link">Compare plans in full</Link></p>
@@ -171,7 +172,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="row gap-x-6">
-                <Link href="/about" className="link">Meet the team</Link>
+                <Link href="/about" className="link">About the founder</Link>
                 <a href={SITE_CONFIG.founder.linkedin} target="_blank" rel="noopener noreferrer me" className="link">LinkedIn</a>
               </div>
           </div>

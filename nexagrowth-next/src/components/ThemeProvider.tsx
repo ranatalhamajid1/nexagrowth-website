@@ -50,7 +50,9 @@ function subscribe(callback: () => void) {
   listeners.add(callback);
 
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
+    if (e.key !== STORAGE_KEY) return;
+    applyThemeToDocument(readResolvedTheme());
+    callback();
   };
 
   window.addEventListener("storage", onStorage);
@@ -73,8 +75,10 @@ function applyThemeToDocument(next: Theme) {
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribe, readResolvedTheme, getServerSnapshot);
 
+  // The inline script in the layout sets the attribute before first paint, so only
+  // the browser bar colour is left to match here.
   useEffect(() => {
-    applyThemeToDocument(theme);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "light" ? "#EEEBE6" : "#141210"));
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {

@@ -105,7 +105,7 @@ function buildAiReply(rawInput: string): { text: string; actions?: ChatAction[] 
 
   if (/(contact|whatsapp|email|call|talk|audit|book|rabta|number|talha)/.test(q)) {
     return {
-      text: "Reach our team directly:\n• WhatsApp: +92 339 0061165\n• Email: rtmajid.business@gmail.com\nOr submit a diagnostic audit brief on the contact form.",
+      text: "Reach us directly:\n• WhatsApp: +92 339 0061165\n• Email: rtmajid.business@gmail.com\nOr submit a diagnostic audit brief on the contact form.",
       actions: [
         {
           label: "WhatsApp",
@@ -192,7 +192,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
                     NexaGrowth Assistant
                   </div>
                   <div className="text-[15.5px] font-mono text-text-muted">
-                    Automated guide &amp; direct team
+                    Automated guide
                   </div>
                 </div>
               </div>

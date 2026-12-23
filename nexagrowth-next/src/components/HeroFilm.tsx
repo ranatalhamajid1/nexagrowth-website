@@ -2,6 +2,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { SCENES, type SceneKey } from "./scenes";
+import { FilmSources, FilmStill } from "./FilmParts";
+import { useTheme, type Theme } from "./ThemeProvider";
 import { wantsStill } from "../lib/motionPrefs";
 
 const ORDER: SceneKey[] = ["website", "workflow", "search", "film"];
@@ -12,18 +14,20 @@ const LENGTH = SEGMENT * ORDER.length;
 
 /** Full-bleed hero film: one set of 3D blocks becomes a website, a workflow, a search page and a film. */
 export default function HeroFilm() {
+  const { theme } = useTheme();
   const video = useRef<HTMLVideoElement>(null);
   const root = useRef<HTMLDivElement>(null);
-  const stopped = useRef(false);
+  const stopped = useRef<boolean | null>(null);
   const holdAt = useRef<number | null>(null);
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState<Theme | null>(null);
 
   useEffect(() => {
     const v = video.current;
     if (!v || !root.current) return;
-    stopped.current = wantsStill();
+    stopped.current ??= wantsStill();
+    holdAt.current = null;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !stopped.current) v.play().catch(() => {});
       else v.pause();
@@ -33,7 +37,7 @@ export default function HeroFilm() {
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => { io.disconnect(); window.removeEventListener("load", start); };
-  }, []);
+  }, [theme]);
 
   const onTime = () => {
     const v = video.current;
@@ -56,7 +60,7 @@ export default function HeroFilm() {
     stopped.current = still;
     holdAt.current = still ? null : i * SEGMENT + SEGMENT - REBUILD - 0.35;
     const from = still ? i * SEGMENT + 0.4 : (i * SEGMENT - REBUILD + 0.05 + LENGTH) % LENGTH;
-    const go = () => { v.currentTime = from; setSeen(true); if (!still) v.play().catch(() => {}); };
+    const go = () => { v.currentTime = from; setSeen(theme); if (!still) v.play().catch(() => {}); };
     if (v.readyState >= 1) go();
     else { v.addEventListener("loadedmetadata", go, { once: true }); v.preload = "auto"; v.load(); }
   };
@@ -72,14 +76,10 @@ export default function HeroFilm() {
   return (
     <>
       <div ref={root} className="hero-film">
-        <picture>
-          <source media="(min-width: 900px)" srcSet="/scenes/hero-wide.avif" width={1600} height={900} />
-          <img src="/scenes/hero-square.avif" alt={SCENES.website.alt} width={800} height={800} fetchPriority="high" />
-        </picture>
-        <video ref={video} className={seen ? "on" : ""} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
-          onPlaying={() => { setSeen(true); setPlaying(true); }} onPause={() => setPlaying(false)} onTimeUpdate={onTime}>
-          <source src="/scenes/hero-wide.mp4" type="video/mp4" media="(min-width: 900px)" />
-          <source src="/scenes/hero-square.mp4" type="video/mp4" />
+        <FilmStill name="hero-square" wide="hero-wide" media="(min-width: 900px)" alt={SCENES.website.alt} width={1000} height={1000} eager />
+        <video key={theme} ref={video} className={seen === theme ? "on" : ""} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+          onPlaying={() => { setSeen(theme); setPlaying(true); }} onPause={() => setPlaying(false)} onTimeUpdate={onTime}>
+          <FilmSources theme={theme} name="hero-square" wide="hero-wide" media="(min-width: 900px)" />
         </video>
       </div>
       <div className="stage-tabs" role="group" aria-label="See what the blocks can become">

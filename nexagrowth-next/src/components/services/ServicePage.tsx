@@ -29,7 +29,7 @@ export default function ServicePage({ slug, published }: { slug: string; publish
       <JsonLd data={buildFaqSchema([s.what, ...s.faqs], { description: `Common questions about ${s.name}`, dateCreated: SITE_UPDATED.iso })} />
       <Navigation activeRoute="services" />
       <main id="main-content">
-        <section className="svc-hero dim">
+        <section className="svc-hero">
           <div className="wrap">
             <Breadcrumbs trail={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]} current={s.name} />
             <div className="svc-grid">

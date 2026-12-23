@@ -5,7 +5,7 @@ export const SITE_UPDATED = { iso: "2026-12-23", label: "23 December 2026" };
 export const SITE_PUBLISHED = "2026-04-04";
 
 export const DEFINITION =
-  "NexaGrowth is a digital agency based in Pakistan. We build websites, online stores and custom software. We also set up AI workflows, improve SEO and make short launch films. You talk to the people who do the work, and you own the code at the end. We work online with teams in the USA, UK, Canada, UAE and Pakistan.";
+  "NexaGrowth is a founder-led digital agency based in Pakistan. We build websites, online stores and custom software. We also set up AI workflows, improve SEO and make short launch films. You talk to the developer who does the work, and you own the code at the end. We work online with teams in the USA, UK, Canada, UAE and Pakistan.";
 
 export const HOME_SERVICES: Array<{
   title: string; text: string; points: string[]; href: string; cta: string; scene: SceneKey;
@@ -35,6 +35,18 @@ export const HOME_SERVICES: Array<{
     href: "/services/ecommerce", cta: "See store services", scene: "store",
   },
 ];
+
+/** Short answers under the home page headings, 40 to 60 words each. */
+export const HOME_ANSWERS = {
+  services:
+    "NexaGrowth builds four things: websites and custom software, AI automation, SEO, and online stores. Pick one, or let them work together. A good site needs search, and good search needs a good site. We plan each job with you first, build it in stages you can see, and hand over everything at the end.",
+  start:
+    "Starting takes one short message. Tell us your goal, and we look at what you have now before we suggest anything. You get a written scope with the price and dates, and work begins only after you agree. The four steps below are the same for a website, a store, an automation or a film.",
+  which:
+    "The right service depends on the problem you want to fix first. If people visit and leave, start with the website. If nobody finds you, start with SEO. If your day goes into copying data and replying to the same questions, start with AI automation. The table below matches common goals to a service.",
+  cost:
+    "A website from NexaGrowth starts at PKR 45,000 for one landing page. Monthly plans with a website and SEO start at PKR 95,000. Stores, web apps and AI workflows are priced after we agree the features, because the work differs each time. Every price is confirmed in writing before we begin.",
+};
 
 export const NEEDS = [
   { need: "Get more enquiries from my site", service: "Web development", href: "/services/web-development", get: "A new or rebuilt website with clear pages, fast loading and tracking" },
@@ -77,7 +89,7 @@ export const HOME_FAQS = [
   {
     question: "What are AEO and GEO, and do I need them?",
     answer:
-      "AEO means answer engine optimization. GEO means generative engine optimization. Both help tools like ChatGPT, Gemini and Google AI Overviews find, trust and quote your pages. You need them if your buyers ask AI for advice. The work is clear answers, clean page structure and facts that match everywhere.",
+      "AEO is answer engine optimization: writing pages that search and voice assistants can quote. GEO is generative engine optimization: helping tools like ChatGPT, Gemini and Google AI Overviews find and trust your pages. You need both if your buyers ask AI for advice. The work is clear answers and facts that match everywhere.",
   },
   {
     question: "Will I own my website and code?",
@@ -87,7 +99,7 @@ export const HOME_FAQS = [
   {
     question: "Which countries does NexaGrowth work with?",
     answer:
-      "Our team is based in Pakistan and works online with clients in the United States, United Kingdom, Canada, the United Arab Emirates and Pakistan. We plan calls around your time zone and share progress in writing, so you always know what is done and what comes next.",
+      "NexaGrowth is based in Pakistan and works online with clients in the United States, United Kingdom, Canada, the United Arab Emirates and Pakistan. We plan calls around your time zone and share progress in writing, so you always know what is done and what comes next.",
   },
 ];
 
