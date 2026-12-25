@@ -116,6 +116,12 @@ const nextConfig: NextConfig = {
         destination: "/work",
         permanent: true,
       },
+      // Projects no longer shown
+      {
+        source: "/work/spotter-ai-route-planner",
+        destination: "/work",
+        permanent: true,
+      },
       {
         source: "/case-studies",
         destination: "/work",

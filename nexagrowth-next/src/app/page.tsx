@@ -127,7 +127,7 @@ export default function HomePage() {
                 These are our own builds, not client projects. Read the code, try the live ones and judge for yourself.
               </p>
             </div>
-            <WorkList items={workItems(["spotter-ai-route-planner", "secure-banking-lab", "spectraops"])} />
+            <WorkList items={workItems(["unimate", "secure-banking-lab", "ai-devsecops-security-hub"])} />
           </div>
         </section>
 

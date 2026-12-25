@@ -55,7 +55,7 @@ function buildAiReply(rawInput: string): { text: string; actions?: ChatAction[] 
 
   if (/(portfolio|work|project|case|build|example|dikha|sample)/.test(q)) {
     return {
-      text: "Inspect our verified software builds including AI DevSecOps Security Hub, Spotter AI Route Planner, SpectraOps, Secure Banking Lab, UMS, and the NexaGrowth Tools Hub.",
+      text: "Inspect our verified software builds including UniMate, SecureBank, AI DevSecOps Security Hub, GarageFlow, Docly and SpectraOps.",
       actions: [
         { label: "Selected builds", href: "/#work" },
         { label: "Full work archive", href: "/work" },
