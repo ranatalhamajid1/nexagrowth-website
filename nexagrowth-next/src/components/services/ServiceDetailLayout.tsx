@@ -433,7 +433,7 @@ export default function ServiceDetailLayout({ config }: { config: ServiceDetailC
                           {project.name}
                         </h3>
                         <p className="text-[15.5px] leading-[1.65] text-[var(--st-ink-muted)]">
-                          {project.shortDescription}
+                          {project.verifiedOverview}
                         </p>
                       </div>
                       <div className="flex items-center justify-between gap-3 border-t border-[var(--st-rule)] pt-4 text-[15.5px] font-medium">

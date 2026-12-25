@@ -11,6 +11,7 @@ const BASE = SITE_CONFIG.brand.domain;
 // Verified factual content modification dates (never stamped with runtime new Date())
 const DATES = {
   redesign: "2026-12-23",
+  work: "2026-12-25",
   liveCoreBaseline: "2026-12-08",
   legal: "2026-04-06",
   privacy: "2026-12-23",
@@ -38,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/services/seo-digital-marketing`, lastModified: DATES.redesign, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/services/creative-content`, lastModified: DATES.redesign, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/industries`, lastModified: DATES.redesign, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/work`, lastModified: DATES.redesign, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/work`, lastModified: DATES.work, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/motion-studio`, lastModified: DATES.redesign, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/pricing`, lastModified: DATES.redesign, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/faq`, lastModified: DATES.redesign, changeFrequency: "monthly", priority: 0.8 },
@@ -65,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const caseStudyPages: MetadataRoute.Sitemap = PORTFOLIO_PROJECTS.filter((p) => p.hasCaseStudy).map(
     (p) => ({
       url: `${BASE}/work/${p.slug}`,
-      lastModified: DATES.redesign,
+      lastModified: DATES.work,
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })

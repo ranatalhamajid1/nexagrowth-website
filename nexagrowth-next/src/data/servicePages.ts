@@ -75,7 +75,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       text: "We do not guarantee a fixed PageSpeed score. Ads, chat widgets and heavy media can change it at any time. We build light pages, test them and show you the results.",
     },
     tools: "Next.js, React, TypeScript, Tailwind CSS, headless content systems, Vercel",
-    projects: ["spectraops", "university-management-system"],
+    projects: ["spectraops", "docly"],
     links: [
       { label: "Custom software development", href: "/services/software-development" },
       { label: "Next.js compared with older website builds", href: "/blog/nextjs-vs-traditional-website-development" },
@@ -155,10 +155,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       text: "We limit access by role, check every input, keep secret keys out of the code and use protected cookies for logins. No system is perfectly safe, so we also plan for logs, backups and updates.",
     },
     tools: "TypeScript, Next.js, React, Node.js, Express, Python, Django, PostgreSQL, MongoDB, Docker",
-    projects: ["spotter-ai-route-planner", "secure-banking-lab"],
+    projects: ["unimate", "secure-banking-lab"],
     links: [
-      { label: "How we built Spotter AI Route Planner", href: "/work/spotter-ai-route-planner" },
-      { label: "How we built Secure Banking Lab", href: "/work/secure-banking-lab" },
+      { label: "How we built UniMate", href: "/work/unimate" },
+      { label: "How we built SecureBank", href: "/work/secure-banking-lab" },
       { label: "AI automation services", href: "/services/ai-automation" },
     ],
     faqs: [
@@ -235,7 +235,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       text: "It stops and asks. Unclear results, missing data and failed connections go to a person on your team. Every trigger, action and decision is logged, so you can see what happened and why.",
     },
     tools: "OpenAI, Anthropic and Gemini models, Python, Node.js, REST APIs, webhooks, PostgreSQL, vector search",
-    projects: ["spotter-ai-route-planner", "ai-devsecops-security-hub"],
+    projects: ["unimate", "ai-devsecops-security-hub"],
     links: [
       { label: "Custom AI agents", href: "/services/ai-agents" },
       { label: "Custom software development", href: "/services/software-development" },
@@ -314,7 +314,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       text: "We do not build agents that can move money, sign agreements or change live customer data without approval. Those steps always wait for a person.",
     },
     tools: "OpenAI, Anthropic and Gemini models, Python, Node.js, tool calling, vector search, PostgreSQL",
-    projects: ["ai-devsecops-security-hub", "spotter-ai-route-planner"],
+    projects: ["ai-devsecops-security-hub", "unimate"],
     links: [
       { label: "AI automation services", href: "/services/ai-automation" },
       { label: "Custom software development", href: "/services/software-development" },
